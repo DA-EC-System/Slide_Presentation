@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commerio · Slide bảo vệ đồ án chuyên ngành</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* ---------- hệ màu: chép từ kich-ban-demo-staging.html, thêm màu khung chiếu và hai vai trò Admin, Sale ---------- */
+:root{
+  --bg:#f3efe6; --paper:#fffcf5; --paper2:#f8f3e8; --ink:#1b2130; --muted:#5b6170; --faint:#8a8f9a; --line:#ddd4c2; --line2:#cfc4ae;
+  --accent:#c4410f; --accent-ink:#fff; --accent-soft:#fbe4d6;
+  --sys:#3653c9; --sys-soft:#e2e7fa;
+  --up:#1d7f46; --up-soft:#dcf1e3; --down:#b8322a; --down-soft:#f8dedb; --warn:#9a6512; --warn-soft:#f6ead2;
+  --l-ceo:#8a3ab0; --l-he:#3653c9; --l-san:#b8336a; --l-kho:#557520; --l-admin:#0e7480; --l-sale:#b8336a;
+  --frame:#e6e0d2;
+  --shadow:0 1px 0 rgba(27,33,48,.04),0 6px 20px -12px rgba(27,33,48,.25);
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#14171e; --paper:#1c2029; --paper2:#222733; --ink:#ebe6da; --muted:#a8acb6; --faint:#7d828d; --line:#323846; --line2:#414858;
+  --accent:#ff7a3d; --accent-ink:#1a0c04; --accent-soft:#3b2116;
+  --sys:#8ea2ff; --sys-soft:#232c4d;
+  --up:#5fd08e; --up-soft:#16301f; --down:#ff7f74; --down-soft:#3a1d1b; --warn:#f0bd62; --warn-soft:#352a14;
+  --l-ceo:#c88ae6; --l-he:#8ea2ff; --l-san:#f27aa9; --l-kho:#a3cc5c; --l-admin:#5cc8d2; --l-sale:#f27aa9;
+  --frame:#0d0f14;
+  --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 26px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--frame);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--accent-ink)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;text-wrap:balance;letter-spacing:-.015em}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums lining-nums}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- sân khấu 16:9, vẽ ở 1280×720 rồi co giãn ---------- */
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:center;background:var(--paper);box-shadow:0 30px 80px -40px rgba(0,0,0,.45);overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;grid-template-rows:88px 1fr 54px;padding:0 56px;opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,1) * 28px));transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .6s var(--ease),visibility 0s}
+.slide.gone{transform:translateX(calc(var(--dir,1) * -28px))}
+
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.hd h2{font-size:32px;font-weight:800;line-height:1.1}
+.crit{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:8px;font-size:14px;font-weight:500;color:var(--sys);background:var(--sys-soft);padding:6px 13px;border-radius:999px;white-space:nowrap}
+.crit b{font:600 13px "JetBrains Mono",monospace}
+.bd{padding-top:22px;min-height:0;position:relative}
+.ft{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--faint);border-top:1px solid var(--line)}
+.ft .pg{font:600 13px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.04em}
+.ft .pg b{color:var(--ink)}
+.ft .bk{font:600 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--warn);background:var(--warn-soft);padding:4px 9px;border-radius:6px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);transition:width .6s var(--ease);z-index:5}
+
+/* ---------- hiện theo bước ---------- */
+[data-in]{opacity:0;visibility:hidden;transform:translateY(14px);filter:blur(5px);transition:opacity .5s var(--ease),transform .7s var(--ease),filter .5s var(--ease),visibility 0s .7s}
+[data-in].shown{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .5s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s),filter .5s var(--ease) var(--d,0s),visibility 0s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
+  [data-in]{transform:none;filter:none}
+}
+
+/* chip vai trò */
+.role{display:inline-block;font:600 11px/1 "JetBrains Mono",monospace;padding:4px 6px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.r-ceo{color:var(--l-ceo)} .r-kho{color:var(--l-kho)} .r-he{color:var(--l-he)} .r-admin{color:var(--l-admin)} .r-sale{color:var(--l-sale)}
+
+/* biểu tượng trạng thái trong bảng */
+.ic{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
+.ok{color:var(--up)} .half{color:var(--warn)} .no{color:var(--faint)}
+
+/* ================= SLIDE 1: bìa ================= */
+.cover{grid-template-rows:1fr;padding:0}
+.cover-in{display:grid;grid-template-columns:65fr 35fr;height:100%}
+.cover-l{padding:64px 56px 56px 72px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.lock{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:15px;font-weight:500;margin-bottom:56px}
+.lock img{height:48px;width:auto}
+.lock span{line-height:1.35}
+.lock b{display:block;color:var(--ink);font-weight:600}
+.brand{font:800 64px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--accent)}
+.cover h1{font-size:30px;font-weight:700;line-height:1.2;margin-top:22px;max-width:20ch}
+.pos{margin-top:18px;font-size:20px;color:var(--muted);max-width:36ch}
+.pos::before{content:"";display:block;width:56px;height:2px;background:var(--accent);margin-bottom:18px}
+.cover-r{background:var(--paper2);border-left:1px solid var(--line);padding:64px 48px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.meta dt{font-size:13px;font-weight:600;color:var(--faint);margin-bottom:6px}
+.meta dd{margin:0;font-size:17px;line-height:1.55}
+.meta dl{margin:0;display:grid;gap:26px}
+.sched{display:grid;grid-template-columns:10fr 10fr 5fr;gap:4px;margin-top:10px}
+.sched div{border-top:4px solid var(--line2);padding-top:7px;font-size:14px;color:var(--muted)}
+.sched div:first-child{border-color:var(--accent);color:var(--ink);font-weight:600}
+.sched b{font:600 13px "JetBrains Mono",monospace;display:block;color:inherit}
+
+/* ================= SLIDE 2 ================= */
+.s2{display:grid;grid-template-rows:auto 1fr;gap:26px;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.kpi{padding:0 28px 4px;border-left:1px solid var(--line)}
+.kpi:first-child{padding-left:0;border-left:0}
+.kpi .v{font:800 58px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.kpi .v small{font-size:26px;font-weight:700;color:var(--accent);margin-left:6px;letter-spacing:-.01em}
+.kpi p{margin-top:10px;font-size:16px;color:var(--muted);line-height:1.4}
+.kpi cite{display:block;font-style:normal;font-size:12.5px;color:var(--faint);margin-top:6px}
+.probs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.prob{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:22px 26px;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-content:start}
+.prob .n{font:800 34px/1 "Bricolage Grotesque",sans-serif;color:var(--accent);grid-row:span 2}
+.prob h3{font-size:25px;font-weight:700;line-height:1.2}
+.prob p{margin-top:8px;font-size:18.5px;color:var(--muted);line-height:1.45}
+
+/* ================= SLIDE 3 ================= */
+.s3{display:flex;flex-direction:column;height:100%;gap:14px}
+table{border-collapse:collapse;width:100%}
+.cmp{font-size:13.5px;line-height:1.38;table-layout:fixed}
+.cmp th{font-size:12.5px;font-weight:600;color:var(--muted);text-align:left;vertical-align:bottom;padding:0 10px 9px;border-bottom:1.5px solid var(--ink)}
+.cmp th .vd{display:block;font:600 11px "JetBrains Mono",monospace;color:var(--accent);margin-bottom:3px}
+.cmp td{vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+.cmp td:first-child{font-weight:600;font-size:14.5px}
+.cmp td:first-child small{display:block;font-weight:400;font-size:12px;color:var(--faint);margin-top:2px}
+.cell{display:flex;gap:7px;align-items:flex-start}
+.cmp col.gap{transition:background-color .6s var(--ease)}
+.s3.lit-col col.gap{background:var(--sys-soft)}
+.s3.lit-col th.gapth{color:var(--sys)}
+.cmp tr.me td{background:var(--accent-soft);font-weight:500}
+.cmp tr.me td:first-child{color:var(--accent);font-size:17px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800}
+.cmp tr.me{transition:opacity .5s var(--ease),transform .7s var(--ease),filter .5s var(--ease)}
+.notes3{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;font-size:13px;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.legend{display:flex;gap:16px;margin-top:6px;color:var(--ink)}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+
+/* ================= SLIDE 4 ================= */
+.s4{display:grid;grid-template-rows:1fr auto;gap:22px;height:100%}
+.goals{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:44px;row-gap:22px;align-content:space-evenly}
+.goal{border-top:2px solid var(--ink);padding-top:16px;display:grid;grid-template-columns:52px 1fr;column-gap:18px;align-content:start}
+.goal svg{width:44px;height:44px;color:var(--accent);grid-row:span 3}
+.goal .code{font:600 13px "JetBrains Mono",monospace;color:var(--faint)}
+.goal h3{font-size:28px;font-weight:700;line-height:1.15;margin-top:2px}
+.goal p{margin-top:10px;font-size:18.5px;color:var(--muted);line-height:1.45}
+.oos{background:var(--warn-soft);border-radius:12px;padding:16px 22px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:baseline}
+.oos .t{font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--warn)}
+.oos ul{display:flex;gap:10px 28px;flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:18px;font-weight:600}
+.oos ul li::before{content:"";display:inline-block;width:10px;height:2px;background:var(--warn);vertical-align:middle;margin-right:9px}
+.oos p{grid-column:2;font-size:15px;color:var(--muted)}
+
+/* ================= SLIDE 5 ================= */
+.s5{display:grid;grid-template-columns:58fr 42fr;grid-template-rows:1fr auto;column-gap:34px;row-gap:18px;height:100%}
+.epics{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+.epic{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.epic .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.epic h3{font-size:16.5px;font-weight:700}
+.epic .c{font:600 12.5px "JetBrains Mono",monospace;color:var(--accent);white-space:nowrap}
+.epic p{font-size:14px;color:var(--muted);line-height:1.38;margin-top:3px}
+.pcs{display:flex;flex-direction:column;gap:9px}
+.pcs h3{font-size:15px;font-weight:600;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;letter-spacing:0;margin-bottom:2px}
+.pc{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:baseline;padding:10px 14px;background:var(--sys-soft);border-radius:10px}
+.pc .mono{font-size:13px;font-weight:600;color:var(--sys)}
+.pc span:last-child{font-size:16px;line-height:1.35}
+.totals{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,auto) 1fr;align-items:end;gap:0 40px;border-top:1.5px solid var(--ink);padding-top:12px}
+.tot .v{font:800 40px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.tot p{font-size:14px;color:var(--muted);margin-top:4px}
+.roles{justify-self:end;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.roles .role{font-size:12px;padding:5px 9px}
+
+/* ================= SLIDE 6 ================= */
+.s6{display:grid;grid-template-rows:1fr auto;gap:20px;height:100%}
+.life{position:relative;display:grid;grid-template-columns:repeat(7,1fr) 1.2fr;column-gap:20px;align-items:center}
+.nd{position:relative;background:var(--paper2);border:1px solid var(--line2);border-radius:12px;padding:11px 11px 10px;min-height:112px;display:flex;flex-direction:column;gap:6px;transition:border-color .5s var(--ease),background-color .5s var(--ease)}
+.nd .k{font:600 11.5px "JetBrains Mono",monospace;color:var(--faint)}
+.nd h3{font-size:15px;font-weight:700;line-height:1.22;font-family:"Be Vietnam Pro",sans-serif;letter-spacing:0}
+.nd .rs{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.life > .nd:not(:nth-child(7))::after{content:"";position:absolute;right:-17px;top:50%;width:14px;height:10px;transform:translateY(-50%);background:var(--line2);clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%)}
+.branch{display:flex;flex-direction:column;gap:12px}
+.branch .nd{min-height:0}
+.fork{position:absolute;pointer-events:none;color:var(--line2)}
+.tag{position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);font:600 11.5px "JetBrains Mono",monospace;color:var(--up);background:var(--up-soft);padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .5s var(--ease)}
+.lit .tag,.tag.lit{opacity:1}
+.nd.lit{border-color:var(--up);background:var(--up-soft)}
+.dec{border-top:1.5px solid var(--ink);padding-top:14px;display:grid;grid-template-rows:auto 1fr;gap:14px}
+.dec h3{font-size:22px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.opt{border:1px solid var(--line);border-radius:12px;padding:15px 18px;background:var(--paper);transition:opacity .5s var(--ease),border-color .5s var(--ease),background-color .5s var(--ease),box-shadow .5s var(--ease)}
+.opt .nm{position:relative;display:inline;font-size:18px;font-weight:700;line-height:1.3;background-image:linear-gradient(var(--down),var(--down));background-size:0 2px;background-repeat:no-repeat;background-position:0 58%;transition:background-size .6s var(--ease) .25s}
+.opt p{margin-top:8px;font-size:16.5px;color:var(--muted);line-height:1.45}
+.opt .why{display:block;font:600 11.5px "JetBrains Mono",monospace;margin-bottom:6px;color:var(--down)}
+.opt.out{opacity:.55}
+.opt.out .nm{background-size:100% 2px}
+.opt.pick{border:1.5px solid var(--up);background:var(--up-soft);box-shadow:var(--shadow)}
+.opt.pick .why{color:var(--up)}
+.formula{margin-top:10px;font:600 14px "JetBrains Mono",monospace;color:var(--ink);background:var(--paper);border-radius:8px;padding:6px 10px;display:inline-block}
+
+/* ================= SLIDE 7 ================= */
+.s7{display:grid;grid-template-columns:45fr 55fr;gap:34px;height:100%}
+.arch{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;font-size:15.5px}
+.box{border:1px solid var(--line2);background:var(--paper2);border-radius:10px;padding:12px 14px;text-align:center;font-weight:600;transition:border-color .5s var(--ease),background-color .5s var(--ease),color .5s var(--ease)}
+.box small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.vl{width:2px;height:22px;background:var(--line2);margin:0 auto}
+.procs{border:1.5px dashed var(--line2);border-radius:14px;padding:10px 12px 12px;transition:border-color .5s var(--ease),background-color .5s var(--ease)}
+.procs .cap{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:8px}
+.procs .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.procs.lit{border-color:var(--up);border-style:solid;background:var(--up-soft)}
+.procs.lit .box{border-color:var(--up);background:var(--paper)}
+.lower{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:8px;align-items:start}
+.box.lit{border-color:var(--up);background:var(--up-soft)}
+.sub{display:flex;flex-direction:column;gap:6px}
+.sub .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sub .box{font-size:13px;padding:6px 8px}
+.tbls{display:flex;flex-direction:column;gap:18px}
+.dt{font-size:15px;line-height:1.4}
+.dt caption{text-align:left;font:700 16.5px "Bricolage Grotesque",sans-serif;padding-bottom:6px}
+.dt td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;transition:opacity .5s var(--ease),background-color .5s var(--ease)}
+.dt td:first-child{font-weight:600;width:34%;white-space:nowrap}
+.dt td:last-child{color:var(--muted)}
+.dt tr.out td{opacity:.42}
+.dt tr.out td:first-child{text-decoration:line-through;text-decoration-color:var(--down);text-decoration-thickness:2px}
+.dt tr.pick td{background:var(--up-soft);opacity:1}
+.dt tr.pick td:first-child{color:var(--up)}
+.dt tr.pick td:last-child{color:var(--ink)}
+
+/* ================= SLIDE 8 ================= */
+.s8{display:grid;grid-template-rows:1fr auto;gap:14px;height:100%}
+.kts{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.kt{border:1px solid var(--line);border-radius:14px;background:var(--paper);display:grid;grid-template-rows:auto 1fr;overflow:hidden;transition:border-color .5s var(--ease),box-shadow .5s var(--ease)}
+.kt.cur{border-color:var(--ink);box-shadow:var(--shadow)}
+.kt .sit{padding:13px 18px 11px}
+.kt .sit .k{font:600 12px "JetBrains Mono",monospace;color:var(--accent)}
+.kt .sit h3{font-size:19px;font-weight:700;line-height:1.2;margin-top:2px}
+.kt .sit p{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.kt .vs{background:var(--paper2);border-top:1px solid var(--line);padding:10px 18px;display:grid;gap:6px;align-content:start;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
+.kt.open .vs{clip-path:inset(0 0 0 0)}
+.vs .ln{display:grid;grid-template-columns:44px 1fr;gap:8px;font-size:14.5px;line-height:1.38}
+.vs .ln b{font:600 11.5px/1.9 "JetBrains Mono",monospace}
+.vs .x b{color:var(--down)} .vs .x span{color:var(--muted)}
+.vs .y b{color:var(--up)} .vs .y span{font-weight:700;color:var(--ink)}
+.bar8{background:var(--ink);color:var(--paper);border-radius:12px;padding:14px 22px;font:700 20px/1.3 "Bricolage Grotesque",sans-serif;display:flex;gap:16px;align-items:baseline}
+.bar8 span{font:500 15px "Be Vietnam Pro",sans-serif;opacity:.8}
+
+/* ================= SLIDE 9 ================= */
+.d9{font-size:18px;line-height:1.4;margin-top:6px}
+.d9 th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:0 16px 10px;border-bottom:1.5px solid var(--ink)}
+.d9 td{padding:17px 16px;border-bottom:1px solid var(--line);vertical-align:baseline}
+.d9 td:nth-child(1){color:var(--faint);width:20%;text-decoration:line-through;text-decoration-color:var(--line2)}
+.d9 td:nth-child(2){font-weight:700;width:22%;color:var(--ink)}
+.d9 td:nth-child(2) .arr{color:var(--accent);margin-right:10px;font-weight:600}
+.d9 td:nth-child(3){color:var(--muted);font-size:16.5px}
+
+/* ================= SLIDE 10 ================= */
+.s10{display:grid;grid-template-rows:auto 1fr;gap:20px;height:100%}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;position:relative}
+.stg{position:relative;border:1px solid var(--line2);border-radius:10px;padding:9px 11px;font-size:13.5px;font-weight:600;line-height:1.3;background:var(--paper2);min-height:62px;transition:border-color .4s var(--ease) var(--d,0s),background-color .4s var(--ease) var(--d,0s)}
+.stg small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.stg:not(:nth-child(6))::after{content:"";position:absolute;right:-15px;top:50%;width:12px;height:10px;transform:translateY(-50%);background:var(--line2);clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%)}
+.pipe.run .stg{border-color:var(--up);background:var(--up-soft)}
+.pipe-note{grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:-6px}
+.lower10{display:grid;grid-template-columns:58fr 42fr;gap:28px;min-height:0}
+.res{display:grid;grid-template-rows:auto auto 1fr;gap:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.tile{padding:12px 18px 14px 0;border-top:1px solid var(--line)}
+.tile:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}
+.tile .v{font:800 44px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.tile p{font-size:14.5px;color:var(--muted);margin-top:5px;line-height:1.35}
+.how{font-size:14.5px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
+.how b{font-weight:600}
+.miss{background:var(--warn-soft);border-radius:12px;padding:11px 16px;align-self:start}
+.miss .t{font:600 12px "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--warn)}
+.miss ul{margin:5px 0 0;padding-left:18px;font-size:14.5px;line-height:1.45}
+.graf{border:1.5px dashed var(--line2);border-radius:12px;background:var(--paper2);display:grid;place-items:center;text-align:center;color:var(--faint);font-size:14px;overflow:hidden;position:relative}
+.graf img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.graf img[hidden]{display:none}
+.graf figcaption{padding:20px}
+.graf.has{border-style:solid;border-color:var(--line)}
+.graf.has figcaption{display:none}
+
+/* ================= SLIDE 11 ================= */
+.s11{display:flex;flex-direction:column;height:100%;gap:10px}
+.gantt{font-size:14px;line-height:1.3;table-layout:fixed}
+.gantt th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:0 8px 7px;border-bottom:1.5px solid var(--ink)}
+.gantt th.w{text-align:center;font:600 10.5px "JetBrains Mono",monospace;padding:0 0 7px}
+.gantt td{padding:0 8px;height:62px;border-bottom:1px solid var(--line);vertical-align:middle;transition:background-color .5s var(--ease),opacity .5s var(--ease)}
+.gantt td.tl{padding:0;position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 1px),var(--line) calc(100%/15 - 1px) calc(100%/15))}
+.gantt td:first-child{font-weight:600}
+.gantt td.who{font-size:13px;color:var(--muted)}
+.gantt td.kq{font-size:13px;color:var(--muted)}
+.gbar{position:absolute;top:19px;height:24px;left:calc((var(--s) - 1) * 100% / 15 + 3px);width:calc((var(--e) - var(--s) + 1) * 100% / 15 - 6px);border-radius:6px;background:var(--c1);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.gbar.two{background:linear-gradient(90deg,var(--c1) 0 50%,var(--c2) 50% 100%)}
+.gbar.grow{transform:scaleX(1)}
+.gantt tr.cur td{background:var(--accent-soft)}
+.gantt tr.cur td.tl{background:repeating-linear-gradient(90deg,var(--accent-soft) 0 calc(100%/15 - 1px),var(--line) calc(100%/15 - 1px) calc(100%/15))}
+.glegend{display:flex;gap:18px;align-items:center;font-size:13px;color:var(--muted);justify-content:flex-end}
+.glegend span{display:inline-flex;gap:6px;align-items:center}
+.glegend i{width:16px;height:10px;border-radius:3px;display:inline-block}
+.p-thanh{--c:var(--sys)} .p-binh{--c:var(--l-kho)} .p-khang{--c:var(--l-ceo)} .p-khoa{--c:var(--l-san)} .p-all{--c:var(--ink)}
+
+/* ================= SLIDE 12 ================= */
+.s12{display:grid;grid-template-rows:60fr 40fr;gap:18px;height:100%}
+.concl{display:flex;flex-direction:column;justify-content:center;gap:24px}
+.concl p.big{font:800 44px/1.12 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;max-width:24ch}
+.concl p.big em{font-style:normal;color:var(--accent)}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;gap:9px;align-items:center;font-size:16px;padding:9px 15px;border-radius:999px;background:var(--up-soft);color:var(--ink)}
+.chip svg{color:var(--up);width:18px;height:18px}
+.chip b{font-weight:600}
+.demo{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px 28px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.demo .go{font:800 30px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:16px}
+.demo .go .dot{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.demo .url{font:500 15px "JetBrains Mono",monospace;opacity:.75;margin-top:8px}
+.sku{border-collapse:collapse;font-size:14px;color:var(--paper)}
+.sku caption{font:600 12px "JetBrains Mono",monospace;text-align:left;opacity:.75;padding-bottom:6px}
+.sku th{font-weight:500;font-size:12.5px;opacity:.7;text-align:right;padding:0 0 4px 22px}
+.sku td{font:800 30px/1 "Bricolage Grotesque",sans-serif;text-align:right;padding-left:22px}
+.sku td.ctb{color:var(--accent)}
+.sku .src{font:400 11.5px "Be Vietnam Pro",sans-serif;opacity:.6;text-align:right;padding-top:6px}
+
+/* ================= DỰ PHÒNG ================= */
+.bk-t{font-size:15.5px;line-height:1.42;table-layout:fixed}
+.bk-t th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:0 14px 9px;border-bottom:1.5px solid var(--ink)}
+.bk-t td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.bk-t td:first-child{font-weight:700;width:24%}
+.bk-t td:nth-child(2){color:var(--faint);width:22%}
+.bk-t td:nth-child(3){color:var(--ink)}
+.bk-note{font-size:13.5px;color:var(--muted);margin-top:12px}
+
+/* ================= lưới xem nhanh ================= */
+.ov{position:absolute;inset:0;background:var(--bg);z-index:20;padding:30px 44px;display:flex;flex-direction:column;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s .3s}
+.ov.open{opacity:1;visibility:visible;transition:opacity .3s var(--ease),visibility 0s}
+.ov-h{display:flex;justify-content:space-between;align-items:baseline}
+.ov-h h2{font-size:24px;font-weight:800}
+.keys{font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.keys kbd{font:600 11.5px "JetBrains Mono",monospace;border:1px solid var(--line2);border-radius:5px;padding:1px 6px;background:var(--paper);color:var(--ink)}
+.grid-ov{display:grid;grid-template-columns:repeat(5,216px);gap:16px 20px;justify-content:center}
+.th{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-radius:8px}
+.th .fr{width:216px;height:121.5px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--paper);transition:border-color .2s,transform .3s var(--ease)}
+.th:hover .fr,.th:focus-visible .fr{border-color:var(--accent);transform:translateY(-2px)}
+.th.cur .fr{border:2px solid var(--accent)}
+.th .fr .slide{transform:scale(.16875);transform-origin:0 0;width:1280px;height:720px;inset:auto;left:0;top:0;opacity:1;visibility:visible;transition:none}
+.th .fr [data-in]{opacity:1;visibility:visible;transform:none;filter:none;transition:none}
+.th .lb{font-size:12.5px;color:var(--muted);display:flex;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .lb b{font:600 12px "JetBrains Mono",monospace;color:var(--ink)}
+.th.bkp .lb b{color:var(--warn)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" aria-roledescription="bộ slide">
+<div class="prog" id="prog"></div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<!-- ============ 1. MỞ ĐẦU ============ -->
+<section class="slide cover" data-title="Mở đầu" aria-label="Slide 1, Mở đầu">
+  <div class="cover-in">
+    <div class="cover-l">
+      <div class="lock" data-in="0"><img src="assets/hcmut.png" alt="Logo Trường Đại học Bách khoa, ĐHQG-HCM"><span><b>Trường Đại học Bách khoa · ĐHQG-HCM</b>Đồ án chuyên ngành</span></div>
+      <div class="brand" data-in="0" style="--d:.15s">Commerio</div>
+      <h1 data-in="0" style="--d:.3s">Phát triển Hệ thống Thương mại Điện tử Doanh nghiệp</h1>
+      <p class="pos" data-in="1">Quản lý bán hàng đa sàn cho doanh nghiệp bán lẻ</p>
+    </div>
+    <aside class="cover-r meta" data-in="1" style="--d:.12s">
+      <dl>
+        <div><dt>Giảng viên hướng dẫn</dt><dd>ThS. Nguyễn Tuấn Khôi<br>ThS. Vũ Ngọc Tú</dd></div>
+        <div><dt>Nhóm thực hiện</dt><dd>Nguyễn Công Thành<br>Nguyễn Chí Duy Khang<br>Trần Đăng Khoa<br>Vũ Lê Bình</dd></div>
+        <div><dt>Buổi bảo vệ · 25 phút</dt><dd><div class="sched"><div><b>10′</b>Thuyết trình</div><div><b>10′</b>Demo trực tiếp</div><div><b>5′</b>Hỏi đáp</div></div></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 2. BỐI CẢNH ============ -->
+<section class="slide" data-title="Bối cảnh và bốn vấn đề">
+  <header class="hd"><h2>Bán trên nhiều sàn, mỗi sàn một trang riêng</h2><span class="crit"><b>Câu 3</b>Nghiên cứu tổng quan</span></header>
+  <div class="bd"><div class="s2">
+    <div class="kpis">
+      <div class="kpi" data-in="0"><div class="v num"><span data-count="38.5" data-dec="1">38,5</span><small>tỷ USD</small></div><p>Thương mại điện tử Việt Nam năm 2025, tăng 21%</p><cite>VECOM, 2026</cite></div>
+      <div class="kpi" data-in="0" style="--d:.12s"><div class="v num">&gt;<span data-count="97">97</span><small>%</small></div><p>Phần của Shopee và TikTok Shop trong bốn sàn lớn nhất</p><cite>Metric, 2025</cite></div>
+      <div class="kpi" data-in="0" style="--d:.24s"><div class="v num"><span data-count="55.4" data-dec="1">55,4</span><small>%</small></div><p>Nhà bán hàng bán trên từ hai kênh trở lên</p><cite>Khảo sát Sapo, 2023</cite></div>
+    </div>
+    <div class="probs">
+      <div class="prob" data-in="1"><span class="n">01</span><h3>Bán quá số hàng có</h3><p>Còn một chiếc áo, Lazada và TikTok cùng nhận đơn: một đơn phải huỷ.</p></div>
+      <div class="prob" data-in="2"><span class="n">02</span><h3>Mở nhiều trang để duyệt đơn</h3><p>Mỗi sàn một Seller Center riêng, không thấy dữ liệu của sàn khác.</p></div>
+      <div class="prob" data-in="3"><span class="n">03</span><h3>Nhập hàng theo cảm tính</h3><p>Không thấy tồn tổng của mọi kênh.</p></div>
+      <div class="prob" data-in="4"><span class="n">04</span><h3>Không biết lãi thực từng kênh</h3><p>Tiền sàn trả về gộp nhiều đơn, đã trừ nhiều loại phí. Shopee và TikTok Shop thu phí giao dịch 6% mỗi đơn.</p></div>
+    </div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 3. GIẢI PHÁP HIỆN CÓ ============ -->
+<section class="slide" data-title="Các giải pháp hiện có">
+  <header class="hd"><h2>Phần mềm đa sàn đã có làm được gì</h2><span class="crit"><b>Câu 3</b>Nghiên cứu tổng quan</span></header>
+  <div class="bd"><div class="s3" data-on-class="lit-col" data-on="1">
+    <table class="cmp">
+      <colgroup><col style="width:15%"><col style="width:13%"><col style="width:15%"><col style="width:10%"><col style="width:15%"><col style="width:17%"><col class="gap" style="width:15%"></colgroup>
+      <thead><tr><th>Sản phẩm</th><th>Sàn kết nối</th><th><span class="vd">Vấn đề 01</span>Đồng bộ tồn khi có đơn</th><th><span class="vd">Vấn đề 02</span>Đơn mọi sàn trên một màn hình</th><th><span class="vd">Vấn đề 03</span>Cảnh báo tồn, gợi ý nhập</th><th><span class="vd">Vấn đề 04</span>Đối soát tiền sàn, lãi theo kênh</th><th class="gapth"><span class="vd">Kiểm soát nội bộ</span>Duyệt chứng từ, người duyệt khác người lập</th></tr></thead>
+      <tbody>
+        <tr data-in="0"><td>Seller Center<small>của từng sàn</small></td><td>1 sàn</td><td><span class="cell" data-i="no"></span></td><td><span class="cell" data-i="no"></span></td><td><span class="cell" data-i="no"></span></td><td>Chỉ đối soát sàn của mình</td><td><span class="cell" data-i="no"></span></td></tr>
+        <tr data-in="0" style="--d:.08s"><td>Sapo<small>từ 170.000đ/tháng, 1 gian hàng</small></td><td>Shopee, Lazada, TikTok Shop, Tiki</td><td><span class="cell" data-i="ok"></span></td><td><span class="cell" data-i="ok"></span></td><td><span class="cell" data-i="half">cảnh báo tồn thấp; không thấy gợi ý nhập</span></td><td><span class="cell" data-i="ok">đối soát Shopee, Lazada; báo cáo lợi nhuận theo kênh</span></td><td><span class="cell" data-i="no"></span></td></tr>
+        <tr data-in="0" style="--d:.16s"><td>Haravan<small>từ 300.000đ/tháng, 3 gian hàng</small></td><td>Shopee, Lazada, TikTok Shop, Tiki</td><td><span class="cell" data-i="ok"></span></td><td><span class="cell" data-i="ok"></span></td><td><span class="cell" data-i="no"></span></td><td><span class="cell" data-i="half">báo cáo doanh thu và phí sàn; không có đối soát tiền sàn</span></td><td><span class="cell" data-i="no"></span></td></tr>
+        <tr data-in="0" style="--d:.24s"><td>Nhanh.vn<small>khoảng 250.000đ/tháng, POS Basic cộng gói sàn</small></td><td>Shopee, Lazada, TikTok Shop, Tiki, Sendo</td><td><span class="cell" data-i="half">tồn từ sàn về phần mềm; chiều đẩy lên sàn chưa nói rõ</span></td><td><span class="cell" data-i="ok"></span></td><td><span class="cell" data-i="half">hạn mức tồn, dự báo nhập (gói POS Pro)</span></td><td><span class="cell" data-i="ok">đối soát Shopee, Lazada, TikTok Shop; lợi nhuận theo kênh</span></td><td><span class="cell" data-i="no"></span></td></tr>
+        <tr class="me" data-in="2"><td>Commerio</td><td>Lazada, TikTok Shop</td><td><span class="cell" data-i="ok">giữ hàng ngay khi đơn về; tách tồn kho, tạm giữ, có thể bán</span></td><td><span class="cell" data-i="ok"></span></td><td><span class="cell" data-i="ok">ngưỡng tồn và gợi ý nhập theo tốc độ bán</span></td><td><span class="cell" data-i="ok">đối soát và lãi theo từng đơn</span></td><td><span class="cell" data-i="ok"></span></td></tr>
+      </tbody>
+    </table>
+    <div class="notes3">
+      <div>Tra trên trang chính thức của từng hãng ngày 02/12/2026. Dấu gạch nghĩa là trang không nói tới, không khẳng định sản phẩm không có.
+        <div class="legend"><span><span class="cell" data-i="ok"></span>có</span><span><span class="cell" data-i="half"></span>có một phần</span><span><span class="cell" data-i="no"></span>không thấy trên trang chính thức</span></div></div>
+      <div>Ba nguồn rút yêu cầu: quy trình bán hàng đa sàn · các phần mềm đang có · tài liệu API của Lazada và TikTok Shop.</div>
+    </div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 4. MỤC TIÊU ============ -->
+<section class="slide" data-title="Mục tiêu và phạm vi">
+  <header class="hd"><h2>Bốn mục tiêu của đề tài</h2><span class="crit"><b>Câu 1</b>Mục tiêu của đề tài</span></header>
+  <div class="bd"><div class="s4">
+    <div class="goals">
+      <div class="goal" data-in="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M12 2v20M2 12h20" stroke-dasharray="1.5 2"/></svg>
+        <span class="code">M1</span><h3>Nhiều công ty, dữ liệu tách riêng</h3><p>Một hệ thống web cho nhiều công ty dùng chung, dữ liệu của mỗi công ty tách riêng.</p></div>
+      <div class="goal" data-in="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/><circle cx="12" cy="12" r="2.2"/></svg>
+        <span class="code">M2</span><h3>Trọn chuỗi nghiệp vụ, 8 epic</h3><p>Công ty và người dùng, nhập hàng, sản phẩm và giá, gian hàng và lên sàn, đơn và kiện, tồn kho, trả hàng, tiền.</p></div>
+      <div class="goal" data-in="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 12l-2 2 2 2M14 12l2 2-2 2"/></svg>
+        <span class="code">M3</span><h3>Đặc tả và nền tảng kỹ thuật</h3><p>SRS, use case, DFD, ERD, OpenAPI. Bốn lớp, Zod, OAuth2/JWT, RBAC, State Machine, SSE.</p></div>
+      <div class="goal" data-in="3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span class="code">M4</span><h3>Kiểm thử và vận hành</h3><p>Kiểm thử tự động, đóng gói Docker, chạy trên Kubernetes, giám sát bằng Prometheus và Grafana.</p></div>
+    </div>
+    <div class="oos" data-in="4">
+      <span class="t">NGOÀI PHẠM VI</span>
+      <ul><li>Giỏ hàng và tài khoản người mua</li><li>Cổng thanh toán</li><li>Hoá đơn điện tử</li></ul>
+      <p>Khách đặt trên sàn và không đăng nhập hệ thống. Commerio là công cụ cho người bán.</p>
+    </div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 5. YÊU CẦU ============ -->
+<section class="slide" data-title="Yêu cầu của hệ thống">
+  <header class="hd"><h2>Yêu cầu: 8 epic, mỗi yêu cầu kiểm được</h2><span class="crit"><b>Câu 2</b>Phát biểu yêu cầu</span></header>
+  <div class="bd"><div class="s5">
+    <div class="epics">
+      <div class="epic" data-in="0" style="--d:0s"><div class="top"><h3>Công ty và người dùng</h3><span class="c">7 YC</span></div><p>Tạo vai trò riêng từ các quyền chi tiết</p></div>
+      <div class="epic" data-in="0" style="--d:.06s"><div class="top"><h3>Nhập hàng</h3><span class="c">6 YC</span></div><p>Đề nghị nhập gửi CEO duyệt; ghi sổ phiếu nhận thì tồn tăng</p></div>
+      <div class="epic" data-in="0" style="--d:.12s"><div class="top"><h3>Sản phẩm và giá</h3><span class="c">3 YC</span></div><p>Biến thể, hình ảnh, quy tắc sinh mã SKU</p></div>
+      <div class="epic" data-in="0" style="--d:.18s"><div class="top"><h3>Gian hàng và lên sàn</h3><span class="c">6 YC</span></div><p>Tự cập nhật tồn và giá lên mọi gian hàng</p></div>
+      <div class="epic" data-in="0" style="--d:.24s"><div class="top"><h3>Đơn và kiện</h3><span class="c">5 YC</span></div><p>Tự lấy đơn từ các sàn, không sót, không trùng</p></div>
+      <div class="epic" data-in="0" style="--d:.30s"><div class="top"><h3>Tồn kho</h3><span class="c">3 YC</span></div><p>Thẻ kho ghi từng lần tồn tăng, giảm</p></div>
+      <div class="epic" data-in="0" style="--d:.36s"><div class="top"><h3>Trả hàng</h3><span class="c">2 YC</span></div><p>Kiểm hàng trả, chia bán lại, hỏng, trả nhà cung cấp</p></div>
+      <div class="epic" data-in="0" style="--d:.42s"><div class="top"><h3>Tiền</h3><span class="c">5 YC</span></div><p>Khớp quyết toán của sàn với sổ theo từng đơn</p></div>
+    </div>
+    <div class="pcs" data-in="1">
+      <h3>5 trong 15 yêu cầu phi chức năng</h3>
+      <div class="pc"><span class="mono">PC-03</span><span>Cô lập dữ liệu giữa các công ty</span></div>
+      <div class="pc"><span class="mono">PC-02</span><span>Phân quyền đến từng loại số liệu</span></div>
+      <div class="pc"><span class="mono">PC-05</span><span>Tồn không âm khi nhiều đơn về cùng lúc</span></div>
+      <div class="pc"><span class="mono">PC-06</span><span>Chuyển trạng thái theo State Machine</span></div>
+      <div class="pc"><span class="mono">PC-09</span><span>Sàn lỗi thì thử lại; đơn về hai lần chỉ ghi một lần</span></div>
+    </div>
+    <div class="totals" data-in="2">
+      <div class="tot"><div class="v num" data-count="37">37</div><p>yêu cầu chức năng</p></div>
+      <div class="tot"><div class="v num" data-count="15">15</div><p>phi chức năng</p></div>
+      <div class="tot"><div class="v num" data-count="29">29</div><p>use case</p></div>
+      <div class="tot"><div class="v num" data-count="101">101</div><p>user story</p></div>
+      <div class="roles">Bốn vai trò <span class="role r-ceo">CEO</span><span class="role r-admin">Admin</span><span class="role r-sale">Sale</span><span class="role r-kho">Nhân viên kho</span></div>
+    </div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 6. VÒNG ĐỜI ============ -->
+<section class="slide" data-title="Giải pháp nghiệp vụ: vòng đời hàng hoá">
+  <header class="hd"><h2>Vòng đời một món hàng</h2><span class="crit"><b>Câu 4</b>Giải pháp</span></header>
+  <div class="bd"><div class="s6">
+    <div class="life" id="life">
+      <div class="nd" data-in="0" style="--d:0s"><span class="k">1</span><h3>Đề nghị nhập</h3><div class="rs"><span class="role r-kho">Kho</span></div></div>
+      <div class="nd" data-in="0" style="--d:.1s"><span class="k">2</span><h3>Duyệt, đặt nhà cung cấp</h3><div class="rs"><span class="role r-ceo">CEO</span></div></div>
+      <div class="nd" data-in="0" style="--d:.2s"><span class="k">3</span><h3>Nhận hàng, ghi sổ: tồn tăng</h3><div class="rs"><span class="role r-kho">Kho</span></div></div>
+      <div class="nd" data-in="0" style="--d:.3s"><span class="k">4</span><h3>Lên sàn với giá theo gian hàng</h3><div class="rs"><span class="role r-admin">Admin</span></div></div>
+      <div class="nd" data-on="2" data-in="0" style="--d:.4s"><span class="k">5</span><h3>Lấy đơn từ sàn</h3><div class="rs"><span class="role r-he">Hệ thống</span><span class="role r-sale">Sale</span></div><span class="tag">giữ hàng</span></div>
+      <div class="nd" data-on="2" data-in="0" style="--d:.5s"><span class="k">6</span><h3>Đóng gói, bàn giao vận chuyển</h3><div class="rs"><span class="role r-kho">Kho</span></div><span class="tag">trừ tồn</span></div>
+      <div class="nd" data-in="0" style="--d:.6s"><span class="k">7</span><h3>Giao tới khách</h3><div class="rs"><span class="role r-he">Hệ thống</span></div></div>
+      <div class="branch" data-in="0" style="--d:.75s">
+        <div class="nd"><span class="k">7a</span><h3>Hàng quay về, nhập lại</h3><div class="rs"><span class="role r-sale">Sale</span><span class="role r-kho">Kho</span></div></div>
+        <div class="nd"><span class="k">7b</span><h3>Đối soát tiền, tính lãi</h3><div class="rs"><span class="role r-admin">Admin</span><span class="role r-ceo">CEO</span></div></div>
+      </div>
+      <svg class="fork" data-in="0" style="--d:.7s" aria-hidden="true"></svg>
+    </div>
+    <div class="dec">
+      <h3 data-in="1">Trừ tồn lúc nào?</h3>
+      <div class="opts">
+        <div class="opt" data-in="1" data-out="1"><span class="why">Loại</span><span class="nm">Trừ ngay khi đơn về</span><p>Đơn huỷ trước khi giao phải cộng lại; số trên máy không khớp hàng trên kệ.</p></div>
+        <div class="opt" data-in="1" data-out="1" style="--d:.12s"><span class="why">Loại</span><span class="nm">Chỉ trừ khi bàn giao, không giữ</span><p>Từ lúc đơn về tới lúc giao, sàn khác vẫn bán được món đó: bán trùng.</p></div>
+        <div class="opt" data-in="2" data-pick="2"><span class="why">Chọn</span><span class="nm">Giữ khi đơn về, trừ khi bàn giao</span><p>Tồn kho khớp kệ; số có thể bán được đẩy lên mọi sàn.</p><span class="formula">Có thể bán = Tồn kho − Tạm giữ</span></div>
+      </div>
+    </div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 7. KIẾN TRÚC ============ -->
+<section class="slide" data-title="Kiến trúc: các phương án và lựa chọn">
+  <header class="hd"><h2>Kiến trúc: một mã nguồn, ba tiến trình</h2><span class="crit"><b>Câu 4</b>Giải pháp</span></header>
+  <div class="bd"><div class="s7">
+    <div class="arch" data-in="0">
+      <div class="box">Trình duyệt<small>React, Vite</small></div>
+      <div class="vl"></div>
+      <div class="box">Caddy<small>HTTPS, chuyển yêu cầu</small></div>
+      <div class="vl"></div>
+      <div class="procs" data-on="1">
+        <div class="cap">Modular monolith · 6 module · chạy thành 3 loại tiến trình</div>
+        <div class="row"><div class="box">API</div><div class="box">Việc nền</div><div class="box">Thời gian thực<small>SSE</small></div></div>
+      </div>
+      <div class="vl"></div>
+      <div class="lower">
+        <div class="box" data-on="2">PostgreSQL<small>dữ liệu, RLS, pg-boss</small></div>
+        <div class="box" data-on="2">Kafka<small>chở sự kiện</small></div>
+        <div class="sub"><div class="box">Adapter mỗi sàn</div><div class="pair"><div class="box">Lazada</div><div class="box">TikTok Shop</div></div></div>
+      </div>
+    </div>
+    <div class="tbls">
+      <table class="dt" data-in="0" style="--d:.1s">
+        <caption>Kiến trúc</caption>
+        <tbody>
+          <tr data-out="1"><td>Monolith thường</td><td>Các phần gọi lẫn nhau tự do, càng làm càng khó sửa</td></tr>
+          <tr data-out="1"><td>Microservice</td><td>Nghiệp vụ trải nhiều module phải bù trừ bằng saga; bốn người, một máy chủ không vận hành nổi nhiều dịch vụ</td></tr>
+          <tr data-pick="1"><td>Modular monolith</td><td>Một giao dịch cho nghiệp vụ nhiều module; ranh giới 6 module kiểm bằng dependency-cruiser mỗi lần build</td></tr>
+        </tbody>
+      </table>
+      <table class="dt" data-in="0" style="--d:.2s">
+        <caption>Sự kiện và việc nền</caption>
+        <tbody>
+          <tr data-out="2"><td>Chỉ Kafka</td><td>Không có lịch chạy, thử lại giãn cách, hàng giữ việc lỗi</td></tr>
+          <tr data-out="2"><td>RabbitMQ</td><td>Tin xoá khi đã nhận, không đọc lại được; vẫn không có lịch chạy</td></tr>
+          <tr data-out="2"><td>BullMQ</td><td>Cần Redis; việc không tạo được trong cùng giao dịch ghi dữ liệu</td></tr>
+          <tr data-pick="2"><td>Kafka + pg-boss</td><td>Kafka chở sự kiện cho nhiều bên; pg-boss chạy việc có lịch ngay trong PostgreSQL, không thêm dịch vụ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 8. BỐN KHÓ KHĂN ============ -->
+<section class="slide" data-title="Bốn khó khăn kỹ thuật">
+  <header class="hd"><h2>Bốn khó khăn kỹ thuật tiêu biểu</h2><span class="crit"><b>Câu 4</b>Giải pháp</span></header>
+  <div class="bd"><div class="s8">
+    <div class="kts">
+      <article class="kt" data-open="1" data-only="1">
+        <div class="sit"><span class="k">KT-01</span><h3>Cô lập dữ liệu nhiều công ty</h3><p>Nhiều công ty chung một cơ sở dữ liệu; một truy vấn quên lọc là lộ.</p></div>
+        <div class="vs"><div class="ln x"><b>LOẠI</b><span>Lọc trong mã ứng dụng: sót là lộ</span></div><div class="ln x"><b>LOẠI</b><span>Mỗi công ty một cơ sở dữ liệu: tốn, đổi cấu trúc phải chạy cho từng cơ sở</span></div><div class="ln y"><b>CHỌN</b><span>Row-Level Security</span></div></div>
+      </article>
+      <article class="kt" data-open="2" data-only="2">
+        <div class="sit"><span class="k">KT-03</span><h3>Hai đơn cùng giữ món cuối</h3><p>Hai đơn từ hai sàn về cùng lúc, kho chỉ còn một món.</p></div>
+        <div class="vs"><div class="ln x"><b>LOẠI</b><span>Đọc tồn rồi kiểm trong mã: cả hai cùng thấy còn 1</span></div><div class="ln y"><b>CHỌN</b><span>Khoá dòng + CHECK tồn ≥ 0</span></div></div>
+      </article>
+      <article class="kt" data-open="3" data-only="3">
+        <div class="sit"><span class="k">KT-04</span><h3>Lấy đơn mới từ sàn</h3><p>Đơn phải về đủ, không sót, không ghi trùng.</p></div>
+        <div class="vs"><div class="ln x"><b>LOẠI</b><span>Sàn đẩy thông báo: Lazada đòi chứng chỉ OV/EV của doanh nghiệp</span></div><div class="ln y"><b>CHỌN</b><span>Kéo 5 phút một lần, lượt gối nhau, UNIQUE chống ghi trùng</span></div></div>
+      </article>
+      <article class="kt" data-open="4" data-only="4">
+        <div class="sit"><span class="k">KT-11</span><h3>Lưu xong nhưng báo lên sàn lỗi</h3><p>Dữ liệu đã ghi, lời gọi sàn thất bại giữa chừng.</p></div>
+        <div class="vs"><div class="ln x"><b>LOẠI</b><span>Gọi sàn ngay trong yêu cầu: sàn chậm thì người dùng chờ</span></div><div class="ln x"><b>LOẠI</b><span>Gửi sau khi lưu: lỗi giữa chừng là mất tin</span></div><div class="ln y"><b>CHỌN</b><span>Transactional outbox</span></div></div>
+      </article>
+    </div>
+    <div class="bar8" data-in="5">Bất biến quan trọng nhất đặt ở cơ sở dữ liệu <span>Mã có sót thì dữ liệu vẫn đúng.</span></div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 9. KHÁC ĐỀ BÀI ============ -->
+<section class="slide" data-title="Những điểm khác với đề bài">
+  <header class="hd"><h2>Năm điểm nhóm làm khác đề bài</h2><span class="crit"><b>Câu 4</b>Giải pháp</span></header>
+  <div class="bd">
+    <table class="d9">
+      <thead><tr><th>Đề bài</th><th>Nhóm dùng</th><th>Vì sao</th></tr></thead>
+      <tbody>
+        <tr data-in="1"><td>MongoDB</td><td><span class="arr">→</span>PostgreSQL</td><td>RLS, khoá dòng, CHECK, UNIQUE, số thập phân; dữ liệu sàn vẫn lưu ở cột JSON</td></tr>
+        <tr data-in="2"><td>Next.js 16</td><td><span class="arr">→</span>Vite + React</td><td>Trang quản trị sau đăng nhập, không cần render phía máy chủ hay SEO</td></tr>
+        <tr data-in="3"><td>WebSocket hoặc SSE</td><td><span class="arr">→</span>SSE</td><td>Thông báo một chiều; đi qua proxy như HTTP thường; trình duyệt tự kết nối lại</td></tr>
+        <tr data-in="4"><td>Cypress</td><td><span class="arr">→</span>Playwright</td><td>Chạy song song có sẵn; bộ Cypress mất 55 phút trên CI</td></tr>
+        <tr data-in="5"><td>Redis</td><td><span class="arr">→</span>Hoãn</td><td>Hàng việc, khoá, đếm hạn mức đã làm bằng PostgreSQL; bớt một dịch vụ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 10. KẾT QUẢ ============ -->
+<section class="slide" data-title="Kết quả: triển khai và kiểm thử">
+  <header class="hd"><h2>Triển khai tự động, kiểm thử trên staging</h2></header>
+  <div class="bd"><div class="s10">
+    <div class="pipe" data-on-class="run" data-on="0">
+      <div class="stg" style="--d:.1s">Pull Request</div>
+      <div class="stg" style="--d:.35s">Kiểm ranh giới, lint, test<small>3 phần song song</small></div>
+      <div class="stg" style="--d:.6s">Gộp vào main</div>
+      <div class="stg" style="--d:.85s">Build image</div>
+      <div class="stg" style="--d:1.1s">Migration, triển khai k3s<small>blue-green · rolling</small></div>
+      <div class="stg" style="--d:1.35s">Chạy hộp đen vào staging</div>
+      <p class="pipe-note">Bước trước đỏ thì bước sau không chạy.</p>
+    </div>
+    <div class="lower10">
+      <div class="res">
+        <div class="tiles" data-in="1">
+          <div class="tile"><div class="v num" data-count="5814" data-sep="1">5.814</div><p>test unit và integration backend, CI ngày 25/11</p></div>
+          <div class="tile"><div class="v num"><span data-count="115">115</span>/115</div><p>ca hộp đen đạt khi chạy vào staging</p></div>
+          <div class="tile"><div class="v num" data-count="897">897</div><p>test giao diện</p></div>
+          <div class="tile"><div class="v num" data-count="4">4</div><p>luồng nghiệp vụ chạy trọn trên staging</p></div>
+        </div>
+        <p class="how" data-in="1" style="--d:.2s"><b>Cách sinh ca:</b> mỗi mũi tên của biểu đồ trạng thái là một ca đúng, mỗi thao tác không có mũi tên là một ca bị chặn.</p>
+        <div class="miss" data-in="2"><span class="t">CHƯA ĐẠT</span><ul><li>Hiệu năng chưa đo</li><li>E2E với backend thật còn 5 ca lỗi</li><li>Cảnh báo và đổi phiên bản không ngừng phục vụ chưa kiểm</li></ul></div>
+      </div>
+      <figure class="graf" id="graf" data-in="0" style="--d:.4s"><figcaption>Ảnh Grafana: số yêu cầu, độ trễ, lỗi của từng tiến trình.<br>Đặt ảnh chụp vào <span class="mono">assets/grafana.png</span></figcaption></figure>
+    </div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 11. KẾ HOẠCH ============ -->
+<section class="slide" data-title="Kế hoạch giai đoạn kế tiếp">
+  <header class="hd"><h2>Kế hoạch 15 tuần tới</h2><span class="crit"><b>Câu 5</b>Kế hoạch giai đoạn kế tiếp</span></header>
+  <div class="bd"><div class="s11">
+    <div class="glegend"><span><i style="background:var(--sys)"></i>Thành</span><span><i style="background:var(--l-kho)"></i>Bình</span><span><i style="background:var(--l-ceo)"></i>Khang</span><span><i style="background:var(--l-san)"></i>Khoa</span><span><i style="background:var(--ink)"></i>Cả nhóm</span></div>
+    <table class="gantt">
+      <colgroup><col style="width:27%"><col style="width:11%"><col style="width:42%"><col style="width:20%"></colgroup>
+      <thead><tr><th>Nội dung</th><th>Người làm</th><th class="w"><div style="display:grid;grid-template-columns:repeat(15,1fr)"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div></th><th>Kết quả mong đợi</th></tr></thead>
+      <tbody>
+        <tr data-only="1"><td>Hoàn thiện trả hàng; chạy trọn 7 luồng trên staging</td><td class="who">Thành, Bình</td><td class="tl"><i class="gbar two" data-grow="1" style="--s:1;--e:3;--c1:var(--sys);--c2:var(--l-kho)"></i></td><td class="kq">7/7 luồng kiểm tay đạt</td></tr>
+        <tr data-only="2"><td>TikTok Shop: kết nối, lấy đơn, cập nhật tồn</td><td class="who">Thành, Khoa</td><td class="tl"><i class="gbar two" data-grow="2" style="--s:2;--e:6;--c1:var(--sys);--c2:var(--l-san)"></i></td><td class="kq">Đơn TikTok đi trọn vòng như đơn Lazada</td></tr>
+        <tr data-only="3"><td>Sửa E2E backend thật; sinh test từ biểu đồ trạng thái</td><td class="who">Bình, Khang</td><td class="tl"><i class="gbar two" data-grow="3" style="--s:1;--e:8;--c1:var(--l-kho);--c2:var(--l-ceo)"></i></td><td class="kq">E2E xanh mỗi đêm; mọi story có ca tự động</td></tr>
+        <tr data-only="4"><td>Đo hiệu năng k6, thử xoá pod, đổi phiên bản</td><td class="who">Thành, Bình</td><td class="tl"><i class="gbar two" data-grow="4" style="--s:7;--e:9;--c1:var(--sys);--c2:var(--l-kho)"></i></td><td class="kq">p95, tỉ lệ lỗi trên Grafana</td></tr>
+        <tr data-only="5"><td>Redis làm bộ đệm danh mục, bảng giá</td><td class="who">Khang</td><td class="tl"><i class="gbar" data-grow="5" style="--s:9;--e:11;--c1:var(--l-ceo)"></i></td><td class="kq">Giải KT-12; so độ trễ trước, sau</td></tr>
+        <tr data-only="6"><td>Trợ lý AI tư vấn nhập hàng, lãi lỗ</td><td class="who">Khang, Khoa</td><td class="tl"><i class="gbar two" data-grow="6" style="--s:10;--e:14;--c1:var(--l-ceo);--c2:var(--l-san)"></i></td><td class="kq">Trả lời đúng phạm vi quyền người hỏi</td></tr>
+        <tr data-only="7"><td>Viết báo cáo, chuẩn bị bảo vệ</td><td class="who">Cả nhóm</td><td class="tl"><i class="gbar" data-grow="7" style="--s:13;--e:15;--c1:var(--ink)"></i></td><td class="kq">Báo cáo và demo hoàn chỉnh</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ 12. KẾT LUẬN ============ -->
+<section class="slide" data-title="Kết luận, chuyển sang demo">
+  <header class="hd"><h2>Kết luận</h2></header>
+  <div class="bd"><div class="s12">
+    <div class="concl">
+      <p class="big" data-in="0">Commerio đi trọn vòng đời hàng hoá <em>trên sàn thật</em>, chạy trên Kubernetes.</p>
+      <div class="chips" data-in="1">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><b>Đặc tả và nền tảng</b>đạt</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><b>Nghiệp vụ</b>4 luồng trên staging</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><b>Vận hành</b>tự triển khai, tự kiểm</span>
+      </div>
+    </div>
+    <div class="demo" data-in="2">
+      <div><div class="go"><span class="dot"></span>Demo trực tiếp trên staging</div><div class="url">116-118-6-7.sslip.io · công ty Jastech</div></div>
+      <table class="sku">
+        <caption>AO-0001-DEN · đầu buổi</caption>
+        <thead><tr><th>Tồn kho</th><th>Tạm giữ</th><th>Có thể bán</th></tr></thead>
+        <tbody><tr><td class="num">99</td><td class="num">0</td><td class="num ctb">99</td></tr><tr><td colspan="3" class="src">số dự kiến theo kịch bản demo</td></tr></tbody>
+      </table>
+    </div>
+  </div></div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ DỰ PHÒNG ============ -->
+<section class="slide backup" data-title="Backend: 5 quyết định" data-bk="A">
+  <header class="hd"><h2>Backend: năm quyết định</h2><span class="crit"><b>Câu 4</b>Giải pháp</span></header>
+  <div class="bd">
+    <table class="bk-t"><thead><tr><th>Quyết định</th><th>Phương án khác</th><th>Vì sao chọn</th></tr></thead><tbody>
+      <tr><td>Express 5</td><td>NestJS</td><td>Cơ chế module và tiêm phụ thuộc của NestJS trùng vai trò với ranh giới đã kiểm bằng dependency-cruiser; Express 5 tự chuyển lỗi bất đồng bộ tới bộ xử lý tập trung</td></tr>
+      <tr><td>Drizzle ORM</td><td>Prisma; TypeORM</td><td>Cần viết thẳng câu khoá dòng, đặt công ty vào phiên đầu giao dịch. Prisma không có câu khoá dòng trong API truy vấn; TypeORM che câu SQL thật</td></tr>
+      <tr><td>Zod</td><td>Joi; class-validator</td><td>Một khai báo sinh cả kiểu TypeScript lẫn đặc tả OpenAPI; Joi không suy ra kiểu, class-validator đòi mỗi dữ liệu vào là một lớp</td></tr>
+      <tr><td>Máy trạng thái khai báo bằng bảng</td><td>Mẫu State; XState</td><td>Các bước chuyển khác nhau chủ yếu ở điều kiện (quyền, người duyệt khác người lập). Mỗi lần chuyển phải ghi cùng giao dịch với lịch sử và outbox; XState chạy trong bộ nhớ</td></tr>
+      <tr><td>Số thập phân<br><span class="mono" style="font-weight:500;font-size:13px">decimal.js · numeric</span></td><td>Số thực; số nguyên lớn</td><td>Số thực cộng dồn sai số làm tròn; số nguyên lớn không biểu diễn được phần lẻ của phí theo phần trăm</td></tr>
+    </tbody></table>
+  </div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide backup" data-title="Bảo mật: 4 quyết định" data-bk="B">
+  <header class="hd"><h2>Bảo mật: bốn quyết định</h2><span class="crit"><b>Câu 4</b>Giải pháp</span></header>
+  <div class="bd">
+    <table class="bk-t"><thead><tr><th>Quyết định</th><th>Phương án khác</th><th>Vì sao chọn</th></tr></thead><tbody>
+      <tr><td>JWT ký bất đối xứng</td><td>Phiên lưu phía máy chủ</td><td>Tiến trình API và thời gian thực đều tự kiểm token bằng khoá công khai, không cần kho phiên chung (thường là Redis). Thu hồi được bù bằng việc đọc trạng thái tài khoản ở mỗi yêu cầu</td></tr>
+      <tr><td>Argon2id</td><td>bcrypt</td><td>Khuyến nghị đầu tiên của OWASP; tốn cả bộ nhớ nên khó dò song song bằng phần cứng chuyên dụng</td></tr>
+      <tr><td>RBAC theo quyền chi tiết</td><td>Kiểm theo tên vai trò</td><td>Chặn được đến từng loại số liệu; công ty tự tạo vai trò mà không phải sửa mã</td></tr>
+      <tr><td>AES-256-GCM cho token gian hàng</td><td>AES-CBC</td><td>GCM kèm mã xác thực, bản mã bị sửa thì giải mã báo lỗi</td></tr>
+    </tbody></table>
+  </div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide backup" data-title="Tích hợp và thời gian thực: 4 quyết định" data-bk="C">
+  <header class="hd"><h2>Tích hợp và thời gian thực: bốn quyết định</h2><span class="crit"><b>Câu 4</b>Giải pháp</span></header>
+  <div class="bd">
+    <table class="bk-t"><thead><tr><th>Quyết định</th><th>Phương án khác</th><th>Vì sao chọn</th></tr></thead><tbody>
+      <tr><td>SSE</td><td>WebSocket; hỏi định kỳ</td><td>WebSocket hai chiều mà hệ thống không dùng, phải tự viết kết nối lại; hỏi định kỳ trễ một chu kỳ, tốn lượt gọi</td></tr>
+      <tr><td>Adapter và registry cho mỗi sàn</td><td>Viết riêng luồng cho từng sàn</td><td>Thêm sàn chỉ là thêm một adapter, nghiệp vụ và giao diện không đổi</td></tr>
+      <tr><td>Tự ký HMAC-SHA256</td><td>SDK Lazada cho Node.js</td><td>SDK không có kiểu TypeScript, gói kèm thư viện HTTP riêng; phần ký chỉ vài dòng</td></tr>
+      <tr><td>Sàn giả lập bằng WireMock</td><td>Prism (theo OpenAPI); máy chủ giả tự viết</td><td>Lazada không công bố OpenAPI; WireMock có kịch bản nhiều bước để giả giao thất bại, thất lạc, token hết hạn</td></tr>
+    </tbody></table>
+  </div>
+  <footer class="ft"><span>Commerio · Đồ án chuyên ngành</span><span class="pg"></span></footer>
+</section>
+
+<!-- ============ LƯỚI XEM NHANH ============ -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Xem nhanh các slide">
+  <div class="ov-h"><h2>Tất cả slide</h2>
+    <div class="keys"><span><kbd>→</kbd> <kbd>Space</kbd> bước sau</span><span><kbd>←</kbd> bước trước</span><span><kbd>G</kbd> lưới này</span><span><kbd>P</kbd> dự phòng</span><span><kbd>F</kbd> toàn màn hình</span><span><kbd>T</kbd> sáng / tối</span><span><kbd>Esc</kbd> đóng</span></div>
+  </div>
+  <div class="grid-ov" id="gridOv"></div>
+</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+const root = document.documentElement;
+const stage = document.getElementById("stage");
+const all = [...stage.querySelectorAll(":scope > .slide")];
+const main = all.filter(s => !s.classList.contains("backup"));
+const backs = all.filter(s => s.classList.contains("backup"));
+const prog = document.getElementById("prog");
+const live = document.getElementById("live");
+const ov = document.getElementById("ov");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TKEY = "commerio-slide-theme";
+
+/* ---- biểu tượng trạng thái ---- */
+const ICON = {
+  ok: '<svg class="ic ok" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="có"><path d="M3 8.5l3.2 3L13 4.5"/></svg>',
+  half: '<svg class="ic half" viewBox="0 0 16 16" aria-label="có một phần"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>',
+  no: '<svg class="ic no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="không thấy trên trang chính thức"><path d="M4 8h8"/></svg>'
+};
+stage.querySelectorAll(".cell[data-i]").forEach(c => { c.insertAdjacentHTML("afterbegin", ICON[c.dataset.i]); });
+
+/* ---- chân trang ---- */
+main.forEach((s, i) => { const p = s.querySelector(".pg"); if (p) p.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b> / 12`; });
+backs.forEach(s => { const p = s.querySelector(".pg"); if (p) p.outerHTML = `<span class="bk">DỰ PHÒNG ${s.dataset.bk}</span>`; });
+
+/* ---- số bước của mỗi slide ---- */
+const ATTRS = ["in", "out", "on", "pick", "only", "open", "grow"];
+function maxStep(s) {
+  let m = 0;
+  s.querySelectorAll(ATTRS.map(a => `[data-${a}]`).join(",")).forEach(e => {
+    ATTRS.forEach(a => { if (e.dataset[a] !== undefined) m = Math.max(m, +e.dataset[a]); });
+  });
+  return m;
+}
+const steps = new Map(all.map(s => [s, maxStep(s)]));
+
+/* ---- đếm số ---- */
+const fmt = (v, dec, sep) => {
+  let s = dec ? v.toFixed(dec).replace(".", ",") : String(Math.round(v));
+  if (sep) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return s;
+};
+function count(el) {
+  if (el._counted) return; el._counted = true;
+  const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), sep = !!el.dataset.sep;
+  if (reduce) { el.textContent = fmt(to, dec, sep); return; }
+  const t0 = performance.now(), dur = 1100;
+  const tick = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(2, -10 * k);
+    el.textContent = fmt(k >= 1 ? to : to * e, dec, sep);
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ---- vẽ nhánh rẽ ở slide 6 ---- */
+function drawFork() {
+  const life = document.getElementById("life"); if (!life) return;
+  const svg = life.querySelector(".fork");
+  const nodes = life.querySelectorAll(":scope > .nd");
+  const from = nodes[nodes.length - 1];
+  const br = life.querySelectorAll(".branch .nd");
+  const L = life.getBoundingClientRect(), k = (L.width / life.offsetWidth) || 1;
+  const rel = r => ({ x: (r.left - L.left) / k, y: (r.top - L.top) / k, w: r.width / k, h: r.height / k });
+  const a = rel(from.getBoundingClientRect()), b1 = rel(br[0].getBoundingClientRect()), b2 = rel(br[1].getBoundingClientRect());
+  const x0 = a.x + a.w, y0 = a.y + a.h / 2, x1 = b1.x, mx = x0 + (x1 - x0) / 2;
+  const ya = b1.y + b1.h / 2, yb = b2.y + b2.h / 2;
+  svg.setAttribute("style", `left:0;top:0;width:${life.offsetWidth}px;height:${life.offsetHeight}px;--d:${svg.style.getPropertyValue("--d")}`);
+  svg.setAttribute("viewBox", `0 0 ${life.offsetWidth} ${life.offsetHeight}`);
+  const head = (y) => `M${x1 - 7} ${y - 4.5} L${x1 - 1} ${y} L${x1 - 7} ${y + 4.5}`;
+  svg.innerHTML = `<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M${x0 + 2} ${y0} H${mx} M${mx} ${ya} V${yb} M${mx} ${ya} H${x1 - 2} M${mx} ${yb} H${x1 - 2}"/><path d="${head(ya)}"/><path d="${head(yb)}"/></g>`;
+}
+
+/* ---- ảnh Grafana nếu có ---- */
+(() => {
+  const fig = document.getElementById("graf"), img = new Image();
+  img.alt = "Bảng Grafana: số yêu cầu, độ trễ, lỗi của từng tiến trình";
+  img.onload = () => { fig.prepend(img); fig.classList.add("has"); };
+  img.src = "assets/grafana.png";
+})();
+
+/* ---- trạng thái ---- */
+let cur = main[0], step = 0, prev = null;
+
+function apply(s, k) {
+  const q = sel => s.querySelectorAll(sel);
+  q("[data-in]").forEach(e => {
+    const on = +e.dataset.in <= k;
+    e.classList.toggle("shown", on);
+    if (on) e.querySelectorAll("[data-count]").forEach(count);
+  });
+  q("[data-count]").forEach(e => { if (!e.closest("[data-in]")) count(e); });
+  q("[data-out]").forEach(e => e.classList.toggle("out", +e.dataset.out <= k));
+  q("[data-pick]").forEach(e => e.classList.toggle("pick", +e.dataset.pick <= k));
+  q("[data-on]").forEach(e => e.classList.toggle(e.dataset.onClass || "lit", +e.dataset.on <= k));
+  q("[data-only]").forEach(e => e.classList.toggle("cur", +e.dataset.only === k));
+  q("[data-open]").forEach(e => e.classList.toggle("open", +e.dataset.open <= k));
+  q("[data-grow]").forEach(e => e.classList.toggle("grow", +e.dataset.grow <= k));
+}
+function reset(s) {
+  s.querySelectorAll(".shown,.out,.pick,.lit,.cur,.open,.grow,.run,.lit-col").forEach(e => e.classList.remove("shown", "out", "pick", "lit", "cur", "open", "grow", "run", "lit-col"));
+  s.querySelectorAll("[data-count]").forEach(e => { e._counted = false; e.textContent = reduce ? e.textContent : "0"; });
+}
+
+function render(dir = 1) {
+  all.forEach(s => {
+    s.style.setProperty("--dir", dir);
+    const on = s === cur;
+    if (!on && s.classList.contains("on")) { s.classList.add("gone"); setTimeout(() => { if (s !== cur) { s.classList.remove("gone"); reset(s); } }, 650); }
+    s.classList.toggle("on", on);
+    s.setAttribute("aria-hidden", on ? "false" : "true");
+    s.inert = !on;
+  });
+  if (cur !== prev) { cur.classList.remove("gone"); }
+  apply(cur, step);
+  if (cur.querySelector("#life")) requestAnimationFrame(drawFork);
+  const mi = main.indexOf(cur);
+  prog.style.width = mi >= 0 ? ((mi + 1) / main.length * 100) + "%" : "0%";
+  const label = mi >= 0 ? `Slide ${mi + 1} trên 12: ${cur.dataset.title}` : `Dự phòng ${cur.dataset.bk}: ${cur.dataset.title}`;
+  if (cur !== prev) live.textContent = label;
+  document.title = `${mi >= 0 ? (mi + 1) : cur.dataset.bk} · ${cur.dataset.title} · Commerio`;
+  const id = mi >= 0 ? String(mi + 1) : cur.dataset.bk;
+  history.replaceState(null, "", `#${id}${step ? "." + step : ""}`);
+  prev = cur;
+}
+
+function list() { return cur.classList.contains("backup") ? backs : main; }
+function next() {
+  if (step < steps.get(cur)) { step++; render(1); return; }
+  const L = list(), i = L.indexOf(cur);
+  if (i < L.length - 1) { cur = L[i + 1]; step = 0; render(1); }
+}
+function back() {
+  if (step > 0) { step--; render(-1); return; }
+  const L = list(), i = L.indexOf(cur);
+  if (i > 0) { cur = L[i - 1]; step = steps.get(cur); render(-1); }
+  else if (L === backs) { cur = main[main.length - 1]; step = steps.get(cur); render(-1); }
+}
+function go(s, k = 0) { const d = all.indexOf(s) >= all.indexOf(cur) ? 1 : -1; cur = s; step = Math.min(k, steps.get(s)); render(d); }
+
+/* ---- lưới xem nhanh ---- */
+const grid = document.getElementById("gridOv");
+all.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "th" + (s.classList.contains("backup") ? " bkp" : "");
+  const mi = main.indexOf(s);
+  const no = mi >= 0 ? String(mi + 1).padStart(2, "0") : "DP " + s.dataset.bk;
+  b.innerHTML = `<span class="fr"></span><span class="lb"><b>${no}</b>${s.dataset.title}</span>`;
+  b.setAttribute("aria-label", `${mi >= 0 ? "Slide " + (mi + 1) : "Dự phòng " + s.dataset.bk}: ${s.dataset.title}`);
+  b.addEventListener("click", () => { go(s, 0); toggleOv(false); });
+  b._slide = s;
+  grid.appendChild(b);
+});
+function fillThumbs() {
+  grid.querySelectorAll(".th").forEach(b => {
+    const fr = b.querySelector(".fr"); fr.innerHTML = "";
+    const c = b._slide.cloneNode(true);
+    c.removeAttribute("id"); c.classList.add("on"); c.classList.remove("gone");
+    c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    const k = steps.get(b._slide);
+    c.querySelectorAll("[data-in]").forEach(e => e.classList.add("shown"));
+    c.querySelectorAll("[data-out]").forEach(e => e.classList.add("out"));
+    c.querySelectorAll("[data-pick]").forEach(e => e.classList.add("pick"));
+    c.querySelectorAll("[data-on]").forEach(e => e.classList.add(e.dataset.onClass || "lit"));
+    c.querySelectorAll("[data-open]").forEach(e => e.classList.add("open"));
+    c.querySelectorAll("[data-grow]").forEach(e => e.classList.add("grow"));
+    c.querySelectorAll("[data-count]").forEach(e => { const to = parseFloat(e.dataset.count); e.textContent = fmt(to, +(e.dataset.dec || 0), !!e.dataset.sep); });
+    c.setAttribute("aria-hidden", "true"); c.inert = true;
+    fr.appendChild(c);
+    b.classList.toggle("cur", b._slide === cur);
+    void k;
+  });
+}
+function toggleOv(force) {
+  const open = force ?? !ov.classList.contains("open");
+  if (open) { fillThumbs(); }
+  ov.classList.toggle("open", open);
+  ov.inert = !open;
+  if (open) { (grid.querySelector(".th.cur") || grid.firstChild).focus(); } else { stage.focus?.(); }
+}
+ov.inert = true;
+
+/* ---- co giãn ---- */
+function fit() {
+  const k = Math.min(innerWidth / 1280, innerHeight / 720);
+  stage.style.setProperty("--k", k);
+  if (cur.querySelector("#life")) requestAnimationFrame(drawFork);
+}
+addEventListener("resize", fit);
+
+/* ---- giao diện sáng / tối ---- */
+try { const t = localStorage.getItem(TKEY); if (t) root.dataset.theme = t; } catch (e) {}
+function theme() {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem(TKEY, root.dataset.theme); } catch (e) {}
+}
+
+/* ---- bàn phím, chuột, chạm ---- */
+addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key;
+  if (ov.classList.contains("open")) {
+    if (k === "Escape" || k === "g" || k === "G") { e.preventDefault(); toggleOv(false); }
+    return;
+  }
+  if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); back(); }
+  else if (k === "Home") { e.preventDefault(); go(main[0]); }
+  else if (k === "End") { e.preventDefault(); go(main[main.length - 1]); }
+  else if (k === "g" || k === "G") { e.preventDefault(); toggleOv(true); }
+  else if (k === "p" || k === "P") { e.preventDefault(); go(cur.classList.contains("backup") ? main[main.length - 1] : backs[0]); }
+  else if (k === "f" || k === "F") { e.preventDefault(); document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.(); }
+  else if (k === "t" || k === "T") { e.preventDefault(); theme(); }
+  else if (k === "Escape" && cur.classList.contains("backup")) { go(main[main.length - 1]); }
+});
+stage.addEventListener("click", e => {
+  if (ov.contains(e.target) || e.target.closest("a,button")) return;
+  const r = stage.getBoundingClientRect();
+  (e.clientX - r.left < r.width * 0.25) ? back() : next();
+});
+let tx = null;
+addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener("touchend", e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) (dx < 0 ? next() : back()); tx = null; });
+
+/* ---- mở theo địa chỉ: #6 hoặc #6.2 hoặc #A ---- */
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const m = h.match(/^([0-9]+|[A-Ca-c])(?:\.([0-9]+))?$/);
+  if (!m) return;
+  const s = /\d/.test(m[1]) ? main[+m[1] - 1] : backs["ABC".indexOf(m[1].toUpperCase())];
+  if (s) { cur = s; step = Math.min(+(m[2] || 0), steps.get(s)); }
+}
+fromHash();
+addEventListener("hashchange", () => { const s0 = cur; fromHash(); render(all.indexOf(cur) >= all.indexOf(s0) ? 1 : -1); });
+all.forEach(reset);
+fit();
+render(1);
+(document.fonts?.ready || Promise.resolve()).then(() => { if (cur.querySelector("#life")) drawFork(); });
+})();
+</script>
+</body>
+</html>
