@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commerio · Pitch bảo vệ đồ án chuyên ngành</title>
+<meta name="description" content="Bài thuyết trình dạng pitch cho buổi bảo vệ đồ án Commerio: hệ thống quản lý bán hàng đa sàn có kiểm soát nội bộ.">
+<link rel="icon" href="assets/img/hcmut.png">
+<link rel="stylesheet" href="lib/reveal/reset.css">
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="orange">
+
+<div class="bgdots" aria-hidden="true"></div>
+<div class="wipe" aria-hidden="true"><i></i><i></i></div>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ========================= 1. MỞ ĐẦU ========================= -->
+<section data-theme="orange" data-n="1" id="s-title" class="s-title">
+  <div class="title-top">
+    <img src="assets/img/hcmut.png" alt="Logo Trường Đại học Bách khoa, ĐHQG-HCM" class="t-logo">
+    <div class="t-school">Trường Đại học Bách khoa, ĐHQG-HCM<br><span>Đồ án chuyên ngành · GVHD ThS. Nguyễn Tuấn Khôi, ThS. Vũ Ngọc Tú</span></div>
+    <span class="sticker s-o">25 phút · 10 nói · 10 demo · 5 hỏi</span>
+  </div>
+  <div class="title-main">
+    <p class="eyebrow">Phát triển Hệ thống Thương mại Điện tử Doanh nghiệp</p>
+    <h1 class="brand split-chars">Commerio</h1>
+    <p class="slogan"><span class="mark scramble" data-text="Hai sàn, một món cuối, không bán trùng.">Hai sàn, một món cuối, không bán trùng.</span></p>
+    <p class="lead" data-anim="fade-up">Quản lý bán hàng đa sàn cho doanh nghiệp bán lẻ. Mọi thay đổi tồn đi qua chứng từ, <b class="c-o">người duyệt khác người lập</b>.</p>
+  </div>
+  <div class="title-art">
+    <div class="shelf" data-anim="drop">
+      <div class="sh-card lz"><span class="pf">Lazada</span><b>Đơn #1</b><i>Áo thun đen ×1</i></div>
+      <div class="sh-card tt"><span class="pf">TikTok Shop</span><b>Đơn #2</b><i>Áo thun đen ×1</i></div>
+      <div class="sh-box"><span>Có thể bán</span><b class="count" data-to="1" data-d="0">1</b></div>
+    </div>
+    <img src="assets/img/ud/online-shopping.svg" alt="" class="doodle d-shop bob" data-anim="pop">
+  </div>
+  <p class="members" data-anim="fade-up">Nguyễn Công Thành · Nguyễn Chí Duy Khang · Trần Đăng Khoa · Vũ Lê Bình</p>
+  <div class="marquee"><div class="track"><span>Lazada · TikTok Shop</span><span>8 epic</span><span>29 use case</span><span>105 story</span><span>5.814 test backend</span><span>115/115 hộp đen</span><span>Chạy trên Kubernetes</span><span>Lazada · TikTok Shop</span><span>8 epic</span><span>29 use case</span><span>105 story</span><span>5.814 test backend</span><span>115/115 hộp đen</span><span>Chạy trên Kubernetes</span></div></div>
+  <aside class="notes">(0:15) Kính chào hội đồng. Hãy hình dung một shop còn đúng một chiếc áo, và hai sàn cùng nhận đơn. Nhóm trình bày đề tài Phát triển Hệ thống Thương mại Điện tử Doanh nghiệp, sản phẩm Commerio: mười phút trình bày, mười phút demo trên hệ thống đang chạy.</aside>
+</section>
+
+<!-- ========================= 2. VẤN ĐỀ ========================= -->
+<section data-theme="rose" data-n="2" id="s-problem">
+  <div class="kicker">02 · Vấn đề <span class="crit">Câu 3 · Tổng quan</span></div>
+  <h2 class="split-words">Bán trên nhiều sàn, <span class="mark-r">mỗi sàn một trang riêng</span></h2>
+  <div class="prob">
+    <div class="kpis">
+      <div class="kpi" data-anim="pop"><b><span class="count" data-to="38.5" data-d="1">38,5</span><small> tỷ USD</small></b><span>Thương mại điện tử Việt Nam 2025, tăng 21%</span><cite>VECOM, 2026</cite></div>
+      <div class="kpi" data-anim="pop"><b>&gt;<span class="count" data-to="97" data-d="0">97</span><small>%</small></b><span>Phần của Shopee và TikTok Shop trong bốn sàn lớn</span><cite>Metric, 2025</cite></div>
+      <div class="kpi hl" data-anim="pop"><b><span class="count" data-to="55.4" data-d="1">55,4</span><small>%</small></b><span>Nhà bán hàng bán trên từ hai kênh trở lên</span><cite>Khảo sát Sapo, 2023 <button class="ev" data-ev="thitruong" aria-label="Xem nguồn">i</button></cite></div>
+    </div>
+    <div class="pains">
+      <div class="pain fragment" data-fragment-index="1"><i class="ic r">01</i><div><b>Bán quá số hàng có</b><span>Còn một chiếc áo, Lazada và TikTok cùng nhận đơn: một đơn phải huỷ.</span></div></div>
+      <div class="pain fragment" data-fragment-index="2"><i class="ic o">02</i><div><b>Mở nhiều trang để duyệt đơn</b><span>Mỗi sàn một Seller Center, không thấy dữ liệu sàn khác.</span></div></div>
+      <div class="pain fragment" data-fragment-index="3"><i class="ic y">03</i><div><b>Nhập hàng theo cảm tính</b><span>Không thấy tồn tổng của mọi kênh.</span></div></div>
+      <div class="pain fragment" data-fragment-index="4"><i class="ic b">04</i><div><b>Không biết lãi thực từng kênh</b><span>Tiền sàn trả gộp nhiều đơn, đã trừ nhiều loại phí; phí giao dịch Shopee, TikTok Shop 6% mỗi đơn.</span></div></div>
+    </div>
+  </div>
+  <aside class="notes">(1:00) Thị trường tăng nhanh và quá nửa nhà bán hàng đã bán đa kênh. Nhưng mỗi sàn có một Seller Center riêng, không thấy dữ liệu sàn khác, nên sinh ra bốn vấn đề. [bấm] Thứ nhất, bán quá số hàng có: còn một chiếc áo, Lazada và TikTok cùng nhận đơn, một đơn phải huỷ. [bấm] Thứ hai, nhân viên phải mở nhiều trang để duyệt đơn. [bấm] Thứ ba, không thấy tồn tổng nên nhập hàng theo cảm tính. [bấm] Thứ tư, không biết lãi thực từng kênh vì tiền sàn trả gộp nhiều đơn, đã trừ nhiều loại phí, riêng phí giao dịch trên TikTok Shop và Shopee là sáu phần trăm mỗi đơn. Vậy các phần mềm hiện có giải quyết được tới đâu?</aside>
+</section>
+
+<!-- ========================= 3. ĐỐI THỦ ========================= -->
+<section data-theme="blue" data-n="3" id="s-compete">
+  <div class="kicker">03 · Phần mềm hiện có <span class="crit">Câu 3 · Tổng quan</span></div>
+  <h2 class="split-words">Các hãng làm tốt, <span class="mark-b">trừ một khoảng trống</span></h2>
+  <table class="cmp">
+    <colgroup><col style="width:14%"><col style="width:11%"><col style="width:15.5%"><col style="width:9%"><col style="width:16.5%"><col style="width:19%"><col style="width:15%"></colgroup>
+    <thead><tr><th>Sản phẩm</th><th>Sàn kết nối</th><th><em>VĐ 01</em>Đồng bộ tồn khi có đơn</th><th><em>VĐ 02</em>Đơn mọi sàn một màn hình</th><th><em>VĐ 03</em>Cảnh báo tồn, gợi ý nhập</th><th><em>VĐ 04</em>Đối soát tiền sàn, lãi theo kênh</th><th class="gap"><em>Kiểm soát nội bộ</em>Người duyệt khác người lập</th></tr></thead>
+    <tbody>
+      <tr><td><span class="nm">Seller Center <button class="ev" data-ev="seller" aria-label="Xem minh chứng">i</button></span><small>của từng sàn</small></td><td>1 sàn</td><td><i class="c no"></i></td><td><i class="c no"></i></td><td><i class="c no"></i></td><td><i class="c half"></i>chỉ đối soát sàn của mình</td><td class="gap"><i class="c no"></i></td></tr>
+      <tr><td><span class="nm">Sapo <button class="ev" data-ev="sapo" aria-label="Xem ảnh minh chứng">i</button></span><small>từ 170.000đ/tháng, 1 gian hàng</small></td><td>Shopee, Lazada, TikTok Shop, Tiki</td><td><i class="c ok"></i></td><td><i class="c ok"></i></td><td><i class="c half"></i>cảnh báo tồn thấp; không thấy gợi ý nhập</td><td><i class="c ok"></i>đối soát Shopee, Lazada; lợi nhuận theo kênh</td><td class="gap"><i class="c no"></i></td></tr>
+      <tr><td><span class="nm">Haravan <button class="ev" data-ev="haravan" aria-label="Xem ảnh minh chứng">i</button></span><small>từ 300.000đ/tháng, 3 gian hàng</small></td><td>Shopee, Lazada, TikTok Shop, Tiki</td><td><i class="c ok"></i></td><td><i class="c ok"></i></td><td><i class="c no"></i></td><td><i class="c half"></i>doanh thu và phí sàn; không thấy đối soát tiền sàn</td><td class="gap"><i class="c no"></i></td></tr>
+      <tr><td><span class="nm">Nhanh.vn <button class="ev" data-ev="nhanh" aria-label="Xem ảnh minh chứng">i</button></span><small>~250.000đ/tháng, POS Basic + gói sàn</small></td><td>Shopee, Lazada, TikTok Shop, Tiki, Sendo</td><td><i class="c half"></i>từ sàn về; chiều đẩy lên chưa rõ</td><td><i class="c ok"></i></td><td><i class="c half"></i>hạn mức tồn, dự báo nhập (POS Pro)</td><td><i class="c ok"></i>đối soát Shopee, Lazada, TikTok Shop; lãi theo kênh</td><td class="gap"><i class="c no"></i></td></tr>
+      <tr class="me fragment" data-fragment-index="2"><td><span class="nm">Commerio <button class="ev" data-ev="commerio" aria-label="Xem use case minh chứng">i</button></span><small>theo use case trong báo cáo</small></td><td>Lazada, TikTok Shop</td><td><i class="c ok"></i>giữ hàng khi đơn về; tồn tách ba con số</td><td><i class="c ok"></i></td><td><i class="c ok"></i>ngưỡng tồn theo tốc độ bán; chạm ngưỡng tự lập đề nghị nhập</td><td><i class="c ok"></i>đối soát và lãi theo từng đơn</td><td class="gap"><i class="c ok"></i></td></tr>
+    </tbody>
+  </table>
+  <span class="fragment act" data-fragment-index="1" data-act="lit-gap" aria-hidden="true"></span>
+  <div class="cmp-foot">
+    <div class="legend"><span><i class="c ok"></i>có</span><span><i class="c half"></i>có một phần</span><span><i class="c no"></i>không thấy trên trang chính thức</span></div>
+    <p>Tra trang chính thức ngày 02/12/2026, chụp lại 03/12/2026. Bấm <b class="evdot">i</b> để xem ảnh chụp. Dấu gạch là trang không nói tới, không khẳng định sản phẩm không có.</p>
+  </div>
+  <div class="gap-tag sticker fragment" data-fragment-index="1">Khoảng trống nhóm nhắm tới</div>
+  <aside class="notes">(0:50) Nói thật, các hãng đã giải tốt hai vấn đề đầu, phần lớn vấn đề tư, và nối nhiều sàn hơn Commerio. Sapo đồng bộ tồn, đối soát Shopee, Lazada. Haravan gom đơn, báo cáo phí sàn. Nhanh.vn nối năm sàn, đối soát ba sàn lớn. Mỗi ô đều có ảnh chụp trang chính thức, hội đồng bấm chữ i để xem. [bấm] Khoảng trống nhóm nhắm tới là kiểm soát nội bộ: trang ba hãng chưa nhắc bước duyệt chứng từ kho. [bấm] Ở Commerio, mọi thay đổi tồn qua chứng từ có người duyệt khác người lập, lưu thẻ kho, tách tồn ba con số, và tách dữ liệu công ty ở tầng cơ sở dữ liệu.</aside>
+</section>
+
+<!-- ========================= 4. GIẢI PHÁP VÀ MỤC TIÊU ========================= -->
+<section data-theme="mint" data-n="4" id="s-solution">
+  <div class="kicker">04 · Giải pháp và mục tiêu <span class="crit">Câu 1 · Mục tiêu</span></div>
+  <h2 class="split-words">Commerio: <span class="mark-m">bán đa sàn có kiểm soát nội bộ</span></h2>
+  <div class="sol">
+    <div class="pillars">
+      <div class="pillar" data-anim="flip"><div class="three"><span>Tồn kho</span><i>−</i><span>Tạm giữ</span><i>=</i><span class="hl">Có thể bán</span></div><b>Tồn tách ba con số</b><p>Đơn về là giữ hàng; số có thể bán đẩy lên mọi sàn.</p></div>
+      <div class="pillar" data-anim="flip"><div class="duo"><span class="who k">Kho lập</span><span class="arr">→</span><span class="who ceo">CEO duyệt</span></div><b>Người duyệt khác người lập</b><p>Phiếu kho, đề nghị nhập; thẻ kho trỏ về chứng từ.</p></div>
+      <div class="pillar" data-anim="flip"><div class="db"><span>Công ty A</span><span>Công ty B</span></div><b>Dữ liệu tách ở cơ sở dữ liệu</b><p>Nhiều công ty dùng chung, mỗi công ty chỉ thấy dữ liệu của mình.</p></div>
+    </div>
+    <div class="goals" data-anim="stagger">
+      <div class="goal"><span class="code">M1</span><b>Nhiều công ty, dữ liệu tách riêng</b></div>
+      <div class="goal"><span class="code">M2</span><b>Trọn chuỗi nghiệp vụ, 8 epic</b><small>công ty, nhập hàng, sản phẩm, gian hàng, đơn, tồn kho, trả hàng, tiền</small></div>
+      <div class="goal"><span class="code">M3</span><b>Đặc tả và nền tảng kỹ thuật</b><small>SRS, use case, DFD, ERD, OpenAPI · 4 lớp, Zod, OAuth2/JWT, RBAC, State Machine, SSE</small></div>
+      <div class="goal"><span class="code">M4</span><b>Kiểm thử, Docker, Kubernetes, giám sát</b><small>Prometheus, Grafana</small></div>
+    </div>
+  </div>
+  <p class="oos" data-anim="fade-up"><span class="sticker">Ngoài phạm vi</span>Giỏ hàng và tài khoản người mua · cổng thanh toán · hoá đơn điện tử. Khách đặt trên sàn; Commerio là công cụ cho người bán.</p>
+  <aside class="notes">(0:50) Vậy Commerio là gì? Một hệ thống bán đa sàn có kiểm soát nội bộ, dựa trên ba trụ: tồn tách ba con số, người duyệt khác người lập, và dữ liệu công ty tách ở tầng cơ sở dữ liệu. Để làm được, nhóm đặt bốn mục tiêu: cô lập dữ liệu công ty, trọn chuỗi tám epic, đặc tả và nền tảng kỹ thuật, tới vận hành trên Kubernetes. Về phạm vi, doanh nghiệp bán lẻ ở đây bán qua các sàn có sẵn. Khách đặt hàng trên sàn và không đăng nhập hệ thống, nên nhóm làm công cụ cho người bán, không làm giỏ hàng hay cổng thanh toán.</aside>
+</section>
+
+<!-- ========================= 5. NĂM USE CASE ========================= -->
+<section data-theme="yellow" data-n="5" id="s-uc">
+  <div class="kicker">05 · Sản phẩm qua năm use case <span class="crit">Câu 2 · Yêu cầu</span> <button class="ev" data-ev="ucall" aria-label="Xem tổng quan use case">i</button></div>
+  <h2 class="split-words">Một ngày của shop, <span class="mark-y">năm use case quan trọng</span></h2>
+  <div class="ucs">
+    <article class="uc" data-anim="flip"><div class="uc-h"><span class="uc-code">UC-DH-01</span><button class="ev" data-ev="uc-dh01" aria-label="Xem đặc tả">i</button></div><b>Nhận và theo dõi đơn</b><p class="uc-q">“Đơn về là giữ hàng ngay.”</p><ul><li>5 phút lấy đơn một lần, lượt gối nhau</li><li>Không sót, không trùng</li></ul><div class="rl"><span class="role r-sale">Sale</span><span class="role r-sys">Hệ thống</span></div></article>
+    <article class="uc" data-anim="flip"><div class="uc-h"><span class="uc-code">UC-GH-04</span><button class="ev" data-ev="uc-gh04" aria-label="Xem đặc tả">i</button></div><b>Đồng bộ tồn kho và giá</b><p class="uc-q">“Sàn không bao giờ bán quá số có thể bán.”</p><ul><li>Số đổi là đẩy lên mọi listing</li><li>Chặn giá dưới mức lãi tối thiểu</li></ul><div class="rl"><span class="role r-admin">Admin</span></div></article>
+    <article class="uc key" data-anim="flip"><div class="uc-h"><span class="uc-code">UC-NH-01</span><button class="ev" data-ev="uc-nh01" aria-label="Xem đặc tả và màn hình">i</button></div><b>Lập và duyệt đề nghị nhập</b><p class="uc-q">“Kho lập, CEO duyệt, giá nhập chốt khi duyệt.”</p><ul><li>Chạm ngưỡng tồn: tự lập nháp</li><li>Người lập không tự duyệt</li></ul><div class="rl"><span class="role r-kho">Kho</span><span class="role r-ceo">CEO</span></div></article>
+    <article class="uc key" data-anim="flip"><div class="uc-h"><span class="uc-code">UC-TK-02</span><button class="ev" data-ev="uc-tk02" aria-label="Xem đặc tả">i</button></div><b>Lập và duyệt phiếu kho</b><p class="uc-q">“Không ai tự đưa hàng ra khỏi sổ.”</p><ul><li>Phần giảm bị giữ ngay khi gửi duyệt</li><li>Thẻ kho trỏ về phiếu</li></ul><div class="rl"><span class="role r-kho">Kho</span><span class="role r-ceo">CEO</span></div></article>
+    <article class="uc" data-anim="flip"><div class="uc-h"><span class="uc-code">UC-TI-03</span><button class="ev" data-ev="uc-ti03" aria-label="Xem đặc tả">i</button></div><b>Đối soát quyết toán</b><p class="uc-q">“Số ước tính thay bằng số sàn trả thật.”</p><ul><li>Chốt lệch phải có lý do</li><li>Lệch vượt mức: CEO duyệt</li></ul><div class="rl"><span class="role r-admin">Admin</span><span class="role r-ceo">CEO</span></div></article>
+  </div>
+  <div class="totals" data-anim="fade-up">
+    <div><b class="count" data-to="37" data-d="0">37</b><span>yêu cầu chức năng</span></div>
+    <div><b class="count" data-to="15" data-d="0">15</b><span>phi chức năng</span></div>
+    <div><b class="count" data-to="29" data-d="0">29</b><span>use case</span></div>
+    <div><b class="count" data-to="105" data-d="0">105</b><span>user story</span></div>
+    <p>Bốn vai trò <span class="role r-ceo">CEO</span><span class="role r-admin">Admin</span><span class="role r-sale">Sale</span><span class="role r-kho">Nhân viên kho</span> · mỗi yêu cầu có tiêu chí kiểm được bằng test hoặc kiểm tay</p>
+  </div>
+  <aside class="notes">(0:50) Hệ thống phục vụ bốn vai trò: CEO, Admin, Sale và Nhân viên kho. Nhóm đặc tả thành hai mươi chín use case và một trăm linh năm user story; đây là năm use case quan trọng nhất trong một ngày của shop. Đơn về từ sàn thì hệ thống giữ hàng ngay, UC-DH-01. Số có thể bán đổi là đẩy lên mọi sàn, UC-GH-04. Hai use case ở giữa là khoảng trống của các hãng: đề nghị nhập và phiếu kho đều do người khác người lập duyệt, UC-NH-01 và UC-TK-02. Cuối cùng, tiền sàn trả được đối soát theo từng đơn, UC-TI-03. Mỗi yêu cầu đều có tiêu chí kiểm được bằng test tự động hoặc kiểm tay. Sau đây là cách nhóm giải quyết, bắt đầu từ luồng nghiệp vụ.</aside>
+</section>
+
+<!-- ========================= 6. VÒNG ĐỜI ========================= -->
+<section data-theme="orange" data-n="6" id="s-life">
+  <div class="kicker">06 · Giải pháp nghiệp vụ <span class="crit">Câu 4 · Giải pháp</span> <button class="ev" data-ev="vongdoi" aria-label="Xem sơ đồ">i</button></div>
+  <h2 class="split-words">Vòng đời một món hàng, <span class="mark-o">trừ tồn lúc nào?</span></h2>
+  <div class="life" data-anim="stagger">
+    <div class="nd"><i>1</i><b>Đề nghị nhập</b><span class="role r-kho">Kho</span><em>UC-NH-01</em></div>
+    <div class="nd"><i>2</i><b>CEO duyệt, đặt NCC</b><span class="role r-ceo">CEO</span><em>UC-NH-01</em></div>
+    <div class="nd"><i>3</i><b>Nhận hàng, ghi sổ: tồn tăng</b><span class="role r-kho">Kho</span><em>UC-NH-02</em></div>
+    <div class="nd"><i>4</i><b>Lên sàn, giá theo gian hàng</b><span class="role r-admin">Admin</span><em>UC-GH-03, 04</em></div>
+    <div class="nd hot"><i>5</i><b>Lấy đơn từ sàn</b><span class="role r-sys">Hệ thống</span><em>UC-DH-01</em><span class="tag">giữ hàng</span></div>
+    <div class="nd hot"><i>6</i><b>Đóng gói, bàn giao</b><span class="role r-kho">Kho</span><em>UC-DH-03</em><span class="tag">trừ tồn</span></div>
+    <div class="nd"><i>7</i><b>Hàng về hoặc tiền về</b><span class="role r-kho">Kho</span><span class="role r-admin">Admin</span><em>UC-TH-02, TI-03</em></div>
+  </div>
+  <div class="dec">
+    <div class="opt out fragment" data-fragment-index="1"><span class="why">Loại</span><b>Trừ ngay khi đơn về</b><p>Đơn huỷ trước khi giao phải cộng lại; số trên máy không khớp hàng trên kệ.</p></div>
+    <div class="opt out fragment" data-fragment-index="1"><span class="why">Loại</span><b>Chỉ trừ khi bàn giao, không giữ</b><p>Từ lúc đơn về tới lúc giao, sàn khác vẫn bán được món đó: bán trùng.</p></div>
+    <div class="opt pick fragment" data-fragment-index="2"><span class="why">Chọn</span><b>Giữ khi đơn về, trừ khi bàn giao</b><p>Tồn kho khớp kệ; số có thể bán được đẩy lên mọi sàn.</p><span class="formula">Có thể bán = Tồn kho − Tạm giữ</span></div>
+  </div>
+  <aside class="notes">(0:55) Giải pháp đi theo vòng đời của một món hàng, mỗi bước là một use case. Hàng được đề nghị nhập, CEO duyệt; kho ghi sổ phiếu nhận thì tồn mới tăng. Admin đưa sản phẩm lên các gian hàng. Khách đặt trên sàn, hệ thống tự lấy đơn về; kho đóng gói rồi bàn giao. Sau đó hàng có thể quay về, còn tiền sàn trả được đối soát theo từng đơn. [bấm] Câu hỏi khó nhất là trừ tồn lúc nào. Trừ ngay khi đơn về thì đơn huỷ lại phải cộng vào. Đợi lúc giao mới trừ thì trong khoảng đó sàn khác vẫn bán được. [bấm] Nhóm chọn cách thứ ba: đơn về thì giữ hàng, giao cho shipper mới trừ. Số có thể bán được đẩy lên mọi sàn.</aside>
+</section>
+
+<!-- ========================= 7. KIẾN TRÚC ========================= -->
+<section data-theme="blue" data-n="7" id="s-arch">
+  <div class="kicker">07 · Kiến trúc <span class="crit">Câu 4 · Giải pháp</span> <button class="ev" data-ev="trienkhai" aria-label="Xem sơ đồ triển khai">i</button></div>
+  <h2 class="split-words">Một mã nguồn, <span class="mark-b">ba tiến trình</span></h2>
+  <div class="arch">
+    <div class="stack" data-anim="slide-r">
+      <div class="bx">Trình duyệt<small>React, Vite</small></div><i class="vl"></i>
+      <div class="bx">Caddy<small>HTTPS</small></div><i class="vl"></i>
+      <div class="procs"><span class="cap">Modular monolith · 6 module</span><div class="row"><div class="bx">API</div><div class="bx">Việc nền</div><div class="bx">Thời gian thực<small>SSE</small></div></div></div><i class="vl"></i>
+      <div class="row2"><div class="bx db">PostgreSQL<small>dữ liệu, RLS, pg-boss</small></div><div class="bx kf">Kafka<small>chở sự kiện</small></div><div class="bx ad">Adapter<small>Lazada · TikTok Shop</small></div></div>
+    </div>
+    <div class="tbls">
+      <table class="dt"><caption>Kiến trúc</caption>
+        <tr class="x fragment" data-fragment-index="1"><td>Monolith thường</td><td>Các phần gọi lẫn nhau tự do, càng làm càng khó sửa</td></tr>
+        <tr class="x fragment" data-fragment-index="1"><td>Microservice</td><td>Nghiệp vụ nhiều module phải bù trừ bằng saga; bốn người, một máy chủ không vận hành nổi</td></tr>
+        <tr class="y fragment" data-fragment-index="1"><td>Modular monolith</td><td>Một giao dịch cho nghiệp vụ nhiều module; ranh giới 6 module kiểm bằng dependency-cruiser mỗi lần build</td></tr>
+      </table>
+      <table class="dt"><caption>Sự kiện và việc nền</caption>
+        <tr class="x fragment" data-fragment-index="2"><td>Chỉ Kafka</td><td>Không có lịch chạy, thử lại giãn cách, hàng giữ việc lỗi</td></tr>
+        <tr class="x fragment" data-fragment-index="2"><td>RabbitMQ</td><td>Tin xoá khi đã nhận, không đọc lại; vẫn không có lịch</td></tr>
+        <tr class="x fragment" data-fragment-index="2"><td>BullMQ</td><td>Cần Redis; việc không tạo được trong cùng giao dịch ghi dữ liệu</td></tr>
+        <tr class="y fragment" data-fragment-index="2"><td>Kafka + pg-boss</td><td>Kafka chở sự kiện; pg-boss chạy việc có lịch ngay trong PostgreSQL</td></tr>
+      </table>
+    </div>
+  </div>
+  <aside class="notes">(1:00) Về kiến trúc, nhóm cân nhắc ba phương án. [bấm] Monolith thường làm nhanh, nhưng các phần gọi lẫn nhau tự do, càng về sau càng khó sửa. Microservice tách rõ, nhưng nhiều nghiệp vụ phải cùng thành công trên nhiều module, ví dụ ghi đơn cùng các kiện của đơn; tách dịch vụ thì phải bù trừ bằng saga, và bốn người với một máy chủ không vận hành nổi. Nhóm chọn modular monolith: một mã nguồn, sáu module, ranh giới được kiểm tự động mỗi lần build. Cùng mã đó chạy thành ba loại tiến trình. [bấm] Với việc nền: chỉ dùng Kafka thì thiếu lịch chạy và thử lại; RabbitMQ xoá tin sau khi nhận; BullMQ cần Redis. Nhóm dùng Kafka chở sự kiện, pg-boss chạy việc có lịch ngay trong PostgreSQL.</aside>
+</section>
+
+<!-- ========================= 8. BỐN KHÓ KHĂN ========================= -->
+<section data-theme="rose" data-n="8" id="s-kt">
+  <div class="kicker">08 · Bốn khó khăn kỹ thuật <span class="crit">Câu 4 · Giải pháp</span></div>
+  <h2 class="split-words">Bốn bài toán khó, <span class="mark-r">mỗi bài một lựa chọn</span></h2>
+  <div class="kts">
+    <article class="kt fragment" data-fragment-index="1"><div class="kt-h"><span class="k">KT-01</span><em>mọi UC</em></div><b>Cô lập dữ liệu nhiều công ty</b><p class="sit">Chung một cơ sở dữ liệu; một truy vấn quên lọc là lộ.</p><div class="ln x"><span>Loại</span>Lọc trong mã: sót là lộ</div><div class="ln x"><span>Loại</span>Mỗi công ty một CSDL: tốn, đổi cấu trúc phải chạy từng cơ sở</div><div class="ln y"><span>Chọn</span>Row-Level Security</div></article>
+    <article class="kt fragment" data-fragment-index="2"><div class="kt-h"><span class="k">KT-03</span><em>UC-DH-01</em> <button class="ev" data-ev="kt03" aria-label="Xem sơ đồ">i</button></div><b>Hai đơn cùng giữ món cuối</b><p class="sit">Hai đơn từ hai sàn về cùng lúc, kho còn một món.</p><div class="ln x"><span>Loại</span>Đọc tồn rồi kiểm trong mã: cả hai cùng thấy còn 1</div><div class="ln y"><span>Chọn</span>Khoá dòng + CHECK tồn ≥ 0</div></article>
+    <article class="kt fragment" data-fragment-index="3"><div class="kt-h"><span class="k">KT-04</span><em>UC-DH-01</em></div><b>Lấy đơn mới từ sàn</b><p class="sit">Đơn phải về đủ, không sót, không ghi trùng.</p><div class="ln x"><span>Loại</span>Sàn đẩy thông báo: Lazada đòi chứng chỉ OV/EV</div><div class="ln y"><span>Chọn</span>Kéo 5 phút một lần, lượt gối nhau, UNIQUE chống trùng</div></article>
+    <article class="kt fragment" data-fragment-index="4"><div class="kt-h"><span class="k">KT-11</span><em>UC-GH-04</em> <button class="ev" data-ev="kt11" aria-label="Xem sơ đồ">i</button></div><b>Lưu xong nhưng báo sàn lỗi</b><p class="sit">Dữ liệu đã ghi, lời gọi sàn thất bại giữa chừng.</p><div class="ln x"><span>Loại</span>Gọi sàn ngay trong yêu cầu: sàn chậm, người dùng chờ</div><div class="ln x"><span>Loại</span>Gửi sau khi lưu: lỗi giữa chừng là mất tin</div><div class="ln y"><span>Chọn</span>Transactional outbox</div></article>
+  </div>
+  <div class="bar8 fragment" data-fragment-index="5">Bất biến quan trọng nhất đặt ở cơ sở dữ liệu. <span>Mã có sót thì dữ liệu vẫn đúng.</span></div>
+  <aside class="notes">(1:20) Trong mười hai khó khăn kỹ thuật, nhóm chọn bốn cái tiêu biểu. [bấm] Thứ nhất, nhiều công ty dùng chung một cơ sở dữ liệu. Lọc theo công ty trong mã thì chỉ cần một truy vấn quên là lộ. Mỗi công ty một cơ sở dữ liệu thì an toàn nhưng tốn kém. Nhóm dùng Row-Level Security: cơ sở dữ liệu tự lọc theo công ty của phiên làm việc. [bấm] Thứ hai, hai đơn từ hai sàn cùng giữ món cuối, đúng tình huống mở đầu. Kiểm trong mã thì cả hai cùng thấy còn một. Nhóm khoá dòng và đặt ràng buộc để tồn không bao giờ âm. [bấm] Thứ ba, lấy đơn. Lazada chỉ đẩy thông báo tới địa chỉ có chứng chỉ cấp cho doanh nghiệp, nên nhóm kéo đơn năm phút một lần, các lượt gối nhau, ràng buộc duy nhất để một đơn chỉ ghi một lần. [bấm] Thứ tư, lưu xong nhưng báo lên sàn thất bại. Nhóm ghi tin cần gửi vào cùng giao dịch, một tiến trình riêng gửi sau. [bấm] Điểm chung: mã có sót thì dữ liệu vẫn đúng.</aside>
+</section>
+
+<!-- ========================= 9. KHÁC ĐỀ BÀI ========================= -->
+<section data-theme="mint" data-n="9" id="s-diff">
+  <div class="kicker">09 · Khác đề bài, có lý do <span class="crit">Câu 4 · Giải pháp</span></div>
+  <h2 class="split-words">Năm điểm nhóm <span class="mark-m">làm khác đề bài</span></h2>
+  <table class="d9">
+    <thead><tr><th>Đề bài</th><th></th><th>Nhóm dùng</th><th>Vì sao</th></tr></thead>
+    <tbody>
+      <tr class="fragment" data-fragment-index="1"><td><s>MongoDB</s></td><td class="arr">→</td><td><b>PostgreSQL</b></td><td>RLS, khoá dòng, CHECK, UNIQUE, số thập phân; dữ liệu sàn vẫn lưu ở cột JSON</td></tr>
+      <tr class="fragment" data-fragment-index="2"><td><s>Next.js 16</s></td><td class="arr">→</td><td><b>Vite + React</b></td><td>Trang quản trị sau đăng nhập, không cần render phía máy chủ hay SEO</td></tr>
+      <tr class="fragment" data-fragment-index="3"><td><s>WebSocket hoặc SSE</s></td><td class="arr">→</td><td><b>SSE</b></td><td>Thông báo một chiều; đi qua proxy như HTTP thường; trình duyệt tự kết nối lại</td></tr>
+      <tr class="fragment" data-fragment-index="4"><td><s>Cypress</s></td><td class="arr">→</td><td><b>Playwright</b></td><td>Chạy song song có sẵn; bộ Cypress mất 55 phút trên CI</td></tr>
+      <tr class="fragment" data-fragment-index="5"><td><s>Redis</s></td><td class="arr">→</td><td><b>Hoãn</b></td><td>Hàng việc, khoá, đếm hạn mức đã làm bằng PostgreSQL; bớt một dịch vụ</td></tr>
+    </tbody>
+  </table>
+  <img src="assets/img/ud/performance-comparison.svg" alt="" class="art d9-art bob">
+  <aside class="notes">(0:35) Cũng vì muốn đặt bất biến xuống cơ sở dữ liệu, nhóm đổi MongoDB của đề bài sang PostgreSQL; dữ liệu gốc của sàn vẫn lưu ở cột JSON. Trang quản trị nằm sau đăng nhập, không cần render phía máy chủ, nên dùng Vite thay Next.js. Thông báo chỉ đi một chiều nên chọn SSE. Bộ Cypress chạy năm mươi lăm phút trên CI nên chuyển sang Playwright. Redis được hoãn vì PostgreSQL đã làm được các việc định giao cho nó.</aside>
+</section>
+
+<!-- ========================= 10. KẾT QUẢ ========================= -->
+<section data-theme="yellow" data-n="10" id="s-traction">
+  <div class="kicker">10 · Kết quả <button class="ev" data-ev="kiemthu" aria-label="Xem nguồn số liệu">i</button></div>
+  <h2 class="split-words">Đang chạy thật, <span class="mark-y">tự triển khai, tự kiểm</span></h2>
+  <div class="pipe" data-anim="stagger">
+    <span>Pull Request</span><span>Kiểm ranh giới, lint, test<small>3 phần song song</small></span><span>Gộp main</span><span>Build image</span><span>Migration, k3s<small>blue-green · rolling</small></span><span>Hộp đen vào staging</span>
+  </div>
+  <p class="pipe-note">Bước trước đỏ thì bước sau không chạy.</p>
+  <div class="res">
+    <div class="tiles">
+      <div class="tile" data-anim="pop"><b class="count" data-to="5814" data-d="0">5.814</b><span>test unit và integration backend</span></div>
+      <div class="tile" data-anim="pop"><b><span class="count" data-to="115" data-d="0">115</span>/115</b><span>ca hộp đen đạt trên staging</span></div>
+      <div class="tile" data-anim="pop"><b class="count" data-to="897" data-d="0">897</b><span>test giao diện</span></div>
+      <div class="tile" data-anim="pop"><b class="count" data-to="4" data-d="0">4</b><span>luồng nghiệp vụ trọn trên staging</span></div>
+    </div>
+    <div class="side">
+      <p class="how"><b>Cách sinh ca:</b> mỗi mũi tên của biểu đồ trạng thái là một ca đúng, mỗi thao tác không có mũi tên là một ca bị chặn. Có 40 ca ma trận quyền, 5 ca cô lập công ty, ca người lập không tự duyệt.</p>
+      <div class="miss fragment" data-fragment-index="1"><span class="sticker">Chưa đạt, nói thẳng</span><ul><li>Hiệu năng chưa đo</li><li>E2E với backend thật còn 5 ca lỗi</li><li>Cảnh báo và đổi phiên bản không ngừng phục vụ chưa kiểm</li></ul></div>
+    </div>
+  </div>
+  <aside class="notes">(0:55) Hệ thống đang chạy trên Kubernetes ở máy chủ cloud, có tên miền HTTPS. Mỗi lần gộp code, đường ống tự kiểm, đóng image, chạy migration, triển khai, rồi chạy bộ test hộp đen ngay vào staging. Bước nào đỏ thì dừng. Backend có hơn năm nghìn tám trăm test unit và integration, chạy trên PostgreSQL thật. Bộ hộp đen đạt một trăm mười lăm trên một trăm mười lăm ca trên staging, trong đó có ma trận quyền, cô lập công ty và người lập không tự duyệt. Ca test được sinh từ biểu đồ trạng thái chứ không viết tay từng ca. [bấm] Nhóm cũng nói thẳng phần chưa đạt: hiệu năng chưa đo, và bộ E2E chạy với backend thật còn năm ca lỗi. Hai việc này nằm trong kế hoạch giai đoạn tới.</aside>
+</section>
+
+<!-- ========================= 11. KẾ HOẠCH ========================= -->
+<section data-theme="blue" data-n="11" id="s-roadmap">
+  <div class="kicker">11 · Lộ trình 15 tuần <span class="crit">Câu 5 · Kế hoạch</span></div>
+  <h2 class="split-words">Tiếp theo: <span class="mark-b">ai làm gì, bao lâu, đo bằng gì</span></h2>
+  <div class="glegend"><span><i class="p-th"></i>Thành</span><span><i class="p-bi"></i>Bình</span><span><i class="p-kg"></i>Khang</span><span><i class="p-kh"></i>Khoa</span><span><i class="p-all"></i>Cả nhóm</span></div>
+  <table class="gantt">
+    <colgroup><col style="width:29%"><col style="width:11%"><col style="width:38%"><col style="width:22%"></colgroup>
+    <thead><tr><th>Nội dung</th><th>Người làm</th><th class="wk"><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div></th><th>Kết quả mong đợi</th></tr></thead>
+    <tbody>
+      <tr><td>Hoàn thiện trả hàng; chạy trọn 7 luồng trên staging</td><td>Thành, Bình</td><td class="tl"><i class="gb" style="--s:1;--e:3;--c1:var(--p-th);--c2:var(--p-bi)"></i></td><td>7/7 luồng kiểm tay đạt</td></tr>
+      <tr><td>TikTok Shop: kết nối, lấy đơn, cập nhật tồn</td><td>Thành, Khoa</td><td class="tl"><i class="gb" style="--s:2;--e:6;--c1:var(--p-th);--c2:var(--p-kh)"></i></td><td>Đơn TikTok đi trọn vòng như Lazada</td></tr>
+      <tr><td>Sửa E2E backend thật; sinh test từ biểu đồ trạng thái còn lại</td><td>Bình, Khang</td><td class="tl"><i class="gb" style="--s:1;--e:8;--c1:var(--p-bi);--c2:var(--p-kg)"></i></td><td>E2E xanh mỗi đêm; mọi story có ca tự động</td></tr>
+      <tr><td>Đo hiệu năng k6, thử xoá pod, đổi phiên bản</td><td>Thành, Bình</td><td class="tl"><i class="gb" style="--s:7;--e:9;--c1:var(--p-th);--c2:var(--p-bi)"></i></td><td>p95, tỉ lệ lỗi trên Grafana</td></tr>
+      <tr><td>Redis làm bộ đệm danh mục, bảng giá</td><td>Khang</td><td class="tl"><i class="gb" style="--s:9;--e:11;--c1:var(--p-kg);--c2:var(--p-kg)"></i></td><td>Giải KT-12; so độ trễ trước, sau</td></tr>
+      <tr><td>Trợ lý AI: gợi ý nhập theo tốc độ bán, giải thích lãi lỗ</td><td>Khang, Khoa</td><td class="tl"><i class="gb" style="--s:10;--e:14;--c1:var(--p-kg);--c2:var(--p-kh)"></i></td><td>Trả lời đúng phạm vi quyền người hỏi</td></tr>
+      <tr><td>Viết báo cáo, chuẩn bị bảo vệ</td><td>Cả nhóm</td><td class="tl"><i class="gb" style="--s:13;--e:15;--c1:var(--p-all);--c2:var(--p-all)"></i></td><td>Báo cáo và demo hoàn chỉnh</td></tr>
+    </tbody>
+  </table>
+  <aside class="notes">(0:45) Giai đoạn tới gồm mười lăm tuần. Ba tuần đầu, nhóm làm xong trả hàng và chạy trọn bảy luồng trên staging. Song song, Thành và Khoa đưa TikTok Shop lên ngang Lazada: một đơn TikTok phải đi trọn vòng như đơn Lazada. Bình và Khang lo kiểm thử: E2E với backend thật phải xanh mỗi đêm, mỗi story có ít nhất một ca tự động. Tuần bảy tới chín đo hiệu năng bằng k6 và thử đổi phiên bản khi đang có tải, kết quả xem trên Grafana. Sau đó là bộ đệm Redis và trợ lý AI gợi ý nhập hàng. Ba tuần cuối dành cho báo cáo.</aside>
+</section>
+
+<!-- ========================= 12. ĐỘI NGŨ VÀ DEMO ========================= -->
+<section data-theme="orange" data-n="12" id="s-cta">
+  <div class="kicker">12 · Đội ngũ và demo</div>
+  <h2 class="split-words">Commerio đi trọn vòng đời hàng hoá <span class="mark-o">trên sàn thật</span></h2>
+  <div class="cta">
+    <div class="team" data-anim="stagger">
+      <div class="mem"><i class="av p-th">T</i><b>Nguyễn Công Thành</b><span>Đơn, kiện, trả hàng, adapter sàn, DevOps</span></div>
+      <div class="mem"><i class="av p-kg">K</i><b>Nguyễn Chí Duy Khang</b><span>Nhập hàng, tồn kho, nhập sản phẩm bằng AI</span></div>
+      <div class="mem"><i class="av p-kh">K</i><b>Trần Đăng Khoa</b><span>Frontend</span></div>
+      <div class="mem"><i class="av p-bi">B</i><b>Vũ Lê Bình</b><span>QA, E2E, tiền</span></div>
+    </div>
+    <div class="demo" data-anim="slide-l">
+      <span class="sticker live s-o">Demo trực tiếp trên staging</span>
+      <p class="url">116-118-6-7.sslip.io · công ty Jastech</p>
+      <table class="sku"><caption>Bám một SKU: AO-0001-DEN</caption>
+        <thead><tr><th>Tồn kho</th><th>Tạm giữ</th><th>Có thể bán</th></tr></thead>
+        <tbody><tr><td>99</td><td>0</td><td class="ctb">99</td></tr></tbody></table>
+      <p class="src">Số dự kiến đầu buổi theo kịch bản demo</p>
+      <ol class="flow"><li>Nhập hàng <em>UC-NH-01</em></li><li>Kênh bán <em>UC-GH-01, 02</em></li><li>Đơn và kiện <em>UC-DH-01, 03</em></li><li>Phiếu kho <em>UC-TK-02</em></li></ol>
+    </div>
+  </div>
+  <div class="chips" data-anim="fade-up"><span>Đặc tả và nền tảng: đạt</span><span>Nghiệp vụ: 4 luồng trên staging</span><span>Vận hành: tự triển khai, tự kiểm</span></div>
+  <aside class="notes">(0:15) Tóm lại, Commerio đã đi được trọn vòng đời hàng hoá trên sàn thật và tự triển khai trên Kubernetes. Sau đây nhóm demo trực tiếp trên staging, bám một chiếc áo AO-0001-DEN để hội đồng thấy ba con số tồn đổi qua từng bước.</aside>
+</section>
+
+<!-- ========================= DỰ PHÒNG ========================= -->
+<section data-theme="blue" data-n="13" id="d-1" class="backup">
+  <div class="kicker">D1 · Backend: năm quyết định</div>
+  <h2>Mỗi lựa chọn có phương án khác</h2>
+  <table class="bk"><thead><tr><th>Quyết định</th><th>Phương án khác</th><th>Vì sao chọn</th></tr></thead><tbody>
+    <tr><td>Express 5</td><td>NestJS</td><td>Module và tiêm phụ thuộc của NestJS trùng vai trò với ranh giới đã kiểm bằng dependency-cruiser; Express 5 tự chuyển lỗi bất đồng bộ tới bộ xử lý tập trung</td></tr>
+    <tr><td>Drizzle ORM</td><td>Prisma; TypeORM</td><td>Cần viết thẳng câu khoá dòng, đặt công ty vào phiên đầu giao dịch. Prisma không có câu khoá dòng trong API truy vấn; TypeORM che câu SQL thật</td></tr>
+    <tr><td>Zod</td><td>Joi; class-validator</td><td>Một khai báo sinh cả kiểu TypeScript lẫn đặc tả OpenAPI</td></tr>
+    <tr><td>Máy trạng thái khai báo bằng bảng</td><td>Mẫu State; XState</td><td>Bước chuyển khác nhau chủ yếu ở điều kiện (quyền, người duyệt khác người lập); mỗi lần chuyển ghi cùng giao dịch với lịch sử và outbox; XState chạy trong bộ nhớ</td></tr>
+    <tr><td>Số thập phân (decimal.js, cột numeric)</td><td>Số thực; số nguyên lớn</td><td>Số thực cộng dồn sai số làm tròn; số nguyên lớn không biểu diễn được phần lẻ của phí theo phần trăm</td></tr>
+  </tbody></table>
+</section>
+
+<section data-theme="rose" data-n="14" id="d-2" class="backup">
+  <div class="kicker">D2 · Bảo mật: bốn quyết định</div>
+  <h2>Mỗi lựa chọn có phương án khác</h2>
+  <table class="bk"><thead><tr><th>Quyết định</th><th>Phương án khác</th><th>Vì sao chọn</th></tr></thead><tbody>
+    <tr><td>JWT ký bất đối xứng</td><td>Phiên lưu phía máy chủ</td><td>API và thời gian thực tự kiểm token bằng khoá công khai, không cần kho phiên chung; thu hồi được bù bằng đọc trạng thái tài khoản ở mỗi yêu cầu</td></tr>
+    <tr><td>Argon2id</td><td>bcrypt</td><td>Khuyến nghị đầu tiên của OWASP; tốn cả bộ nhớ nên khó dò song song bằng phần cứng chuyên dụng</td></tr>
+    <tr><td>RBAC theo quyền chi tiết</td><td>Kiểm theo tên vai trò</td><td>Chặn được đến từng loại số liệu; công ty tự tạo vai trò mà không phải sửa mã</td></tr>
+    <tr><td>AES-256-GCM cho token gian hàng</td><td>AES-CBC</td><td>GCM kèm mã xác thực, bản mã bị sửa thì giải mã báo lỗi</td></tr>
+  </tbody></table>
+</section>
+
+<section data-theme="mint" data-n="15" id="d-3" class="backup">
+  <div class="kicker">D3 · Tích hợp và thời gian thực: bốn quyết định</div>
+  <h2>Mỗi lựa chọn có phương án khác</h2>
+  <table class="bk"><thead><tr><th>Quyết định</th><th>Phương án khác</th><th>Vì sao chọn</th></tr></thead><tbody>
+    <tr><td>SSE</td><td>WebSocket; hỏi định kỳ</td><td>WebSocket hai chiều mà hệ thống không dùng, phải tự viết kết nối lại; hỏi định kỳ trễ một chu kỳ, tốn lượt gọi</td></tr>
+    <tr><td>Adapter và registry cho mỗi sàn</td><td>Viết riêng luồng từng sàn</td><td>Thêm sàn chỉ là thêm một adapter, nghiệp vụ và giao diện không đổi</td></tr>
+    <tr><td>Tự ký HMAC-SHA256</td><td>SDK Lazada cho Node.js</td><td>SDK không có kiểu TypeScript, kèm thư viện HTTP riêng; phần ký chỉ vài dòng</td></tr>
+    <tr><td>Sàn giả lập bằng WireMock</td><td>Prism; máy chủ giả tự viết</td><td>Lazada không công bố OpenAPI; WireMock có kịch bản nhiều bước để giả giao thất bại, thất lạc, token hết hạn</td></tr>
+  </tbody></table>
+</section>
+
+</div>
+</div>
+
+<dialog id="evDlg" class="ev-dlg" aria-labelledby="evTitle">
+  <button class="ev-close" aria-label="Đóng">×</button>
+  <div class="ev-kind" id="evKind">Minh chứng</div>
+  <h3 id="evTitle"></h3>
+  <div id="evBody" class="ev-body"></div>
+</dialog>
+
+<div class="chrome" aria-hidden="true">
+  <div class="brandmark"><img src="assets/img/hcmut.png" alt=""><b>Commerio</b><span>Đồ án chuyên ngành · HK261</span></div>
+  <div class="pageno"><span id="pg">01</span><i>/</i><span id="pgt">12</span></div>
+  <div class="progress"><i id="prog"></i></div>
+</div>
+
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/reveal/notes.js"></script>
+<script src="lib/gsap/gsap.min.js"></script>
+<script src="lib/gsap/SplitText.min.js"></script>
+<script src="lib/gsap/ScrambleTextPlugin.min.js"></script>
+<script src="evidence.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

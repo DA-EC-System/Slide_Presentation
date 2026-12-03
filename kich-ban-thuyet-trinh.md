@@ -88,11 +88,11 @@ Mạch kể đi theo đúng thứ tự phiếu chấm: **vấn đề → tổng 
 
 | | Sàn kết nối | Đồng bộ tồn khi có đơn (vấn đề 1) | Đơn mọi sàn trên một màn hình (vấn đề 2) | Cảnh báo tồn, gợi ý nhập (vấn đề 3) | Đối soát tiền sàn, lãi theo kênh (vấn đề 4) | Duyệt chứng từ, người duyệt khác người lập |
 |---|---|---|---|---|---|---|
-| Seller Center của từng sàn | 1 sàn | — | — | — | Chỉ đối soát sàn của mình | — |
+| Seller Center của từng sàn | 1 sàn | — | — | — | ◐ chỉ đối soát sàn của mình | — |
 | **Sapo** (từ 170.000đ/tháng, 1 gian hàng) | Shopee, Lazada, TikTok Shop, Tiki | ✓ | ✓ | ◐ cảnh báo tồn thấp; không thấy gợi ý nhập | ✓ đối soát Shopee, Lazada; báo cáo lợi nhuận theo kênh | — |
-| **Haravan** (từ 300.000đ/tháng, 3 gian hàng) | Shopee, Lazada, TikTok Shop, Tiki | ✓ | ✓ | — | ◐ báo cáo doanh thu và phí sàn; không có đối soát tiền sàn | — |
+| **Haravan** (từ 300.000đ/tháng, 3 gian hàng) | Shopee, Lazada, TikTok Shop, Tiki | ✓ | ✓ | — | ◐ báo cáo doanh thu và phí sàn; không thấy đối soát tiền sàn | — |
 | **Nhanh.vn** (khoảng 250.000đ/tháng, POS Basic cộng gói sàn) | Shopee, Lazada, TikTok Shop, Tiki, Sendo | ◐ tồn từ sàn về phần mềm; chiều đẩy lên sàn chưa nói rõ | ✓ | ◐ hạn mức tồn, dự báo nhập (gói POS Pro) | ✓ đối soát Shopee, Lazada, TikTok Shop; lợi nhuận theo kênh | — |
-| **Commerio** | Lazada, TikTok Shop | ✓ giữ hàng ngay khi đơn về, tách tồn kho, tạm giữ, có thể bán | ✓ | ✓ ngưỡng tồn và gợi ý nhập theo tốc độ bán | ✓ đối soát và lãi theo từng đơn | ✓ |
+| **Commerio** | Lazada, TikTok Shop | ✓ giữ hàng ngay khi đơn về, tách tồn kho, tạm giữ, có thể bán | ✓ | ✓ ngưỡng tồn gợi ý theo tốc độ bán; chạm ngưỡng tự lập đề nghị nhập nháp (UC-TK-01, UC-NH-01) | ✓ đối soát và lãi theo từng đơn | ✓ |
 
   - Chú thích nhỏ dưới bảng: "Tra trên trang chính thức của từng hãng, ngày 02/12/2026. Dấu — nghĩa là trang không nói, không khẳng định là sản phẩm không có."
   - Dưới cùng: ba nguồn rút yêu cầu (quy trình bán hàng đa sàn, các phần mềm đang có, tài liệu API của Lazada và TikTok Shop).
