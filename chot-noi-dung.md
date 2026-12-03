@@ -141,3 +141,12 @@ Phần phụ: kiến trúc, 4 khó khăn kỹ thuật, chỗ khác đề bài, c
 - 12 KT chia hai slide, mỗi slide 6 thẻ.
 - Kế hoạch: Gantt 12 tuần cho 7 việc "hoàn thiện phạm vi", 5 hướng "giai đoạn tiếp theo" không ghi tuần.
 - Ảnh Unsplash và tác giả ghi ở `slide/assets/photo/CREDITS.md`.
+
+### Sửa theo review UI (03/12/2026, /impeccable critique 21/32)
+
+- Diagram chặng crop sát theo toạ độ nút trong file drawio; chữ chiếu ≥16px (chặng 3 khoảng 20px). Khung đánh dấu rỗng, nằm ngoài nút. Chặng 1, 3, 5: chú thích ở dải đáy, mỗi lần một ý; chặng 4: cột chú thích.
+- Chặng 3 thành đỉnh câu chuyện: hai phiếu đơn 10:02:01 / 10:02:03 và bảng tồn lớn; thêm bước "bán dần 19 chiếc, còn 1".
+- Ảnh đối thủ: phóng to vùng tô; ảnh đầy đủ ở hàng ảnh nhỏ. Ảnh đối soát Sapo chỉ lấy phần "Shopee hoặc Lazada".
+- Chữ phụ đậm hơn (≥4.5:1 trên kraft), sàn cỡ chữ 16px, tem có lót giấy, bỏ mã KK/PC/US trên slide 2b.
+- Nhãn "Phụ lục kỹ thuật" cho 4 slide kỹ thuật; slide vòng đời thành dải 5 chặng; slide demo giữ "It's time for demo", thêm dải 5 tem chặng và câu tiếng Việt.
+- Hộp phóng to: Enter mở, Esc đóng, không chuyển slide khi đang mở. Thứ tự slide giữ nguyên.

@@ -4,7 +4,8 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 - 10 phút nói, 10 phút demo, 5 phút hỏi. Thời lượng từng slide sẽ cắt sau khi tập.
 - Số liệu theo báo cáo main 9b58a69 (02/12/2026). Bảng tồn ở góc các slide hành trình là số ví dụ.
-- Phần Kỹ thuật nằm sau slide Vòng đời, trước Kết quả: thiếu giờ thì lướt, để thầy xem sau.
+- Phụ lục kỹ thuật (nhãn viền xanh) nằm sau slide Năm chặng, trước Kết quả: thiếu giờ thì lướt, để thầy xem sau.
+- Ở các slide hành trình, mỗi lần bấm hiện một khung đỏ trên diagram và một câu ở dải đáy; bấm vào diagram để phóng to biểu đồ gốc, Esc để đóng.
 
 ## Phần A. Thuyết trình (10 phút)
 
@@ -38,7 +39,7 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 > Sapo làm tốt hai câu đầu: đồng bộ tồn giữa các gian hàng sau khi có đơn, cảnh báo tồn thấp. Sapo có đối soát Shopee, Lazada và báo cáo lợi nhuận có chi phí sàn.
 >
-> Trên trang chính thức, nhóm không thấy chứng từ kho phải duyệt. Ảnh chụp ngày 03/12; thầy có thể bấm vào ảnh để phóng to.
+> Trên trang chính thức, nhóm không thấy chứng từ kho phải duyệt. Ảnh chụp ngày 03/12; bấm vào ảnh để xem trang đầy đủ.
 
 **Slide 5. Haravan**
 
@@ -78,9 +79,9 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 **Slide 11. Áo vào kho**
 
-> Chặng một, áo vào kho. Nhân viên kho lập đề nghị nhập 20 chiếc áo. CEO xét duyệt, và hệ thống không cho người lập tự duyệt đề nghị của mình. Chưa ổn thì CEO trả lại để sửa.
+> Chặng một, áo vào kho. Nhân viên kho lập đề nghị nhập 20 chiếc áo và gửi duyệt. CEO xét, và hệ thống không cho người lập tự duyệt đề nghị của mình; chưa ổn thì CEO trả lại để sửa.
 >
-> Hàng tới, kho lập phiếu nhận, đếm, rồi một người khác ghi sổ. Chỉ khi ghi sổ, tồn mới tăng: bảng tồn ở góc lên 20. Không ai gõ tay số tồn.
+> Hàng tới, kho đếm và lập phiếu nhận, rồi một người khác ghi sổ. Chỉ khi ghi sổ, tồn mới tăng: bảng tồn ở góc lên 20. Không ai gõ tay số tồn.
 
 **Slide 12. Áo lên sàn**
 
@@ -90,11 +91,11 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 **Slide 13. Hai đơn cùng về**
 
-> Chặng ba, đúng tình huống lúc đầu: kho còn một chiếc, hai đơn cùng về.
+> Chặng ba, đúng tình huống lúc đầu. Cả tuần chiếc áo bán dần 19 cái trên hai sàn, kho còn đúng một.
 >
-> Cứ năm phút Commerio kéo đơn từ các sàn về, lưu đơn và lập kiện. Đơn Lazada được ghi trước: còn một chiếc, đủ hàng, hệ thống giữ hàng cho kiện ngay, kể cả khi khách chưa trả tiền. Tạm giữ lên 1, có thể bán về 0, và số 0 được đẩy lên cả hai sàn.
+> Cứ năm phút Commerio kéo đơn từ các sàn về, lưu đơn và lập kiện. 10 giờ 2 phút 1 giây, đơn Lazada được ghi trước: còn một chiếc, hệ thống giữ hàng cho kiện ngay, kể cả khi khách chưa trả tiền. Tạm giữ lên 1, có thể bán về 0, và số 0 được đẩy lên cả hai sàn.
 >
-> Đơn TikTok được ghi sau: không còn hàng để giữ, kiện vào trạng thái Thiếu hàng. Hai đơn cùng lúc không bao giờ cùng giữ được món cuối. Chủ shop biết ngay đơn nào cần xử lý, thay vì phát hiện lúc đóng gói.
+> Hai giây sau, đơn TikTok được ghi: không còn hàng để giữ, kiện vào trạng thái Thiếu hàng. Hai đơn cùng lúc không bao giờ cùng giữ được món cuối. Chủ shop biết ngay đơn nào cần xử lý, thay vì phát hiện lúc đóng gói.
 
 **Slide 14. Đóng gói, bàn giao**
 
@@ -116,11 +117,11 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 **Slide 17. Vòng đời**
 
-> Năm chặng vừa rồi nằm trên một hình: sáu làn là sáu bên tham gia, từ CEO, Admin, Sale, Nhân viên kho tới hệ thống và sàn. Toàn bộ được đặc tả thành 8 epic, 29 use case và 105 story trong báo cáo.
+> Năm chặng vừa rồi nằm trên một biểu đồ hoạt động trong báo cáo: sáu làn là sáu bên tham gia, từ CEO, Admin, Sale, Nhân viên kho tới hệ thống và sàn. Toàn bộ được đặc tả thành 8 epic, 29 use case và 105 story.
 >
-> Phần tiếp theo là kỹ thuật phía sau; nếu thiếu giờ nhóm em sẽ lướt nhanh, thầy có thể xem lại sau.
+> Phần tiếp theo là phụ lục kỹ thuật; nếu thiếu giờ nhóm em sẽ lướt nhanh, thầy có thể xem lại sau.
 
-### Kỹ thuật (lướt nhanh nếu thiếu giờ)
+### Phụ lục kỹ thuật (lướt nhanh nếu thiếu giờ)
 
 **Slide 18. Kiến trúc**
 
@@ -170,7 +171,7 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 **Slide 26. Demo**
 
-> Bây giờ mời thầy xem chiếc áo đi qua hệ thống thật trên staging.
+> Chiếc áo đã đi qua năm chặng. Bây giờ mời thầy xem nó chạy thật trên staging; số tồn trong demo là số thật, khác số ví dụ trên slide.
 
 ## Phần B. Demo trực tiếp (10 phút)
 
