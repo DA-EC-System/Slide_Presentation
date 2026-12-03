@@ -467,21 +467,21 @@ Có khi khách trả áo về. Kho quét nhận và kiểm từng món. Áo còn
       data-crop="420,270,1315,640" data-lanes="Hệ thống:419:878|Admin:878:1336|CEO:1336:1735" style="width:990px;margin:0 auto">
       <div class="lanes"></div><div class="art"><img src="assets/dg/c9.png" alt="Ghi số thực nhận, xử lý lệch, quyết toán">
         <span class="pin fragment" data-f="1" data-box="439,290,419,100">1</span>
-        <span class="pin fragment" data-f="2" data-box="897,433,419,68">2</span>
-        <span class="pin fragment" data-f="3" data-box="1352,561,367,68">3</span>
-        <span class="pin fragment" data-f="4" data-box="439,561,419,68">4</span></div>
+        <span class="pin fragment" data-f="2" data-box="439,561,419,68">2</span>
+        <span class="pin fragment" data-f="3" data-box="897,433,419,68">3</span>
+        <span class="pin fragment" data-f="4" data-box="1352,561,367,68">4</span></div>
     </figure>
     <div class="strip">
       <div class="cap base">Số ước tính được thay bằng số sàn trả thật, từng đơn.</div>
       <div class="cap fragment current-visible" data-f="1"><span class="n">1</span>Ghi số sàn trả thật, so với số ước tính trong sổ.<span class="uc">UC-TI-03</span></div>
-      <div class="cap fragment current-visible" data-f="2"><span class="n">2</span>Lệch quá ngưỡng: đơn Lệch, phải tìm nguyên nhân, chốt kèm lý do.<span class="uc">UC-TI-03</span></div>
-      <div class="cap fragment current-visible" data-f="3"><span class="n">3</span>Lệch vượt hạn mức: CEO duyệt.<span class="uc">UC-TI-03</span></div>
-      <div class="cap fragment current-visible" data-f="4"><span class="n">4</span>Đơn đã quyết toán: lãi thật của đơn, sau phí và thuế.<span class="uc">UC-TI-02</span></div>
+      <div class="cap fragment current-visible" data-f="2"><span class="n">2</span>Trong mức cho phép (vd. 500đ): tự quyết toán, ra lãi thật sau phí, thuế.<span class="uc">UC-TI-02</span></div>
+      <div class="cap fragment current-visible" data-f="3"><span class="n">3</span>Quá mức cho phép (vd. 5.000đ): Admin tìm nguyên nhân, chốt kèm lý do.<span class="uc">UC-TI-03</span></div>
+      <div class="cap fragment current-visible" data-f="4"><span class="n">4</span>Lớn hơn mức Admin được tự chốt (vd. 80.000đ): CEO duyệt trước.<span class="uc">UC-TI-03</span></div>
     </div>
   </div>
   <aside class="notes">
 Chặng cuối, tiền về. Lúc bán, Commerio ghi số tiền ước tính theo phí sàn đã cấu hình. Khi sàn quyết toán, hệ thống kéo bảng kê về, ghi số thực nhận và so với số ước tính.
-Trong ngưỡng thì đơn được quyết toán. Lệch quá ngưỡng thì đơn chuyển sang Lệch: Admin phải tìm nguyên nhân và chốt kèm lý do; lệch vượt hạn mức thì CEO duyệt. Cuối cùng, chủ shop biết lãi thật của từng đơn, sau phí và thuế, chứ không chỉ biết tổng tiền sàn chuyển về.
+Hai số này thường lệch nhau, vì sàn có thể trừ một khoản phí hệ thống chưa nhận diện, trừ thuế khác số ước tính, hoặc điều chỉnh muộn. Công ty đặt hai mức. Mức thứ nhất là mức lệch cho phép: trong ví dụ của báo cáo là 1.000 đồng hoặc 1%. Lệch trong mức này, như 500 đồng do làm tròn, thì đơn tự quyết toán, không ai phải xem. Lệch quá mức, như 5.000 đồng, thì đơn chuyển sang Lệch: Admin phải tìm nguyên nhân và chốt kèm lý do. Mức thứ hai là khoản lệch tối đa Admin được tự chốt, ví dụ 50.000 đồng; lệch 80.000 đồng thì CEO phải duyệt trước. Lệch càng lớn, càng nhiều người phải nhìn. Cuối cùng, chủ shop biết lãi thật của từng đơn, sau phí và thuế, chứ không chỉ biết tổng tiền sàn chuyển về.
   </aside>
 </section>
 

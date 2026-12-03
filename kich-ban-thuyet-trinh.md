@@ -113,7 +113,7 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 > Chặng cuối, tiền về. Lúc bán, Commerio ghi số tiền ước tính theo phí sàn đã cấu hình. Khi sàn quyết toán, hệ thống kéo bảng kê về, ghi số thực nhận và so với số ước tính.
 >
-> Trong ngưỡng thì đơn được quyết toán. Lệch quá ngưỡng thì đơn chuyển sang Lệch: Admin phải tìm nguyên nhân và chốt kèm lý do; lệch vượt hạn mức thì CEO duyệt. Cuối cùng, chủ shop biết lãi thật của từng đơn, sau phí và thuế, chứ không chỉ biết tổng tiền sàn chuyển về.
+> Hai số này thường lệch nhau, vì sàn có thể trừ một khoản phí hệ thống chưa nhận diện, trừ thuế khác số ước tính, hoặc điều chỉnh muộn. Công ty đặt hai mức. Mức thứ nhất là mức lệch cho phép: trong ví dụ của báo cáo là 1.000 đồng hoặc 1%. Lệch trong mức này, như 500 đồng do làm tròn, thì đơn tự quyết toán, không ai phải xem. Lệch quá mức, như 5.000 đồng, thì đơn chuyển sang Lệch: Admin phải tìm nguyên nhân và chốt kèm lý do. Mức thứ hai là khoản lệch tối đa Admin được tự chốt, ví dụ 50.000 đồng; lệch 80.000 đồng thì CEO phải duyệt trước. Lệch càng lớn, càng nhiều người phải nhìn. Cuối cùng, chủ shop biết lãi thật của từng đơn, sau phí và thuế, chứ không chỉ biết tổng tiền sàn chuyển về.
 
 **Slide 17. Vòng đời**
 
