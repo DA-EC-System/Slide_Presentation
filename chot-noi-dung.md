@@ -150,3 +150,9 @@ Phần phụ: kiến trúc, 4 khó khăn kỹ thuật, chỗ khác đề bài, c
 - Chữ phụ đậm hơn (≥4.5:1 trên kraft), sàn cỡ chữ 16px, tem có lót giấy, bỏ mã KK/PC/US trên slide 2b.
 - Nhãn "Phụ lục kỹ thuật" cho 4 slide kỹ thuật; slide vòng đời thành dải 5 chặng; slide demo giữ "It's time for demo", thêm dải 5 tem chặng và câu tiếng Việt.
 - Hộp phóng to: Enter mở, Esc đóng, không chuyển slide khi đang mở. Thứ tự slide giữ nguyên.
+
+### Đối chiếu lại với báo cáo main 9b58a69 (03/12/2026)
+
+- Khớp: bìa (MSSV, GVHD), 3 con số thị trường, 7 mục tiêu, phạm vi, mọi mã và tên UC trên slide, các hành vi ở 5 chặng (duyệt khác người lập, 5 phút lấy đơn, 15 phút đối chiếu, chặn giá dưới lãi tối thiểu, giữ hàng kể cả khi khách chưa trả tiền, quét đủ món, giá vốn chốt lúc bàn giao, khoá chờ duyệt, thẻ kho trỏ về phiếu, ngưỡng và hạn mức lệch), 6 làn vòng đời, 8 epic / 29 UC / 105 story, 12 KT, bảng khác đề bài, đối chiếu mục tiêu, số test, hướng phát triển.
+- Đã sửa cho khớp: con số >97% (Shopee và TikTok Shop trong 4 sàn lớn nhất, theo giá trị hàng bán) và 38,5 tỷ USD (năm 2025, tăng 21%); công thức có thể bán thêm "Khoá chờ duyệt"; ô CI (kiểm kiểu, lint, luật phụ thuộc, unit, hộp đen) và bước triển khai (migration, blue-green); chặng 2 ghi rõ đối chiếu 15 phút.
+- Không build được PDF trên máy: thiếu gói vntex của TeX Live; đối chiếu trực tiếp trên mã nguồn .tex.

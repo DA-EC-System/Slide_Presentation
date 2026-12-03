@@ -21,7 +21,7 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 **Slide 2. Bối cảnh**
 
-> Thị trường thương mại điện tử Việt Nam đã lên 38,5 tỷ USD. Phần lớn đơn nằm ở vài sàn lớn, và hơn một nửa nhà bán hàng bán từ hai kênh trở lên.
+> Năm 2025, thương mại điện tử Việt Nam đạt 38,5 tỷ USD, tăng 21%. Trong bốn sàn lớn nhất, riêng Shopee và TikTok Shop chiếm hơn 97% giá trị hàng bán ra, và theo khảo sát của Sapo, hơn một nửa nhà bán hàng bán từ hai kênh trở lên.
 >
 > Vậy chuyện gì xảy ra với chiếc áo của mình? Kho còn đúng một cái. Cùng lúc, Lazada báo có đơn, TikTok Shop cũng báo có đơn. Cả hai sàn đều nghĩ còn hàng, vì mỗi sàn chỉ có Seller Center của riêng nó, không sàn nào thấy sàn kia. Kết quả là bán trùng: một khách sẽ bị huỷ đơn, shop bị sàn phạt.
 
@@ -61,7 +61,7 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 > Commerio là một chỗ cho kho, đơn và tiền của mọi sàn. Mỗi điểm mạnh trả lời một câu hỏi.
 >
-> Không bán trùng: đơn về là giữ hàng ngay, số có thể bán bằng tồn kho trừ tạm giữ, và được đẩy lên mọi sàn. Một màn hình cho đơn mọi sàn. Kiểm soát nội bộ: tồn chỉ đổi qua phiếu, người duyệt khác người lập, thẻ kho ghi lại từng dòng. Và biết lãi thật của từng đơn.
+> Không bán trùng: đơn về là giữ hàng ngay, số có thể bán bằng tồn kho trừ phần đang giữ cho đơn và phần khoá chờ duyệt phiếu, và được đẩy lên mọi sàn. Một màn hình cho đơn mọi sàn. Kiểm soát nội bộ: tồn chỉ đổi qua phiếu, người duyệt khác người lập, thẻ kho ghi lại từng dòng. Và biết lãi thật của từng đơn.
 >
 > Thêm nữa, nhiều công ty dùng chung một hệ thống, dữ liệu tách riêng.
 
