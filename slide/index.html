@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commerio · Quản lý bán hàng đa sàn cho doanh nghiệp bán lẻ</title>
+<link rel="stylesheet" href="lib/reveal/reset.css">
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ============ 1. MỞ ĐẦU ============ -->
+<section class="cover" data-title="Mở đầu">
+  <div class="pg">
+    <div class="school"><img class="hcmut" src="assets/hcmut.png" alt="Logo Trường Đại học Bách khoa">
+      <div><b>Trường Đại học Bách khoa, ĐHQG-HCM</b><br>Khoa Khoa học và Kỹ thuật Máy tính · Đồ án chuyên ngành</div></div>
+
+    <div style="position:absolute;left:44px;top:150px;width:680px">
+      <div class="topic">Đề tài: Phát triển Hệ thống Thương mại Điện tử Doanh nghiệp</div>
+      <h1 style="margin-top:14px">Commerio</h1>
+      <div class="pos">Quản lý bán hàng đa sàn cho doanh nghiệp bán lẻ</div>
+      <div style="display:flex;gap:16px;align-items:center;margin-top:26px">
+        <div><div class="bar"></div><div class="bar-n">LAZADA · TIKTOK SHOP</div></div>
+        <span class="stamp">Theo chân một chiếc áo</span>
+      </div>
+    </div>
+
+    <div class="label" style="position:absolute;left:44px;bottom:36px;width:680px;padding:16px 20px">
+      <div class="people">
+        <div>Trần Đăng Khoa<span>2211648</span></div>
+        <div>Nguyễn Công Thành<span>2313119</span></div>
+        <div>Nguyễn Chí Duy Khang<span>2311436</span></div>
+        <div>Vũ Lê Bình<span>2152440</span></div>
+      </div>
+      <div style="margin-top:10px;font-size:15px;color:var(--ink-2)">GVHD: ThS. Nguyễn Tuấn Khôi · ThS. Vũ Ngọc Tú</div>
+    </div>
+
+    <figure class="photo" style="position:absolute;right:60px;top:70px;width:430px;height:560px;transform:rotate(2.5deg)">
+      <span class="tape tc"></span>
+      <img src="assets/photo/ao-ke.jpg" alt="Kệ áo thun xếp chồng">
+      <figcaption>Nhân vật chính hôm nay: một chiếc áo.</figcaption>
+    </figure>
+    <div class="credit">Ảnh: Kibeom Jin / Unsplash</div>
+  </div>
+  <aside class="notes">
+Kính chào thầy và các bạn. Nhóm em xin trình bày Commerio, phần mềm quản lý bán hàng đa sàn cho doanh nghiệp bán lẻ.
+Thay vì đi qua từng chức năng, hôm nay nhóm em xin kể chuyện về một chiếc áo: chiếc áo được nhập về kho, đăng lên Lazada và TikTok Shop, được khách đặt, đóng gói, có khi bị trả lại, và cuối cùng là tiền sàn trả về. Ở mỗi chặng, mình sẽ thấy Commerio giúp chủ shop thế nào.
+  </aside>
+</section>
+
+<!-- ============ 2a. BỐI CẢNH ============ -->
+<section data-title="Bối cảnh">
+  <div class="pg">
+    <div class="hd"><span class="tag">Vấn đề</span><div><div class="ttl">Một chiếc áo, hai sàn, không ai thấy ai</div></div></div>
+
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);width:760px;gap:16px">
+      <div class="card fragment"><div class="big">38,5<small style="font-size:24px"> tỷ USD</small></div><p style="margin-top:6px">thương mại điện tử Việt Nam</p><span class="k">VECOM 2026</span></div>
+      <div class="card fragment"><div class="big">&gt;97%</div><p style="margin-top:6px">thị phần nằm ở vài sàn lớn</p><span class="k">Metric 2025</span></div>
+      <div class="card fragment"><div class="big">55,4%</div><p style="margin-top:6px">nhà bán hàng bán từ hai kênh trở lên</p><span class="k">Khảo sát Sapo 2023</span></div>
+    </div>
+
+    <div class="fragment" style="position:absolute;left:44px;top:330px;width:760px;height:300px">
+      <div class="label" style="position:absolute;left:0;top:40px;width:250px;padding:18px 20px">
+        <div style="font:600 13px var(--mono);text-transform:uppercase;color:var(--ink-2)">Kho của shop</div>
+        <div style="font-weight:800;font-size:26px;margin-top:6px">Chiếc áo</div>
+        <div style="font:800 64px/1 var(--mono);margin-top:8px">1</div>
+        <div style="font-size:16px;color:var(--ink-2)">cái cuối cùng</div>
+      </div>
+      <div class="arrow" style="position:absolute;left:262px;top:96px;font-size:26px">⟶</div>
+      <div class="label" style="position:absolute;left:320px;top:0;width:330px;padding:12px 16px;transform:rotate(-1.5deg)">
+        <div style="font:700 14px var(--mono)">LAZADA · Đơn mới</div><div style="font-size:18px;margin-top:4px">1 × chiếc áo · 10:02</div></div>
+      <div class="label" style="position:absolute;left:340px;top:100px;width:330px;padding:12px 16px;transform:rotate(1deg)">
+        <div style="font:700 14px var(--mono)">TIKTOK SHOP · Đơn mới</div><div style="font-size:18px;margin-top:4px">1 × chiếc áo · 10:02</div></div>
+      <span class="stamp fragment" style="position:absolute;left:520px;top:200px;font-size:30px">Bán trùng!</span>
+    </div>
+
+    <figure class="photo" style="position:absolute;right:56px;top:120px;width:380px;height:440px;transform:rotate(2deg)">
+      <span class="tape tr"></span>
+      <img src="assets/photo/dong-goi.jpg" alt="Người đang dán băng keo hộp hàng">
+      <figcaption>Đơn từ nhiều nơi, đóng gói ở một chỗ.</figcaption>
+    </figure>
+
+    <div class="fragment" style="position:absolute;left:44px;right:44px;bottom:28px;text-align:center;font-weight:800;font-size:30px">
+      “Mỗi sàn một Seller Center, không sàn nào thấy sàn kia.”</div>
+    <div class="credit">Ảnh: Sticker Mule / Unsplash</div>
+  </div>
+  <aside class="notes">
+Thị trường thương mại điện tử Việt Nam đã lên 38,5 tỷ USD. Phần lớn đơn nằm ở vài sàn lớn, và hơn một nửa nhà bán hàng bán từ hai kênh trở lên.
+Vậy chuyện gì xảy ra với chiếc áo của mình? Kho còn đúng một cái. Cùng lúc, Lazada báo có đơn, TikTok Shop cũng báo có đơn. Cả hai sàn đều nghĩ còn hàng, vì mỗi sàn chỉ có Seller Center của riêng nó, không sàn nào thấy sàn kia. Kết quả là bán trùng: một khách sẽ bị huỷ đơn, shop bị sàn phạt.
+  </aside>
+</section>
+
+<!-- ============ 2b. BỐN CÂU HỎI ============ -->
+<section data-title="Bốn câu hỏi">
+  <div class="pg">
+    <div class="hd"><span class="tag">Vấn đề</span><div><div class="ttl">Bốn câu chủ shop chưa trả lời được</div><div class="sub">Khó khăn rút từ phần phân tích người dùng trong báo cáo</div></div></div>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:22px;margin-top:8px">
+      <div class="card fragment" style="padding:10px">
+        <div style="height:170px;overflow:hidden;border:1.5px solid var(--ink)"><img src="assets/photo/ao-gap.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+        <h3 style="margin-top:12px">“Chiếc áo này còn bán được không?”</h3>
+        <p>Sàn cập nhật tồn chậm; hai sàn cùng bán món cuối.</p><span class="k">Vấn đề 1 · KK-03</span></div>
+      <div class="card fragment" style="padding:10px">
+        <div style="height:170px;overflow:hidden;border:1.5px solid var(--ink)"><img src="assets/photo/hop.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+        <h3 style="margin-top:12px">“Hôm nay có bao nhiêu đơn, ở đâu?”</h3>
+        <p>Mở từng Seller Center; không thấy đơn và tồn tổng.</p><span class="k">Vấn đề 2–3 · KK-04, KK-07</span></div>
+      <div class="card fragment" style="padding:10px">
+        <div style="height:170px;overflow:hidden;border:1.5px solid var(--ink)"><img src="assets/photo/kho.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+        <h3 style="margin-top:12px">“Ai đã đưa hàng ra khỏi kho?”</h3>
+        <p>Tồn lệch thì sửa tay, không chứng từ, không ai duyệt.</p><span class="k">PC-04 · US-TK-02, US-TK-09</span></div>
+      <div class="card fragment" style="padding:10px">
+        <div style="height:170px;overflow:hidden;border:1.5px solid var(--ink)"><img src="assets/photo/tien.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+        <h3 style="margin-top:12px">“Bán đơn này lời hay lỗ?”</h3>
+        <p>Sàn trả tiền gộp, đã trừ nhiều loại phí.</p><span class="k">Vấn đề 4 · KK-01</span></div>
+    </div>
+    <div class="credit">Ảnh: Md Salman, Bench Accounting, Jacques Dillies, Jakub Żerdzicki / Unsplash</div>
+  </div>
+  <aside class="notes">
+Từ chuyện chiếc áo, chủ shop có bốn câu hỏi mà hôm nay chưa trả lời được.
+Một: chiếc áo này còn bán được không? Hai: hôm nay có bao nhiêu đơn, ở sàn nào? Ba: ai đã đưa hàng ra khỏi kho? Tồn lệch thì nhân viên sửa tay, không ai duyệt. Bốn: bán đơn này lời hay lỗ, khi sàn trả tiền gộp và đã trừ đủ loại phí?
+Các phần mềm hiện có đã trả lời được bao nhiêu câu?
+  </aside>
+</section>
+
+<!-- ============ 3. PHẦN MỀM HIỆN CÓ ============ -->
+<section data-title="Sapo">
+  <div class="pg">
+    <div class="hd"><span class="tag">Phần mềm hiện có · 1/3</span><div><div class="ttl">Sapo</div><div class="sub">Phần mềm quản lý bán hàng phổ biến cho shop online</div></div></div>
+    <div style="display:flex;gap:28px">
+      <div style="width:380px">
+        <div style="font:700 14px var(--mono);text-transform:uppercase;margin-bottom:4px">Làm tốt</div>
+        <ul class="lst ok"><li>Đồng bộ tồn giữa các gian hàng sau khi phát sinh đơn</li><li>Cảnh báo tồn kho thấp</li><li>Đối soát thanh toán Shopee, Lazada</li><li>Báo cáo lợi nhuận có chi phí sàn</li></ul>
+        <div style="font:700 14px var(--mono);text-transform:uppercase;margin:18px 0 4px">Không thấy trên trang</div>
+        <ul class="lst miss"><li>Chứng từ kho phải duyệt, người duyệt khác người lập</li><li>Lãi theo từng đơn sau đối soát</li></ul>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <figure class="shot zoomable" style="grid-column:1/3;height:250px"><img src="assets/ev/sapo-san.png" alt="Trang quản lý sàn của Sapo"><figcaption>sapo.vn · trang quản lý sàn TMĐT · chụp 03/12/2026</figcaption></figure>
+        <figure class="shot zoomable" style="height:200px"><img src="assets/ev/sapo-doisoat.png" alt="Hướng dẫn đối soát của Sapo"><figcaption>help.sapo.vn · đối soát thanh toán</figcaption></figure>
+        <figure class="shot zoomable" style="height:200px"><img src="assets/ev/sapo-chiphi.png" alt="Chi phí sàn trong báo cáo lợi nhuận"><figcaption>sapo.vn · chi phí sàn trong báo cáo lợi nhuận</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Sapo làm tốt hai câu đầu: đồng bộ tồn giữa các gian hàng sau khi có đơn, cảnh báo tồn thấp. Sapo có đối soát Shopee, Lazada và báo cáo lợi nhuận có chi phí sàn.
+Trên trang chính thức, nhóm không thấy chứng từ kho phải duyệt. Ảnh chụp ngày 03/12; thầy có thể bấm vào ảnh để phóng to.
+  </aside>
+</section>
+
+<section data-title="Haravan">
+  <div class="pg">
+    <div class="hd"><span class="tag">Phần mềm hiện có · 2/3</span><div><div class="ttl">Haravan</div><div class="sub">Nền tảng bán hàng đa kênh</div></div></div>
+    <div style="display:flex;gap:28px">
+      <div style="width:380px">
+        <div style="font:700 14px var(--mono);text-transform:uppercase;margin-bottom:4px">Làm tốt</div>
+        <ul class="lst ok"><li>Gom đơn Shopee, Lazada, TikTok Shop, Tiki về một nơi</li><li>Đồng bộ tồn kho giữa các kênh</li><li>Báo cáo doanh thu và phí sàn</li></ul>
+        <div style="font:700 14px var(--mono);text-transform:uppercase;margin:18px 0 4px">Không thấy trên trang</div>
+        <ul class="lst miss"><li>Đối soát tiền sàn trả về. Mục đối soát duy nhất là “công nợ nhà vận chuyển”</li><li>Chứng từ kho có người duyệt</li><li>Cảnh báo tồn, gợi ý nhập</li></ul>
+      </div>
+      <figure class="shot zoomable" style="flex:1;height:470px"><img src="assets/ev/haravan-doisoat.png" alt="Danh sách tính năng của Haravan"><figcaption>haravan.com · bảng tính năng · chụp 03/12/2026 · tô vàng: mục đối soát duy nhất</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes">
+Haravan gom đơn nhiều sàn về một nơi và đồng bộ tồn, tức là trả lời câu thứ hai. Trên bảng tính năng, mục đối soát duy nhất là đối soát công nợ nhà vận chuyển; nhóm không thấy đối soát tiền sàn trả về.
+  </aside>
+</section>
+
+<section data-title="Nhanh.vn">
+  <div class="pg">
+    <div class="hd"><span class="tag">Phần mềm hiện có · 3/3</span><div><div class="ttl">Nhanh.vn</div><div class="sub">Quản lý bán hàng, gói Nhanh.Ecom cho sàn</div></div></div>
+    <div style="display:flex;gap:28px">
+      <div style="width:380px">
+        <div style="font:700 14px var(--mono);text-transform:uppercase;margin-bottom:4px">Làm tốt</div>
+        <ul class="lst ok"><li>Nối 5 sàn, nhiều hơn Commerio</li><li>Đối soát Shopee, Lazada, TikTok Shop</li><li>Lợi nhuận theo kênh</li><li>Hạn mức tồn và dự báo nhập (gói POS Pro)</li></ul>
+        <div style="font:700 14px var(--mono);text-transform:uppercase;margin:18px 0 4px">Không thấy trên trang</div>
+        <ul class="lst miss"><li>Chiều đẩy tồn từ phần mềm lên sàn khi có đơn</li><li>Chứng từ kho phải duyệt, người duyệt khác người lập</li></ul>
+      </div>
+      <figure class="shot zoomable" style="flex:1;height:470px"><img src="assets/ev/nhanh-ecom.png" alt="Trang Nhanh.Ecom"><figcaption>nhanh.vn · Nhanh.Ecom · chụp 03/12/2026</figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes">
+Nhanh.vn mạnh nhất trong ba hãng: nối năm sàn, đối soát cả ba sàn lớn, có lợi nhuận theo kênh. Nhóm nói thật: về số sàn, các hãng đi trước Commerio. Khoảng trống chung của cả ba là câu hỏi thứ ba: ai đưa hàng ra khỏi kho.
+  </aside>
+</section>
+
+<section data-title="So sánh">
+  <div class="pg">
+    <div class="hd"><span class="tag">Phần mềm hiện có</span><div><div class="ttl">Bốn câu hỏi, ai trả lời được?</div></div></div>
+    <table class="tbl" style="font-size:19px">
+      <thead><tr><th style="width:170px"></th>
+        <th>Còn bán được không?<small>tồn đúng trên mọi sàn</small></th>
+        <th>Đơn ở đâu?<small>mọi sàn một màn hình</small></th>
+        <th>Ai đưa hàng ra khỏi kho?<small>chứng từ có duyệt, thẻ kho</small></th>
+        <th>Lời hay lỗ?<small>đối soát, lãi</small></th></tr></thead>
+      <tbody>
+        <tr><td>Seller Center<small>1 sàn</small></td><td><span class="no">—</span>chỉ thấy sàn mình</td><td><span class="no">—</span></td><td><span class="no">—</span></td><td><span class="h">◐</span>chỉ đối soát sàn của mình</td></tr>
+        <tr><td>Sapo<small>4 sàn</small></td><td><span class="y">✓</span>đồng bộ tồn sau khi có đơn</td><td><span class="y">✓</span></td><td><span class="no">—</span></td><td><span class="y">✓</span>đối soát Shopee, Lazada; lợi nhuận theo kênh</td></tr>
+        <tr><td>Haravan<small>4 sàn</small></td><td><span class="y">✓</span>đồng bộ tồn</td><td><span class="y">✓</span></td><td><span class="no">—</span></td><td><span class="h">◐</span>doanh thu, phí sàn; không thấy đối soát tiền sàn</td></tr>
+        <tr><td>Nhanh.vn<small>5 sàn</small></td><td><span class="h">◐</span>tồn từ sàn về; chiều đẩy lên chưa rõ</td><td><span class="y">✓</span></td><td><span class="no">—</span></td><td><span class="y">✓</span>đối soát 3 sàn lớn; lợi nhuận theo kênh</td></tr>
+        <tr class="me fragment"><td>Commerio<small>Lazada, TikTok Shop</small></td><td><span class="y">✓</span>đơn về là giữ hàng; có thể bán đẩy lên mọi sàn</td><td><span class="y">✓</span></td><td><span class="y">✓</span>phiếu kho có duyệt, người duyệt khác người lập, thẻ kho</td><td><span class="y">✓</span>đối soát và lãi theo từng đơn</td></tr>
+      </tbody>
+    </table>
+    <div class="foot">✓ có · ◐ có một phần · — trang chính thức không nói (không khẳng định là không có). Tra ngày 03/12/2026.</div>
+  </div>
+  <aside class="notes">
+Gom lại theo bốn câu hỏi. Các hãng đã giải tốt câu một và hai, phần lớn câu bốn. Cột thứ ba gần như trống: không hãng nào nói về chứng từ kho phải duyệt, người duyệt khác người lập.
+Commerio nối ít sàn hơn, chỉ Lazada và TikTok Shop, nhưng trả lời đủ bốn câu. Đó là điều nhóm muốn chứng minh trong phần còn lại.
+  </aside>
+</section>
+
+<!-- ============ 4a. COMMERIO ============ -->
+<section data-title="Commerio là gì">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Commerio</span><div><div class="ttl">Một chỗ cho kho, đơn và tiền của mọi sàn</div><div class="sub">Mỗi điểm mạnh trả lời một câu hỏi của chủ shop</div></div></div>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:20px">
+      <div class="card fragment"><div class="q">Còn bán được không?</div><h3>Không bán trùng</h3><p>Đơn về là giữ hàng ngay. <b>Có thể bán = Tồn kho − Tạm giữ</b>, đẩy lên mọi sàn.</p></div>
+      <div class="card fragment"><div class="q">Đơn ở đâu?</div><h3>Một màn hình cho mọi sàn</h3><p>Đơn Lazada và TikTok Shop về một danh sách, chia theo kiện để đóng gói.</p></div>
+      <div class="card fragment"><div class="q">Ai đưa hàng ra khỏi kho?</div><h3>Kiểm soát nội bộ</h3><p>Tồn chỉ đổi qua phiếu. Người duyệt khác người lập. Thẻ kho ghi từng dòng.</p></div>
+      <div class="card fragment"><div class="q">Lời hay lỗ?</div><h3>Biết lãi thật</h3><p>Đối soát từng đơn với số sàn trả thật; lãi sau phí và thuế.</p></div>
+    </div>
+    <div class="label fragment" style="margin-top:26px;padding:18px 24px;display:flex;align-items:center;gap:26px">
+      <span class="stamp blue" style="transform:rotate(-4deg)">Thêm nữa</span>
+      <div><h3 style="font-size:24px;font-weight:800;margin:0">Nhiều công ty dùng chung một hệ thống</h3>
+      <p style="font-size:18px;margin-top:4px">Mỗi công ty tự đăng ký, dữ liệu tách riêng. Một người làm cho nhiều công ty thì chọn công ty khi đăng nhập, chỉ thấy dữ liệu của công ty đó.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+Commerio là một chỗ cho kho, đơn và tiền của mọi sàn. Mỗi điểm mạnh trả lời một câu hỏi.
+Không bán trùng: đơn về là giữ hàng ngay, số có thể bán bằng tồn kho trừ tạm giữ, và được đẩy lên mọi sàn. Một màn hình cho đơn mọi sàn. Kiểm soát nội bộ: tồn chỉ đổi qua phiếu, người duyệt khác người lập, thẻ kho ghi lại từng dòng. Và biết lãi thật của từng đơn.
+Thêm nữa, nhiều công ty dùng chung một hệ thống, dữ liệu tách riêng.
+  </aside>
+</section>
+
+<!-- ============ 4b. MỤC TIÊU ============ -->
+<section data-title="Mục tiêu">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Commerio</span><div><div class="ttl">Bảy mục tiêu của đề tài</div></div></div>
+    <div class="grid" style="grid-template-columns:repeat(2,1fr);gap:14px 22px">
+      <div class="card"><h3><span style="color:var(--red)">1</span> Nhiều công ty, dữ liệu tách riêng</h3><p>Nhiều công ty dùng chung một hệ thống web.</p></div>
+      <div class="card"><h3><span style="color:var(--red)">2</span> Trọn chuỗi bán lẻ trên sàn</h3><p>8 epic: công ty, nhập hàng, sản phẩm và giá, gian hàng, đơn và kiện, tồn kho, trả hàng, tiền.</p></div>
+      <div class="card"><h3><span style="color:var(--red)">3</span> Khảo sát và đặc tả</h3><p>SRS, user story, Use Case, DFD, ERD, OpenAPI, bộ thành phần giao diện dùng chung.</p></div>
+      <div class="card"><h3><span style="color:var(--red)">4</span> Nền tảng kỹ thuật</h3><p>Backend bốn lớp, lỗi tập trung, Zod; React 19, TailwindCSS v4; PR có kiểm thử vào nhánh chính.</p></div>
+      <div class="card"><h3><span style="color:var(--red)">5</span> Các phân hệ nghiệp vụ</h3><p>OAuth2/JWT, RBAC; danh mục, biến thể; kho, phiếu, ngưỡng tồn; State Machine; thu chi, đối soát, lãi theo đơn.</p></div>
+      <div class="card"><h3><span style="color:var(--red)">6</span> Thông báo thời gian thực</h3><p>Đẩy thông báo qua SSE.</p></div>
+      <div class="card" style="grid-column:1/3"><h3><span style="color:var(--red)">7</span> Chất lượng và vận hành</h3><p>Unit test, E2E test, đo hiệu năng; đóng gói Docker, chạy trên Kubernetes, giám sát bằng Prometheus và Grafana.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+Đề tài có bảy mục tiêu, theo mục 1.2 của báo cáo: nhiều công ty dùng chung; trọn chuỗi nghiệp vụ bán lẻ trên sàn, chia tám epic; khảo sát và đặc tả; nền tảng kỹ thuật; các phân hệ nghiệp vụ đề bài nêu; thông báo thời gian thực; và chất lượng, vận hành. Cuối bài nhóm sẽ đối chiếu lại từng mục tiêu.
+  </aside>
+</section>
+
+<!-- ============ 4c. PHẠM VI ============ -->
+<section data-title="Phạm vi">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Commerio</span><div><div class="ttl">Làm gì, không làm gì</div></div></div>
+    <div style="display:flex;gap:26px">
+      <div class="label" style="flex:1;padding:22px 26px">
+        <span class="stamp green" style="position:absolute;right:20px;top:-18px">Trong phạm vi</span>
+        <ul class="lst ok" style="margin-top:6px">
+          <li>Công cụ cho <b>người bán</b>: CEO, Admin, Sale, Nhân viên kho. Khách đặt trên sàn, không đăng nhập Commerio</li>
+          <li>Vòng đời hàng hoá: đề nghị nhập → vào kho → lên sàn → lấy đơn, giao → trả hàng → đối soát tiền</li>
+          <li>Lazada và TikTok Shop</li>
+          <li>Mỗi công ty một kho; tiền tính bằng VND</li>
+          <li>Đơn và kiện tách riêng; trạng thái giao theo sàn báo, tồn và giá theo hệ thống</li>
+          <li>Thông báo thời gian thực; triển khai và giám sát</li>
+        </ul>
+      </div>
+      <div class="label" style="flex:1;padding:22px 26px">
+        <span class="stamp" style="position:absolute;right:20px;top:-18px">Ngoài phạm vi</span>
+        <ul class="lst miss" style="margin-top:6px">
+          <li>Website bán hàng, giỏ hàng, tài khoản người mua</li>
+          <li>Thanh toán qua cổng (đã thử ở sandbox, chưa vào luồng đơn sàn)</li>
+          <li>Trợ lý AI tư vấn; hộp thư chung; đơn bán ngoài sàn</li>
+          <li>Nhiều kho, chuyển kho, lô và hạn dùng, combo</li>
+          <li>Hoá đơn điện tử; kế toán kép đầy đủ, FIFO</li>
+          <li>Vận chuyển bên thứ ba; khuyến mãi, livestream của từng sàn</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Commerio là công cụ cho người bán. Khách đặt hàng trên sàn và không đăng nhập Commerio, nên nhóm không làm giỏ hàng hay cổng thanh toán cho người mua. Phạm vi là trọn vòng đời hàng hoá trên Lazada và TikTok Shop, mỗi công ty một kho.
+Bây giờ mình theo chân chiếc áo qua năm chặng.
+  </aside>
+</section>
+
+<!-- ============ 5. ÁO VÀO KHO ============ -->
+<section data-title="Áo vào kho">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Hành trình · 1/5</span><div><div class="ttl">Áo vào kho</div><div class="sub">Kho lập đề nghị, CEO duyệt, ghi sổ thì tồn mới tăng</div></div><span class="sp"></span>
+      <div class="stock" data-init="0,0,0"><div class="who">Chiếc áo<i>số ví dụ</i></div><div class="c"><span>Tồn kho</span><b>0</b></div><div class="c"><span>Tạm giữ</span><b>0</b></div><div class="c av"><span>Có thể bán</span><b>0</b></div></div></div>
+    <div class="stage">
+      <figure class="sheet zoomable" data-full="assets/dg/c5-nhap-hang.png" style="--w:15%;--h:7%"><img src="assets/dg/c5-nhap-hang.png" style="width:818px" alt="Biểu đồ hoạt động nhập hàng">
+        <span class="pin fragment" data-f="1" style="left:13%;top:37%">1</span>
+        <span class="pin fragment" data-f="2" style="left:9%;top:18%;--w:8%;--h:5%">2</span>
+        <span class="pin fragment" data-f="3" style="left:50%;top:92%">3</span>
+        <span class="pin fragment" data-f="4" style="left:83%;top:92%">4</span>
+      </figure>
+      <div class="notes-col">
+        <div class="co fragment" data-f="1"><span class="n">1</span>CEO xét đề nghị nhập 20 áo. Người lập không tự duyệt.<span class="uc">UC-NH-01</span></div>
+        <div class="co fragment" data-f="2"><span class="n">2</span>Chưa ổn thì CEO trả lại để kho sửa.</div>
+        <div class="co fragment" data-f="3"><span class="n">3</span>Hàng tới: ghi sổ phiếu nhận, thêm một người kiểm.<span class="uc">UC-NH-02</span></div>
+        <div class="co fragment" data-f="4" data-stock="20,0,20"><span class="n">4</span>Ghi sổ xong, tồn mới tăng. Không ai sửa tay số tồn.</div>
+        <div class="hint">Bấm vào hình để phóng to · Hình: activity nhập hàng, báo cáo phần 4</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Chặng một, áo vào kho. Nhân viên kho lập đề nghị nhập 20 chiếc áo. CEO xét duyệt, và hệ thống không cho người lập tự duyệt đề nghị của mình. Chưa ổn thì CEO trả lại để sửa.
+Hàng tới, kho lập phiếu nhận, đếm, rồi một người khác ghi sổ. Chỉ khi ghi sổ, tồn mới tăng: bảng tồn ở góc lên 20. Không ai gõ tay số tồn.
+  </aside>
+</section>
+
+<!-- ============ 6. ÁO LÊN SÀN ============ -->
+<section data-title="Áo lên sàn">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Hành trình · 2/5</span><div><div class="ttl">Áo lên sàn</div><div class="sub">Một chiếc áo trong kho, một số “có thể bán” cho mọi sàn</div></div><span class="sp"></span>
+      <div class="stock" data-init="20,0,20"><div class="who">Chiếc áo<i>số ví dụ</i></div><div class="c"><span>Tồn kho</span><b>20</b></div><div class="c"><span>Tạm giữ</span><b>0</b></div><div class="c av"><span>Có thể bán</span><b>20</b></div></div></div>
+
+    <figure class="photo" style="position:absolute;left:44px;top:150px;width:300px;height:420px;transform:rotate(-2deg)">
+      <span class="tape tl"></span>
+      <img src="assets/photo/len-san.jpg" alt="Người chụp ảnh sản phẩm để đăng bán">
+      <figcaption>Chụp ảnh, đăng bán trên từng sàn.</figcaption>
+    </figure>
+
+    <div style="position:absolute;left:390px;top:160px;width:430px;height:420px">
+      <div class="label" style="position:absolute;left:0;top:150px;width:170px;padding:14px;text-align:center">
+        <div style="font:600 12px var(--mono);text-transform:uppercase;color:var(--ink-2)">Kho Commerio</div>
+        <div style="font-weight:800;font-size:20px;margin-top:4px">Chiếc áo</div>
+        <div style="font:600 12px var(--mono);margin-top:8px">Có thể bán</div><div style="font:800 40px/1 var(--mono);color:var(--green)">20</div>
+      </div>
+      <svg style="position:absolute;left:170px;top:60px" width="90" height="300" viewBox="0 0 90 300"><path d="M0 150 C45 150 40 40 88 40" fill="none" stroke="#221d17" stroke-width="3" stroke-dasharray="7 5"/><path d="M0 150 C45 150 40 260 88 260" fill="none" stroke="#221d17" stroke-width="3" stroke-dasharray="7 5"/><path d="M78 33 L88 40 L78 47" fill="none" stroke="#221d17" stroke-width="3"/><path d="M78 253 L88 260 L78 267" fill="none" stroke="#221d17" stroke-width="3"/></svg>
+      <div class="label fragment" data-f="1" style="position:absolute;left:262px;top:52px;width:168px;padding:12px 14px">
+        <div style="font:700 13px var(--mono)">LAZADA</div><div style="font-size:15px">listing chiếc áo</div><div style="font:800 32px/1.1 var(--mono);margin-top:4px">20</div></div>
+      <div class="label fragment" data-f="1" style="position:absolute;left:262px;top:272px;width:168px;padding:12px 14px">
+        <div style="font:700 13px var(--mono)">TIKTOK SHOP</div><div style="font-size:15px">listing chiếc áo</div><div style="font:800 32px/1.1 var(--mono);margin-top:4px">20</div></div>
+    </div>
+
+    <div class="notes-col" style="position:absolute;left:860px;right:44px;top:150px">
+      <div class="co fragment" data-f="1"><span class="n">1</span>Ghép SKU trong kho với listing trên từng sàn.<span class="uc">UC-GH-02</span></div>
+      <div class="co fragment" data-f="2"><span class="n">2</span>Số có thể bán đổi là đẩy lên mọi listing.<span class="uc">UC-GH-04</span></div>
+      <div class="co fragment" data-f="3"><span class="n">3</span>Giá thực nhận dưới giá vốn × (1 + lãi tối thiểu): bị chặn, không đẩy được.<span class="uc">UC-GH-04</span></div>
+      <div class="co ink fragment" data-f="4"><span class="n" style="background:var(--ink)">4</span>Định kỳ đối chiếu; sàn đang hiện cao hơn thì đẩy giảm ngay.</div>
+    </div>
+    <div class="credit">Ảnh: SHTTEFAN / Unsplash</div>
+  </div>
+  <aside class="notes">
+Chặng hai, áo lên sàn. Chiếc áo đã có trên Lazada và TikTok Shop. Commerio ghép SKU trong kho với listing trên từng sàn. Từ đó, mỗi khi số có thể bán đổi, hệ thống đẩy con số đó lên mọi listing: cả hai sàn cùng thấy 20.
+Giá cũng đi cùng đường này. Nếu giá thực nhận sau phí thấp hơn giá vốn cộng mức lãi tối thiểu công ty đặt, dòng đó bị chặn, không đẩy lên sàn được, để không ai lỡ tay bán lỗ.
+  </aside>
+</section>
+
+<!-- ============ 7. HAI ĐƠN CÙNG VỀ ============ -->
+<section data-title="Hai đơn cùng về">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Hành trình · 3/5</span><div><div class="ttl">Hai đơn, một chiếc áo</div><div class="sub">Đơn về là giữ hàng ngay, kể cả khi khách chưa trả tiền</div></div><span class="sp"></span>
+      <div class="stock" data-init="1,0,1"><div class="who">Chiếc áo<i>số ví dụ</i></div><div class="c"><span>Tồn kho</span><b>1</b></div><div class="c"><span>Tạm giữ</span><b>0</b></div><div class="c av"><span>Có thể bán</span><b>1</b></div></div></div>
+    <div class="stage">
+      <div style="flex:none;width:852px">
+        <figure class="sheet zoomable" data-full="assets/dg/c7-hai-don.png" style="--w:18%;--h:12%"><img src="assets/dg/c7-hai-don.png" style="width:830px" alt="Biểu đồ hoạt động bán và giao, phần lấy đơn">
+          <span class="pin fragment" data-f="1" style="left:49%;top:33%">1</span>
+          <span class="pin fragment" data-f="2" style="left:55%;top:62%;--w:9%;--h:8%">2</span>
+          <span class="pin fragment" data-f="3" style="left:47%;top:90%">3</span>
+          <span class="pin fragment" data-f="4" style="left:83%;top:46%">4</span>
+        </figure>
+        <div style="display:flex;gap:16px;margin-top:22px">
+          <div class="label fragment" data-f="2" style="padding:10px 14px;flex:1"><b style="font-family:var(--mono)">LAZADA · 10:02:01</b> · đến trước → <span class="stamp green" style="font-size:16px;padding:4px 8px;transform:rotate(-3deg)">Đã giữ</span></div>
+          <div class="label fragment" data-f="4" style="padding:10px 14px;flex:1"><b style="font-family:var(--mono)">TIKTOK · 10:02:03</b> · đến sau → <span class="stamp" style="font-size:16px;padding:4px 8px;transform:rotate(-3deg)">Thiếu hàng</span></div>
+        </div>
+      </div>
+      <div class="notes-col">
+        <div class="co fragment" data-f="1"><span class="n">1</span>5 phút kéo đơn một lần, lưu đơn, lập kiện.<span class="uc">UC-DH-01</span></div>
+        <div class="co fragment" data-f="2"><span class="n">2</span>Đơn Lazada đến trước: còn 1 chiếc, đủ hàng.</div>
+        <div class="co fragment" data-f="3" data-stock="1,1,0"><span class="n">3</span>Giữ hàng cho kiện. Có thể bán về 0, đẩy lên cả hai sàn.</div>
+        <div class="co fragment" data-f="4"><span class="n">4</span>Đơn TikTok đến sau: kiện ở Thiếu hàng, chờ nhập thêm.<span class="uc">UC-DH-01 → UC-DH-02</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Chặng ba, đúng tình huống lúc đầu: kho còn một chiếc, hai đơn cùng về.
+Cứ năm phút Commerio kéo đơn từ các sàn về, lưu đơn và lập kiện. Đơn Lazada được ghi trước: còn một chiếc, đủ hàng, hệ thống giữ hàng cho kiện ngay, kể cả khi khách chưa trả tiền. Tạm giữ lên 1, có thể bán về 0, và số 0 được đẩy lên cả hai sàn.
+Đơn TikTok được ghi sau: không còn hàng để giữ, kiện vào trạng thái Thiếu hàng. Hai đơn cùng lúc không bao giờ cùng giữ được món cuối. Chủ shop biết ngay đơn nào cần xử lý, thay vì phát hiện lúc đóng gói.
+  </aside>
+</section>
+
+<!-- ============ 8a. ĐÓNG GÓI ============ -->
+<section data-title="Đóng gói, bàn giao">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Hành trình · 4/5</span><div><div class="ttl">Đóng gói và bàn giao</div><div class="sub">Hàng rời kho mới trừ tồn</div></div><span class="sp"></span>
+      <div class="stock" data-init="1,1,0"><div class="who">Chiếc áo<i>số ví dụ</i></div><div class="c"><span>Tồn kho</span><b>1</b></div><div class="c"><span>Tạm giữ</span><b>1</b></div><div class="c av"><span>Có thể bán</span><b>0</b></div></div></div>
+    <div class="stage">
+      <figure class="sheet zoomable" data-full="assets/dg/c8a-dong-goi.png" style="--w:31%;--h:13%"><img src="assets/dg/c8a-dong-goi.png" style="width:820px" alt="Biểu đồ hoạt động bán và giao, phần đóng gói">
+        <span class="pin fragment" data-f="1" style="left:74%;top:6%">1</span>
+        <span class="pin fragment" data-f="2" style="left:74%;top:56%">2</span>
+        <span class="pin fragment" data-f="3" style="left:25%;top:92%">3</span>
+      </figure>
+      <div class="notes-col">
+        <div class="co fragment" data-f="1"><span class="n">1</span>Quét đủ món trong kiện mới đóng gói.<span class="uc">UC-DH-03</span></div>
+        <div class="co fragment" data-f="2"><span class="n">2</span>Báo sàn sẵn sàng, in vận đơn, bàn giao cho đơn vị vận chuyển.</div>
+        <div class="co fragment" data-f="3" data-stock="0,0,0"><span class="n">3</span>Lúc hàng rời kho: tồn kho và tạm giữ cùng giảm, giá vốn được chốt.</div>
+        <div class="hint">Hình: activity bán và giao, báo cáo phần 4</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Chặng bốn. Nhân viên kho quét đủ món trong kiện rồi mới đóng gói được. Sau đó báo sàn sẵn sàng, in vận đơn và bàn giao cho đơn vị vận chuyển.
+Đúng lúc chiếc áo rời kho, tồn kho và tạm giữ cùng giảm, giá vốn của đơn được chốt. Trước lúc đó, áo vẫn nằm trong kho, chỉ đang được giữ cho đơn.
+  </aside>
+</section>
+
+<!-- ============ 8b. HÀNG HOÀN ============ -->
+<section data-title="Hàng hoàn">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Hành trình · 4/5</span><div><div class="ttl">Áo bị trả về</div><div class="sub">Kiểm từng món; mọi thay đổi tồn đi qua phiếu có người duyệt</div></div><span class="sp"></span>
+      <div class="stock" data-init="0,0,0"><div class="who">Chiếc áo<i>số ví dụ</i></div><div class="c"><span>Tồn kho</span><b>0</b></div><div class="c"><span>Tạm giữ</span><b>0</b></div><div class="c av"><span>Có thể bán</span><b>0</b></div></div></div>
+    <div class="stage">
+      <figure class="sheet zoomable" data-full="assets/dg/c8b-hang-hoan.png" style="--w:17%;--h:10%"><img src="assets/dg/c8b-hang-hoan.png" style="height:520px" alt="Biểu đồ hoạt động hàng quay về, phần kiểm hàng">
+        <span class="pin fragment" data-f="1" style="left:15%;top:27%">1</span>
+        <span class="pin fragment" data-f="2" style="left:42%;top:58%">2</span>
+        <span class="pin fragment" data-f="3" style="left:88%;top:58%">3</span>
+      </figure>
+      <div class="notes-col">
+        <div class="co fragment" data-f="1"><span class="n">1</span>Hàng về: quét nhận, kiểm từng món, chọn hướng xử lý.<span class="uc">UC-TH-02</span></div>
+        <div class="co fragment" data-f="2" data-stock="1,0,1"><span class="n">2</span>Áo còn tốt: nhập lại tồn, đẩy lên sàn, bán tiếp ngay.</div>
+        <div class="co fragment" data-f="3"><span class="n">3</span>Áo hỏng: lập phiếu xuất huỷ, chờ CEO duyệt. Người duyệt khác người lập.<span class="uc">UC-TK-02</span></div>
+        <div class="co ink fragment" data-f="4"><span class="n" style="background:var(--ink)">4</span>Trong lúc chờ duyệt, phần giảm bị khoá ngay, không bán được. Duyệt xong, thẻ kho có dòng trỏ về phiếu.<span class="uc">UC-TK-02</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Có khi khách trả áo về. Kho quét nhận và kiểm từng món. Áo còn tốt thì nhập lại tồn, có thể bán lên 1 và được đẩy lên sàn để bán tiếp.
+Áo hỏng thì không ai được tự trừ tồn. Nhân viên lập phiếu xuất huỷ, CEO duyệt, và người duyệt phải khác người lập. Trong lúc chờ, phần giảm bị khoá ngay để không bán nhầm. Duyệt xong, thẻ kho có một dòng trỏ về phiếu. Đây là câu trả lời cho câu hỏi: ai đã đưa hàng ra khỏi kho.
+  </aside>
+</section>
+
+<!-- ============ 9. TIỀN VỀ ============ -->
+<section data-title="Tiền về">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Hành trình · 5/5</span><div><div class="ttl">Tiền về: lời bao nhiêu?</div><div class="sub">Số ước tính được thay bằng số sàn trả thật, từng đơn</div></div><span class="sp"></span>
+      <div class="stock" data-init="1,0,1"><div class="who">Chiếc áo<i>số ví dụ</i></div><div class="c"><span>Tồn kho</span><b>1</b></div><div class="c"><span>Tạm giữ</span><b>0</b></div><div class="c av"><span>Có thể bán</span><b>1</b></div></div></div>
+    <div class="stage">
+      <figure class="sheet zoomable" data-full="assets/dg/c9-doi-soat.png" style="--w:17%;--h:9%"><img src="assets/dg/c9-doi-soat.png" style="width:830px" alt="Biểu đồ hoạt động đối soát tiền">
+        <span class="pin fragment" data-f="1" style="left:37%;top:38%">1</span>
+        <span class="pin fragment" data-f="2" style="left:64%;top:56%">2</span>
+        <span class="pin fragment" data-f="3" style="left:89%;top:65%">3</span>
+        <span class="pin fragment" data-f="4" style="left:37%;top:65%">4</span>
+      </figure>
+      <div class="notes-col">
+        <div class="co fragment" data-f="1"><span class="n">1</span>Ghi số sàn trả thật, so với số ước tính trong sổ.<span class="uc">UC-TI-03</span></div>
+        <div class="co fragment" data-f="2"><span class="n">2</span>Lệch quá ngưỡng: đơn Lệch, phải tìm nguyên nhân và chốt kèm lý do.</div>
+        <div class="co fragment" data-f="3"><span class="n">3</span>Lệch vượt hạn mức: CEO duyệt.</div>
+        <div class="co fragment" data-f="4"><span class="n">4</span>Đơn đã quyết toán: lãi thật của đơn, sau phí và thuế.<span class="uc">UC-TI-02</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Chặng cuối, tiền về. Lúc bán, Commerio ghi số tiền ước tính theo phí sàn đã cấu hình. Khi sàn quyết toán, hệ thống kéo bảng kê về, ghi số thực nhận và so với số ước tính.
+Trong ngưỡng thì đơn được quyết toán. Lệch quá ngưỡng thì đơn chuyển sang Lệch: Admin phải tìm nguyên nhân và chốt kèm lý do; lệch vượt hạn mức thì CEO duyệt. Cuối cùng, chủ shop biết lãi thật của từng đơn, sau phí và thuế, chứ không chỉ biết tổng tiền sàn chuyển về.
+  </aside>
+</section>
+
+<!-- ============ VÒNG ĐỜI ============ -->
+<section data-title="Vòng đời">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Hành trình</span><div><div class="ttl">Cả vòng đời trên một hình</div></div></div>
+    <div style="display:flex;gap:26px">
+      <figure class="sheet zoomable" data-full="assets/dg/vong-doi.png"><img src="assets/dg/vong-doi.png" style="height:560px" alt="Biểu đồ hoạt động vòng đời hàng hoá"></figure>
+      <div class="notes-col">
+        <div class="co ink"><b>1 · Vào kho</b> · đề nghị, duyệt, ghi sổ<span class="uc">UC-NH-01, UC-NH-02</span></div>
+        <div class="co ink"><b>2 · Lên sàn</b> · ghép SKU, đẩy tồn và giá<span class="uc">UC-GH-02, UC-GH-04</span></div>
+        <div class="co ink"><b>3 · Đơn về</b> · giữ hàng ngay<span class="uc">UC-DH-01</span></div>
+        <div class="co ink"><b>4 · Giao, hoàn</b> · trừ tồn lúc rời kho; phiếu có duyệt<span class="uc">UC-DH-03, UC-TH-02, UC-TK-02</span></div>
+        <div class="co ink"><b>5 · Tiền về</b> · đối soát, lãi từng đơn<span class="uc">UC-TI-02, UC-TI-03</span></div>
+        <div class="hint">6 vai trò, 8 epic, 29 use case, 105 story</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Năm chặng vừa rồi nằm trên một hình: sáu làn là sáu bên tham gia, từ CEO, Admin, Sale, Nhân viên kho tới hệ thống và sàn. Toàn bộ được đặc tả thành 8 epic, 29 use case và 105 story trong báo cáo.
+Phần tiếp theo là kỹ thuật phía sau; nếu thiếu giờ nhóm em sẽ lướt nhanh, thầy có thể xem lại sau.
+  </aside>
+</section>
+
+<!-- ============ PHỤ: KIẾN TRÚC ============ -->
+<section data-title="Kiến trúc">
+  <div class="pg">
+    <div class="hd"><span class="tag">Kỹ thuật</span><div><div class="ttl">Kiến trúc: một mã nguồn, ba loại tiến trình</div><div class="sub">Modular monolith thay cho microservice</div></div></div>
+    <div style="display:flex;gap:26px">
+      <div style="width:720px">
+        <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">
+          <div class="box" style="width:150px">Trình duyệt<small>React 19, Vite</small></div><div class="arrow">REST, SSE ⟶</div>
+          <div class="box" style="flex:1">Caddy<small>HTTPS, vào cụm</small></div>
+        </div>
+        <div class="zone"><span class="zl">Cụm Kubernetes (k3s)</span>
+          <div class="zone" style="background:rgba(251,246,234,.5)"><span class="zl" style="background:#d8bc90">Backend · một mã nguồn, một image</span>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+              <div class="box">api<small>nhận yêu cầu REST</small></div>
+              <div class="box">worker<small>lấy đơn, đồng bộ listing, quyết toán, outbox → Kafka</small></div>
+              <div class="box">realtime<small>giữ kết nối SSE, đẩy thông báo</small></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+            <div class="box">Apache Kafka<small>chở sự kiện</small></div><div class="box">Prometheus, Grafana<small>giám sát</small></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+          <div class="box">PostgreSQL<small>ngoài cụm</small></div><div class="box">Cloudflare R2<small>lưu tệp</small></div><div class="box">Lazada, TikTok Shop, Google<small>gọi API</small></div>
+        </div>
+      </div>
+      <div class="notes-col">
+        <div class="co ink"><b>Vì sao không microservice?</b> Ghi đơn cùng các kiện, duyệt đề nghị nhập cùng tạo sản phẩm phải cùng thành công hoặc cùng huỷ: trong một tiến trình là một giao dịch, tách dịch vụ thì phải bù trừ bằng saga.</div>
+        <div class="co ink"><b>Ranh giới vẫn giữ:</b> 6 module lớn, mỗi module con 4 lớp; mỗi lần build, dependency-cruiser kiểm luật phụ thuộc giữa module.</div>
+        <div class="co ink"><b>Tách tiến trình</b> để gọi sàn chậm không chặn yêu cầu HTTP; mỗi loại tăng bản sao độc lập.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Backend là một modular monolith: một mã nguồn, đóng thành một image, chạy thành ba loại tiến trình. api nhận yêu cầu; worker lấy đơn, đồng bộ listing, kéo quyết toán và chuyển sự kiện lên Kafka; realtime đẩy thông báo qua SSE.
+Nhóm không chọn microservice vì nhiều nghiệp vụ phải cùng thành công hoặc cùng huỷ, như ghi đơn cùng các kiện. Ranh giới module vẫn được kiểm tự động mỗi lần build.
+  </aside>
+</section>
+
+<!-- ============ PHỤ: 12 KT (1/2) ============ -->
+<section data-title="Khó khăn kỹ thuật 1">
+  <div class="pg">
+    <div class="hd"><span class="tag">Kỹ thuật</span><div><div class="ttl">Mười hai khó khăn kỹ thuật · 1/2</div><div class="sub">Vấn đề và lựa chọn của nhóm</div></div></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px">
+      <div class="kt"><div class="id">KT-01</div><h4>Cô lập dữ liệu giữa các công ty</h4><div class="p">Một câu truy vấn quên lọc là lộ dữ liệu công ty khác.</div><div class="s"><b>Row-Level Security:</b> cơ sở dữ liệu tự lọc theo công ty của phiên.</div></div>
+      <div class="kt"><div class="id">KT-02</div><h4>Quyền đến từng loại số liệu</h4><div class="p">Người thấy giá vốn, người không; công ty tự tạo vai trò.</div><div class="s"><b>RBAC quyền chi tiết:</b> kiểm theo quyền, không theo tên vai trò.</div></div>
+      <div class="kt"><div class="id">KT-03</div><h4>Hai đơn cùng giữ món cuối</h4><div class="p">Hai đơn cùng đọc thấy còn một món.</div><div class="s"><b>Khoá dòng, ràng buộc:</b> giao dịch sau chờ; từ chối mọi thay đổi làm tồn âm.</div></div>
+      <div class="kt"><div class="id">KT-04</div><h4>Làm việc với nhiều sàn</h4><div class="p">Mỗi sàn một cách cấp quyền, định dạng; lượt lấy đơn gối nhau.</div><div class="s"><b>OAuth 2.0, Adapter, idempotency:</b> nhận lại một đơn không tạo đơn thứ hai.</div></div>
+      <div class="kt"><div class="id">KT-05</div><h4>Nhiều bên cùng đổi trạng thái</h4><div class="p">Huỷ đơn đã giao làm lệch tồn và tiền; hai người bấm cùng lúc.</div><div class="s"><b>State Machine, khoá lạc quan:</b> một bảng chuyển; chỉ một lần cập nhật thắng.</div></div>
+      <div class="kt"><div class="id">KT-06</div><h4>Tính tiền đúng đến đồng</h4><div class="p">Số thực dấu phẩy động cộng dồn thành khoản lệch giả.</div><div class="s"><b>Số thập phân cố định</b> để lưu và tính tiền.</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+Mười hai khó khăn kỹ thuật trong báo cáo, mỗi thẻ là vấn đề và lựa chọn. Đáng chú ý nhất là KT-03, hai đơn cùng giữ món cuối, chính là chặng ba: khoá dòng và ràng buộc trong cơ sở dữ liệu để tồn không bao giờ âm. KT-01 cô lập công ty ngay ở tầng cơ sở dữ liệu bằng Row-Level Security.
+  </aside>
+</section>
+
+<!-- ============ PHỤ: 12 KT (2/2) ============ -->
+<section data-title="Khó khăn kỹ thuật 2">
+  <div class="pg">
+    <div class="hd"><span class="tag">Kỹ thuật</span><div><div class="ttl">Mười hai khó khăn kỹ thuật · 2/2</div></div></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px">
+      <div class="kt"><div class="id">KT-07</div><h4>Dữ liệu sàn khác cấu trúc</h4><div class="p">Cần giữ nguyên bản để đối chiếu khi tranh chấp.</div><div class="s"><b>JSON trong CSDL quan hệ:</b> lưu nguyên bản, vẫn truy vấn được.</div></div>
+      <div class="kt"><div class="id">KT-08</div><h4>Thông báo tới đúng người</h4><div class="p">Vài giây, đúng công ty, đúng vai trò, khi chạy nhiều bản sao.</div><div class="s"><b>Server-Sent Events:</b> đẩy một chiều xuống trình duyệt.</div></div>
+      <div class="kt"><div class="id">KT-09</div><h4>Cập nhật không ngừng phục vụ</h4><div class="p">Lên phiên bản mới mà không gián đoạn; biết tiến trình nào lỗi.</div><div class="s"><b>Điều phối container, giám sát</b> theo chuỗi thời gian.</div></div>
+      <div class="kt"><div class="id">KT-10</div><h4>Kiểm chứng tự động</h4><div class="p">Số ca lớn, không viết tay từng ca được.</div><div class="s"><b>Sinh ca từ biểu đồ trạng thái:</b> mỗi mũi tên một ca đúng, thiếu mũi tên là ca sai.</div></div>
+      <div class="kt"><div class="id">KT-11</div><h4>Lưu xong nhưng báo không tới</h4><div class="p">Lưu xong mà gửi lỗi thì sàn không biết tồn đã đổi.</div><div class="s"><b>Transactional outbox:</b> ghi tin cùng giao dịch; bên nhận idempotent.</div></div>
+      <div class="kt"><div class="id">KT-12</div><h4>Dữ liệu đọc nhiều</h4><div class="p">Danh mục, bảng giá đọc ở mọi yêu cầu.</div><div class="s"><b>Bộ đệm, vô hiệu hoá bộ đệm.</b> Bản này đọc thẳng CSDL; Redis làm sau.</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+Sáu khó khăn còn lại. KT-11 gắn với chặng hai: tồn đổi thì phải báo lên sàn, nên tin cần gửi được ghi cùng giao dịch với thay đổi rồi mới gửi đi. KT-12 nhóm nói thẳng là chưa làm: bản hiện tại đọc thẳng cơ sở dữ liệu, Redis để giai đoạn sau.
+  </aside>
+</section>
+
+<!-- ============ PHỤ: KHÁC ĐỀ BÀI ============ -->
+<section data-title="Khác đề bài">
+  <div class="pg">
+    <div class="hd"><span class="tag">Kỹ thuật</span><div><div class="ttl">Những chỗ khác đề bài, và vì sao</div></div></div>
+    <table class="tbl" style="font-size:18.5px">
+      <thead><tr><th style="width:200px">Đề bài</th><th style="width:210px">Nhóm dùng</th><th>Lý do</th></tr></thead>
+      <tbody>
+        <tr><td>Next.js 16</td><td>Vite (vẫn React 19, TailwindCSS v4)</td><td>Trang quản trị sau đăng nhập, không cần render phía máy chủ, không cần SEO.</td></tr>
+        <tr><td>MongoDB</td><td>PostgreSQL</td><td>Cần Row-Level Security, khoá dòng và CHECK cho tồn không âm, UNIQUE chặn ghi trùng, số thập phân cho tiền; dữ liệu khác cấu trúc vẫn lưu ở cột JSON.</td></tr>
+        <tr><td>Redis</td><td>Hoãn</td><td>Chưa đo được nhu cầu bộ đệm; việc định giao cho Redis làm được bằng PostgreSQL.</td></tr>
+        <tr><td>WebSocket hoặc SSE</td><td>Chỉ SSE</td><td>Thông báo đi một chiều; SSE chạy trên HTTP thường, trình duyệt tự nối lại.</td></tr>
+        <tr><td>Cypress</td><td>Playwright</td><td>Chạy song song có sẵn; bộ Cypress mất 55 phút trên CI (đo 28/10/2026).</td></tr>
+        <tr><td>Git Flow</td><td>Pull Request vào thẳng nhánh chính</td><td>Mỗi PR nhỏ đều qua CI; nhánh trung gian thêm bước gộp mà không thêm bước kiểm. Bỏ từ 29/10/2026.</td></tr>
+        <tr><td>Admin, Sale, Khách hàng</td><td>CEO, Admin, Sale, Nhân viên kho</td><td>Khách mua trên sàn, không đăng nhập; CEO cần quyền xem lãi và duyệt; việc kho do Nhân viên kho làm.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">
+Bảy chỗ nhóm làm khác đề bài, mỗi chỗ có lý do. Quan trọng nhất là đổi MongoDB sang PostgreSQL: các điểm mạnh như không bán trùng và cô lập công ty dựa trên khoá dòng, ràng buộc và Row-Level Security của PostgreSQL.
+  </aside>
+</section>
+
+<!-- ============ 10a. KẾT QUẢ: MỤC TIÊU ============ -->
+<section data-title="Kết quả: mục tiêu">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Kết quả</span><div><div class="ttl">Đối chiếu bảy mục tiêu</div><div class="sub">Số liệu ngày 02/12/2026</div></div></div>
+    <table class="tbl" style="font-size:18.5px">
+      <thead><tr><th style="width:290px">Mục tiêu</th><th>Kết quả</th><th style="width:150px">Mức</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Nhiều công ty, dữ liệu tách riêng</td><td>Cô lập ép ở cơ sở dữ liệu; các ca cô lập đều đạt, chưa phủ mọi API nhận mã bản ghi</td><td><span class="lv part">Một phần</span></td></tr>
+        <tr><td>2 · Chuỗi nghiệp vụ trên sàn</td><td>Đủ từ đề nghị nhập tới đối soát; TikTok chia lại kiện còn làm; 7 luồng chưa chạy trọn bằng tay trên staging</td><td><span class="lv part">Một phần</span></td></tr>
+        <tr><td>3 · Phân tích và đặc tả</td><td>105 story, 29 use case; trạng thái, DFD, ERD, OpenAPI, bộ giao diện dùng chung</td><td><span class="lv ok">Đạt</span></td></tr>
+        <tr><td>4 · Nền tảng kỹ thuật</td><td>Module 4 lớp, lỗi tập trung, Zod; Vite thay Next.js</td><td><span class="lv chg">Đạt, có thay đổi</span></td></tr>
+        <tr><td>5 · Phân hệ nghiệp vụ</td><td>JWT, Google, RBAC; tồn, ngưỡng, phiếu có duyệt; kiện; thu chi, đối soát, xuất Excel theo mẫu MISA</td><td><span class="lv ok">Đạt</span></td></tr>
+        <tr><td>6 · Thời gian thực</td><td>SSE chạy trên staging; độ trễ chưa đo</td><td><span class="lv ok">Đạt, chưa đo</span></td></tr>
+        <tr><td>7 · Chất lượng và vận hành</td><td>5814 test, hộp đen 115/115, k3s HTTPS, giám sát; hiệu năng chưa đo</td><td><span class="lv part">Một phần</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="notes">
+Đối chiếu bảy mục tiêu. Đặc tả, nền tảng kỹ thuật và các phân hệ nghiệp vụ đã đạt. Ba mục tiêu đạt một phần. Chức năng của trọn vòng đời đã có; phần còn thiếu nằm ở kiểm chứng: chạy trọn bảy luồng trên sàn thật, phủ ca cô lập ra mọi API, đo hiệu năng.
+  </aside>
+</section>
+
+<!-- ============ 10b. KIỂM THỬ ============ -->
+<section data-title="Kết quả: kiểm thử">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Kết quả</span><div><div class="ttl">Kiểm thử và đường đi của mỗi thay đổi</div></div></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:20px">
+      <div class="card"><div class="big">5814</div><p>test unit và integration đạt</p></div>
+      <div class="card"><div class="big">115/115</div><p>test hộp đen, cả trên CI và staging</p></div>
+      <div class="card"><div class="big">32<small style="font-size:26px"> / 38</small></div><p>ca E2E đạt, lượt đêm 02/12 (6 ca hỏng)</p></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:26px">
+      <div class="box" style="flex:1">Pull Request</div><div class="arrow">⟶</div>
+      <div class="box" style="flex:1.4">CI<small>kiểm kiểu, unit, integration, hộp đen</small></div><div class="arrow">⟶</div>
+      <div class="box" style="flex:1">Gộp main</div><div class="arrow">⟶</div>
+      <div class="box" style="flex:1.1">Build image<small>Docker</small></div><div class="arrow">⟶</div>
+      <div class="box" style="flex:1.2">Triển khai staging<small>k3s, HTTPS</small></div><div class="arrow">⟶</div>
+      <div class="box" style="flex:1.2">Hộp đen trên staging<small>E2E mỗi đêm</small></div>
+    </div>
+    <div class="label" style="margin-top:26px;padding:16px 22px">
+      <span class="stamp" style="position:absolute;right:20px;top:-18px;font-size:18px">Chưa đạt</span>
+      <ul class="lst dot" style="columns:2;column-gap:30px">
+        <li>Hiệu năng, cảnh báo, đổi phiên bản không ngừng: chưa đo</li>
+        <li>Độ trễ thông báo: chưa đo</li>
+        <li>7 luồng chưa chạy trọn bằng tay trên staging</li>
+        <li>6 ca E2E đang hỏng</li>
+        <li>Ca cô lập công ty chưa phủ mọi API</li>
+        <li>TikTok Shop chia lại kiện: còn làm</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+5814 test unit và integration đạt. 115 trên 115 test hộp đen đạt cả trên CI và trên staging. E2E chạy mỗi đêm trên staging với backend thật, lượt gần nhất đạt 32 ca, hỏng 6.
+Mỗi thay đổi đi qua Pull Request, qua CI, gộp vào main là tự build và triển khai lên staging, rồi chạy hộp đen trên staging.
+Nhóm nói thẳng phần chưa đạt: hiệu năng, cảnh báo và đổi phiên bản chưa đo; bảy luồng chưa chạy trọn bằng tay; sáu ca E2E đang hỏng.
+  </aside>
+</section>
+
+<!-- ============ 10c. TRIỂN KHAI ============ -->
+<section data-title="Kết quả: triển khai">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Kết quả</span><div><div class="ttl">Đang chạy thật trên cloud</div><div class="sub">Docker, k3s có HTTPS, tự triển khai; Prometheus, Grafana, Alertmanager trong cụm</div></div></div>
+    <div style="display:flex;gap:26px">
+      <figure class="sheet zoomable" data-full="assets/dg/trien-khai.png"><img src="assets/dg/trien-khai.png" style="height:540px" alt="Sơ đồ triển khai"></figure>
+      <div class="notes-col">
+        <div class="co ink">Một Docker image, ba loại tiến trình, mỗi loại tăng bản sao độc lập.</div>
+        <div class="co ink">Caddy nhận HTTPS ở tên miền công khai.</div>
+        <div class="co ink">PostgreSQL nằm ngoài cụm; tệp lưu ở Cloudflare R2.</div>
+        <div class="co ink">Prometheus, Grafana, Alertmanager chạy trong cụm.</div>
+        <div class="hint">Hình: sơ đồ triển khai, báo cáo phần 7</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+Hệ thống đang chạy thật trên cloud: k3s có HTTPS, tự triển khai khi gộp vào main, có giám sát trong cụm. Phần demo lát nữa chạy đúng trên môi trường này.
+  </aside>
+</section>
+
+<!-- ============ 11. KẾ HOẠCH ============ -->
+<section data-title="Kế hoạch">
+  <div class="pg">
+    <div class="hd"><span class="tag red">Kế hoạch</span><div><div class="ttl">Tiếp theo</div><div class="sub">Theo mục “Hướng phát triển” của báo cáo; người làm và tuần là đề xuất, nhóm duyệt lại</div></div></div>
+    <div style="font:700 13px var(--mono);text-transform:uppercase;margin-bottom:6px">Hoàn thiện phạm vi đã đặt · 12 tuần</div>
+    <div class="paper" style="padding:8px 16px">
+      <div class="g-head"><div>Việc</div><div>Người làm</div><div class="g-weeks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div>
+      <div class="g-row"><div>Chạy trọn 7 luồng trên staging với shop thử</div><div class="who">Thành, Bình</div><div class="g-track"><span class="g-bar" style="left:0;width:25%">T1–3</span></div></div>
+      <div class="g-row"><div>TikTok Shop chia lại kiện sau khi đã lấy đơn</div><div class="who">Thành</div><div class="g-track"><span class="g-bar" style="left:8.33%;width:25%">T2–4</span></div></div>
+      <div class="g-row"><div>Sửa E2E; test biểu đồ trạng thái; ma trận quyền, ca cô lập mọi API</div><div class="who">Bình, Khang</div><div class="g-track"><span class="g-bar" style="left:0;width:66.6%">T1–8</span></div></div>
+      <div class="g-row"><div>Nhập tệp quyết toán của sàn</div><div class="who">Bình</div><div class="g-track"><span class="g-bar" style="left:25%;width:25%">T4–6</span></div></div>
+      <div class="g-row"><div>Nhập sản phẩm từ CSV, Excel bằng AI, người dùng duyệt</div><div class="who">Khang, Khoa</div><div class="g-track"><span class="g-bar" style="left:33.3%;width:33.3%">T5–8</span></div></div>
+      <div class="g-row"><div>Đo cảnh báo, xoá pod, đổi phiên bản, hiệu năng</div><div class="who">Thành, Bình</div><div class="g-track"><span class="g-bar" style="left:50%;width:25%">T7–9</span></div></div>
+      <div class="g-row" style="border-bottom:0"><div>Redis: bộ đệm, giới hạn tần suất gọi sàn</div><div class="who">Khang</div><div class="g-track"><span class="g-bar" style="left:66.6%;width:25%">T9–11</span></div></div>
+    </div>
+    <div style="font:700 13px var(--mono);text-transform:uppercase;margin:16px 0 6px">Giai đoạn tiếp theo</div>
+    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px">
+      <div class="box">Thanh toán qua cổng<small>VNPay, MoMo, ZaloPay, VietQR</small></div>
+      <div class="box">Trợ lý AI tư vấn<small>gợi ý nhập, giải thích lãi lỗ</small></div>
+      <div class="box">Thêm sàn<small>sàn đẩy đơn thay cho kéo 5 phút</small></div>
+      <div class="box">Hộp thư chung<small>đơn ngoài sàn, COD</small></div>
+      <div class="box">Mở rộng kho, tiền<small>nhiều kho, lô, hoá đơn điện tử</small></div>
+    </div>
+  </div>
+  <aside class="notes">
+Kế hoạch tiếp theo chia hai nhóm. Mười hai tuần đầu hoàn thiện phạm vi đã đặt: Thành và Bình chạy trọn bảy luồng trên staging với shop thử; Bình và Khang sửa E2E và phủ ca cô lập công ty; Thành xử lý TikTok chia lại kiện; sau đó đo hiệu năng và đưa Redis vào.
+Giai đoạn sau là thanh toán qua cổng, trợ lý AI gợi ý nhập theo tốc độ bán, thêm sàn, hộp thư chung và mở rộng kho.
+  </aside>
+</section>
+
+<!-- ============ 12. DEMO ============ -->
+<section class="demo" data-title="Demo">
+  <div class="pg" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+    <span class="stamp" style="font-size:24px;margin-bottom:30px">Live · staging</span>
+    <h2>It's time<br>for demo</h2>
+    <div style="margin-top:36px"><div class="bar" style="width:260px;margin:auto"></div><div class="bar-n">COMMERIO</div></div>
+  </div>
+  <aside class="notes">
+Bây giờ mời thầy xem chiếc áo đi qua hệ thống thật trên staging.
+  </aside>
+</section>
+
+</div></div>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/reveal/notes.js"></script>
+<script src="lib/gsap/gsap.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
