@@ -169,3 +169,8 @@ Phần phụ: kiến trúc, 4 khó khăn kỹ thuật, chỗ khác đề bài, c
 - Bốn người nói: Khoa 1–7, Bình 8–11 và 24–26, Thành 12–17, Khang 18–23 (phần kỹ thuật, theo yêu cầu). Ước khoảng 14:35.
 - Demo 5 phút: Bình nói, Thành thao tác; bốn đoạn nhập hàng, đơn và kiện, phiếu kho, thẻ kho. Bỏ đoạn nối gian hàng Lazada, làm sẵn trước giờ.
 - Bảng hỏi đáp thêm cột người trả lời; câu kỹ thuật giao Khang.
+
+### Demo 5 phút làm sẵn (04/12/2026)
+
+- Kịch bản demo staging viết lại cho 5 phút: đơn đặt và phiếu nhập làm sẵn tới bước kiểm, phiếu xuất huỷ nháp, đơn TikTok tạo trong lúc thuyết trình để hệ thống tự kéo về. Trước hội đồng chỉ bấm Nhập kho, đóng gói, bàn giao, gửi duyệt, duyệt, mở thẻ kho.
+- Dùng xuất huỷ thay kiểm kê vì phiếu kiểm kê chụp số sổ lúc lập. Lazada ra khỏi demo (tài khoản thử hết hạn 24/11). Tên nút theo FE main 03/12 (Đã đặt hàng, Nhập kho, Đang kiểm hàng).

@@ -194,24 +194,23 @@ Mỗi người: Khoa 3:35; Bình 3:20; Thành 4:05; Khang 3:15. Người nói xo
 
 ## Phần B. Demo trực tiếp (5 phút)
 
-Bình nói, Thành thao tác. Rút từ kịch bản demo staging (bản 20/11/2026, dài 12–15 phút) còn 5 phút: bỏ đoạn nối gian hàng Lazada và ghép SKU (đã nói ở slide 12, nối sẵn trước giờ), làm sẵn các bước chờ để không ai phải đợi trước hội đồng. Bám một SKU duy nhất (AO-0001-DEN) để hội đồng thấy số tồn đổi qua từng bước. Số trong demo là số thật trên staging, khác số ví dụ trên slide.
+Bình nói, Thành bấm. Kịch bản bấm chi tiết ở `kich-ban-demo-staging.html` (bản 04/12/2026). Mọi bước chờ và bước nhập liệu làm sẵn; trước hội đồng chỉ bấm các nút tạo ra kết quả. Bám một SKU (AO-0001-DEN) để hội đồng thấy số tồn đổi qua từng bước. Số trong demo là số thật trên staging, khác số ví dụ trên slide.
 
-| Đoạn | Luồng | Thời lượng | Việc làm | Câu cần nói |
-|------|-------|-----------:|----------|-------------|
-| B1 | Nhập hàng | 1:15 | Mở đơn đặt 20 áo đang chờ duyệt → CEO duyệt → lập phiếu nhập → ghi sổ → tồn mới lên Lazada và TikTok | "Không ai sửa tay số tồn. Tồn chỉ tăng khi phiếu nhập được ghi sổ." |
-| B2 | Đơn và kiện | 2:15 | Đồng bộ đơn TikTok 2 áo → tạm giữ tăng, có thể bán giảm trên mọi sàn → đóng gói → báo sẵn sàng, in vận đơn → bàn giao → tồn kho giảm | "Đơn về là giữ hàng ngay, để hai sàn không bán trùng món cuối. Tồn chỉ trừ khi giao cho shipper." |
-| B3 | Phiếu kho | 1:00 | Kiểm kê đếm thiếu 2 → gửi duyệt (phần giảm bị khoá ngay) → CEO duyệt | "Sai lệch cũng phải đi qua phiếu có CEO duyệt." |
-| B4 | Thẻ kho | 0:30 | Mở thẻ kho của AO-0001-DEN, chỉ từng dòng tăng giảm | Nhắc lại vòng: nhập, bán, kiểm kê; mỗi dòng trỏ về một chứng từ. |
+| Đoạn | Luồng | Thời lượng | Đã làm sẵn | Bấm trước hội đồng | Câu cần nói |
+|------|-------|-----------:|------------|--------------------|-------------|
+| B1 | Nhập hàng | 1:00 | Đơn đặt 20 áo đã duyệt, đã đặt hàng; phiếu nhập đã kiểm (đạt 20) | Nhập kho → tồn +20, tồn mới lên TikTok | "Không ai sửa tay số tồn. Tồn chỉ tăng khi phiếu nhập được nhập kho." |
+| B2 | Đơn và kiện | 2:15 | Đơn TikTok 2 áo tạo trong lúc thuyết trình, hệ thống đã tự kéo về và giữ hàng | Đóng gói → báo sẵn sàng, in vận đơn → bàn giao → tồn giảm 2 | "Đơn này về lúc nhóm đang thuyết trình, không ai nhập tay. Đơn về là giữ hàng; tồn chỉ trừ khi giao cho shipper." |
+| B3 | Phiếu kho | 1:00 | Phiếu xuất huỷ 2 áo lỗi ở nháp | Gửi duyệt (phần giảm bị khoá ngay) → CEO duyệt | "Giảm tồn cũng phải qua phiếu có CEO duyệt." |
+| B4 | Thẻ kho | 0:30 | Tab thẻ kho mở sẵn | Tải lại, mở một dòng | "Mỗi lần tồn đổi là một dòng, mỗi dòng mở được chứng từ gốc." |
 
-Chuẩn bị trước giờ bảo vệ:
+Chuẩn bị:
 
-- **Gian hàng:** nối sẵn Lazada và TikTok Shop, ghép sẵn SKU AO-0001-DEN với listing trên cả hai sàn.
-- **Đơn đặt hàng:** tạo sẵn đơn đặt 20 áo, để ở trạng thái chờ duyệt.
-- **Đơn TikTok:** hệ thống lấy đơn 5 phút một lần. Tạo đơn thử 2 áo trong sandbox TikTok trước giờ, lúc demo bấm đồng bộ đơn.
-- **Hai tài khoản:** người duyệt phải khác người lập, nên mở sẵn hai cửa sổ trình duyệt riêng, một cho nhân viên kho, một cho CEO, để không phải đăng xuất giữa chừng.
-- **Tài khoản Lazada:** tài khoản seller thử trong kịch bản chỉ mượn tới 24/11/2026. Phải mượn lại và lấy token mới.
-- **Video dự phòng:** quay sẵn đúng bốn đoạn trên. Mạng hoặc sàn thử lỗi thì chuyển sang video, không sửa lỗi trực tiếp.
-- **Màn hình:** tắt các hộp hướng dẫn lần đầu, ghi lại số tồn đầu buổi.
+- **Sáng hôm bảo vệ:** làm sẵn đơn đặt và phiếu nhập tới Đang kiểm hàng; lập phiếu xuất huỷ nháp. Dùng xuất huỷ thay cho kiểm kê vì phiếu kiểm kê chụp số sổ lúc lập, lập sẵn thì chênh lệch sai.
+- **Trong lúc thuyết trình:** khi Khang bắt đầu slide 18, người ngồi máy tạo và thanh toán đơn thử 2 áo trong sandbox TikTok. Hệ thống kéo đơn 5 phút một lần nên tới lúc demo đơn đã về; chưa về thì bấm Đồng bộ đơn.
+- **Tài khoản:** một tài khoản CEO làm hết; CEO tự lập thì được tự duyệt, nhật ký gắn nhãn tự duyệt.
+- **Lazada:** không đưa vào demo. Tài khoản seller thử đã hết hạn 24/11/2026; tồn chỉ cho xem trên TikTok.
+- **Tab mở sẵn:** phiếu nhập, Tồn kho lọc AO-0001-DEN, Kiện hàng › Chờ đóng gói, phiếu xuất huỷ, thẻ kho, Seller Center TikTok. Tắt hộp hướng dẫn lần đầu, ghi số tồn đầu buổi.
+- **Video dự phòng:** quay sẵn đúng bốn đoạn. Mạng hoặc sàn thử lỗi (nhất là bước báo sẵn sàng gọi API sàn) thì chuyển sang video, không sửa lỗi trực tiếp.
 - Người nói đọc câu ở cột cuối, không đọc từng nút đang bấm. Lố giờ thì bỏ B3, đi thẳng sang B4.
 
 ---
