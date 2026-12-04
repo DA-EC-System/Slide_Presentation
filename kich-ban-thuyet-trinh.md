@@ -1,6 +1,6 @@
 # Kịch bản thuyết trình Commerio
 
-Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". Nội dung đã chốt nằm ở `chot-noi-dung.md`; deck ở `slide/index.html` (mở bằng trình duyệt, phím S để xem ghi chú người nói). Lời nói dưới đây trùng với ghi chú người nói trong deck.
+Bản viết lại ngày 04/12/2026 theo mạch "theo chân một chiếc áo". Nội dung đã chốt nằm ở `chot-noi-dung.md`; deck ở `slide/index.html` (mở bằng trình duyệt, phím S để xem ghi chú người nói). *(Lưu ý: nếu chỉnh sửa tiếp lời nói ở đây thì cần cập nhật lại `<aside class="notes">` trong `slide/index.html` cho đồng bộ.)*
 
 - 15 phút nói, 5 phút demo, 5 phút hỏi. Bốn người nói: Khoa (vấn đề, phần mềm hiện có), Bình (giải pháp, chặng 1, kế hoạch, nói demo), Thành (chặng 2–5, thao tác demo), Khang (kỹ thuật, kết quả).
 - Số liệu theo báo cáo main 9642110 (03/12/2026). Bảng tồn ở góc các slide hành trình là số ví dụ.
@@ -25,117 +25,119 @@ Mỗi người: Khoa 3:35; Bình 3:20; Thành 4:05; Khang 3:15. Người nói xo
 
 **Slide 1. Mở đầu** · Khoa · 35 giây (từ 0:00)
 
-> Kính chào thầy và các bạn. Nhóm em xin trình bày Commerio, phần mềm quản lý bán hàng đa sàn cho doanh nghiệp bán lẻ.
+> Kính chào quý thầy cô và các bạn. Nhóm em xin trình bày Commerio, hệ thống quản lý bán hàng đa sàn cho doanh nghiệp bán lẻ.
 >
-> Thay vì đi qua từng chức năng, hôm nay nhóm em xin kể chuyện về một chiếc áo: chiếc áo được nhập về kho, đăng lên Lazada và TikTok Shop, được khách đặt, đóng gói, có khi bị trả lại, và cuối cùng là tiền sàn trả về. Ở mỗi chặng, mình sẽ thấy Commerio giúp chủ shop thế nào.
+> Thay vì đi từng chức năng rời rạc, hôm nay nhóm em xin kể câu chuyện theo chân một chiếc áo: từ lúc nhập kho, đăng lên Lazada và TikTok Shop, có khách đặt, đóng gói, hoàn trả, cho đến khi tiền sàn về. Qua từng chặng, mình sẽ thấy Commerio giúp chủ shop thế nào.
 
 ### Vấn đề
 
 **Slide 2. Bối cảnh** · Khoa · 45 giây (từ 0:35)
 
-> Năm 2025, thương mại điện tử Việt Nam đạt 38,5 tỷ USD, tăng 21%. Trong bốn sàn lớn nhất, riêng Shopee và TikTok Shop chiếm hơn 97% giá trị hàng bán ra, và theo khảo sát của Sapo, hơn một nửa nhà bán hàng bán từ hai kênh trở lên.
+> Năm 2025, thương mại điện tử Việt Nam đạt 38,5 tỷ USD, tăng 21%. Trong bốn sàn lớn nhất, Shopee và TikTok Shop chiếm hơn 97% giá trị hàng bán; còn theo khảo sát của Sapo, 55,4% nhà bán hàng bán từ hai kênh trở lên.
 >
-> Vậy chuyện gì xảy ra với chiếc áo của mình? Kho còn đúng một cái. Cùng lúc, Lazada báo có đơn, TikTok Shop cũng báo có đơn. Cả hai sàn đều nghĩ còn hàng, vì mỗi sàn chỉ có Seller Center của riêng nó, không sàn nào thấy sàn kia. Kết quả là bán trùng: một khách sẽ bị huỷ đơn, shop bị sàn phạt.
+> Vậy chuyện gì xảy ra với chiếc áo của mình? Kho chỉ còn đúng một cái. Lúc 10 giờ 02, Lazada báo có đơn, TikTok Shop cũng báo có đơn. Cả hai sàn đều tưởng còn hàng vì mỗi sàn một Seller Center riêng, không thấy nhau. Kết quả là bán trùng: một khách bị huỷ đơn, shop thì bị sàn phạt.
 
 **Slide 3. Bốn câu hỏi** · Khoa · 35 giây (từ 1:20)
 
-> Từ chuyện chiếc áo, chủ shop có bốn câu hỏi mà hôm nay chưa trả lời được.
+> Từ sự cố đó, chủ shop có bốn câu hỏi chưa giải quyết trọn vẹn.
 >
-> Một: chiếc áo này còn bán được không? Hai: hôm nay có bao nhiêu đơn, ở sàn nào? Ba: ai đã đưa hàng ra khỏi kho? Tồn lệch thì nhân viên sửa tay, không ai duyệt. Bốn: bán đơn này lời hay lỗ, khi sàn trả tiền gộp và đã trừ đủ loại phí?
+> Một: chiếc áo này thực sự còn bán được không? Hai: hôm nay có bao nhiêu đơn, ở sàn nào? Ba: ai đã đưa hàng ra khỏi kho — vì tồn lệch thì nhân viên hay sửa tay, không ai duyệt. Bốn: đơn này lời hay lỗ, khi sàn trả tiền gộp và trừ đủ loại phí?
 >
-> Các phần mềm hiện có đã trả lời được bao nhiêu câu?
+> Các phần mềm hiện có đã trả lời được tới đâu?
 
 ### Phần mềm hiện có
 
 **Slide 4. Sapo** · Khoa · 25 giây (từ 1:55)
 
-> Sapo làm tốt hai câu đầu: đồng bộ tồn giữa các gian hàng sau khi có đơn, cảnh báo tồn thấp. Sapo có đối soát Shopee, Lazada và báo cáo lợi nhuận có chi phí sàn.
+> Đầu tiên là Sapo. Sapo làm tốt hai câu đầu: đồng bộ tồn giữa các gian hàng sau khi có đơn và cảnh báo tồn thấp; có đối soát Shopee, Lazada cùng báo cáo lợi nhuận có chi phí sàn.
 >
-> Trên trang chính thức, nhóm không thấy chứng từ kho phải duyệt. Ảnh chụp ngày 03/12; bấm vào ảnh để xem trang đầy đủ.
+> Tuy nhiên, trên trang chính thức, nhóm chưa thấy quy trình chứng từ kho phải duyệt độc lập hay lãi từng đơn sau đối soát.
 
 **Slide 5. Haravan** · Khoa · 20 giây (từ 2:20)
 
-> Haravan gom đơn nhiều sàn về một nơi và đồng bộ tồn, tức là trả lời câu thứ hai. Trên bảng tính năng, mục đối soát duy nhất là đối soát công nợ nhà vận chuyển; nhóm không thấy đối soát tiền sàn trả về.
+> Thứ hai là Haravan: gom đơn bốn sàn về một nơi, đồng bộ tồn và báo cáo doanh thu, phí sàn.
+>
+> Nhưng trên bảng tính năng công khai, mục đối soát duy nhất là công nợ nhà vận chuyển; nhóm chưa thấy đối soát tiền sàn trả về hay duyệt chứng từ kho.
 
 **Slide 6. Nhanh.vn** · Khoa · 20 giây (từ 2:40)
 
-> Nhanh.vn mạnh nhất trong ba hãng: nối năm sàn, đối soát cả ba sàn lớn, có lợi nhuận theo kênh. Nhóm nói thật: về số sàn, các hãng đi trước Commerio. Khoảng trống chung của cả ba là câu hỏi thứ ba: ai đưa hàng ra khỏi kho.
+> Mạnh nhất là Nhanh.vn: nối năm sàn, đối soát ba sàn lớn và có lợi nhuận theo kênh. Nhóm nói thật là về số sàn, các hãng đi trước Commerio.
+>
+> Nhưng điểm bỏ ngỏ chung trên tài liệu cả ba hãng vẫn là câu hỏi thứ ba: ai đã đưa hàng ra khỏi kho.
 
 **Slide 7. So sánh** · Khoa · 35 giây (từ 3:00)
 
-> Gom lại theo bốn câu hỏi. Các hãng đã giải tốt câu một và hai, phần lớn câu bốn. Cột thứ ba gần như trống: không hãng nào nói về chứng từ kho phải duyệt, người duyệt khác người lập.
+> Gom lại theo bốn câu hỏi: các phần mềm hiện có giải tốt câu một, câu hai và phần lớn câu bốn. Riêng cột thứ ba gần như trống — chưa bên nào nhấn mạnh chứng từ kho phải có người duyệt khác người lập và thẻ kho truy vết.
 >
-> Commerio nối ít sàn hơn, chỉ Lazada và TikTok Shop, nhưng trả lời đủ bốn câu. Đó là điều nhóm muốn chứng minh trong phần còn lại.
->
-> Phần tiếp theo, bạn Bình giới thiệu Commerio.
+> Commerio mới nối hai sàn là Lazada và TikTok Shop, nhưng giải quyết đủ cả bốn câu hỏi. Tiếp theo, bạn Bình sẽ giới thiệu về Commerio.
 
 ### Commerio
 
 **Slide 8. Commerio là gì** · Bình · 40 giây (từ 3:40)
 
-> Commerio là một chỗ cho kho, đơn và tiền của mọi sàn. Mỗi điểm mạnh trả lời một câu hỏi.
+> Cảm ơn Khoa. Commerio là một chỗ tập trung cho kho, đơn và tiền của mọi sàn. Mỗi điểm mạnh trả lời thẳng một câu hỏi.
 >
-> Không bán trùng: đơn về là giữ hàng ngay, số có thể bán bằng tồn kho trừ phần đang giữ cho đơn và phần khoá chờ duyệt phiếu, và được đẩy lên mọi sàn. Một màn hình cho đơn mọi sàn. Kiểm soát nội bộ: tồn chỉ đổi qua phiếu, người duyệt khác người lập, thẻ kho ghi lại từng dòng. Và biết lãi thật của từng đơn.
+> Để không bán trùng: đơn về là giữ hàng ngay; số có thể bán bằng tồn kho trừ tạm giữ và phần khoá chờ duyệt, rồi đẩy lên mọi sàn. Mọi đơn gom về một màn hình. Để kiểm soát nội bộ: tồn chỉ đổi qua phiếu, người duyệt khác người lập, thẻ kho ghi từng dòng. Và đối soát từng đơn để biết lãi thật sau phí, thuế.
 >
-> Thêm nữa, nhiều công ty dùng chung một hệ thống, dữ liệu tách riêng.
+> Thêm nữa, nhiều công ty dùng chung hệ thống nhưng dữ liệu tách riêng hoàn toàn.
 
 **Slide 9. Mục tiêu** · Bình · 25 giây (từ 4:20)
 
-> Đề tài có bảy mục tiêu, theo mục 1.2 của báo cáo: nhiều công ty dùng chung; trọn chuỗi nghiệp vụ bán lẻ trên sàn, chia tám epic; khảo sát và đặc tả; nền tảng kỹ thuật; các phân hệ nghiệp vụ đề bài nêu; thông báo thời gian thực; và chất lượng, vận hành.
+> Đề tài đặt ra bảy mục tiêu chính: xây dựng hệ thống đa công ty tách biệt dữ liệu, bao phủ trọn chuỗi bán lẻ trên sàn qua tám epic; hoàn thiện bộ hồ sơ đặc tả cùng nền tảng kỹ thuật bài bản; triển khai các phân hệ nghiệp vụ, thông báo thời gian thực và đảm bảo kiểm thử, vận hành thực tế.
 
 **Slide 10. Phạm vi** · Bình · 25 giây (từ 4:45)
 
-> Commerio là công cụ cho người bán. Khách đặt hàng trên sàn và không đăng nhập Commerio, nên nhóm không làm giỏ hàng hay cổng thanh toán cho người mua. Phạm vi là trọn vòng đời hàng hoá trên Lazada và TikTok Shop, mỗi công ty một kho.
+> Commerio là công cụ nội bộ cho đội ngũ người bán. Khách mua hàng trên sàn và không đăng nhập vào hệ thống, nên nhóm không làm giỏ hàng hay website bán hàng, cũng như các phần ngoài phạm vi như nhiều kho hay hoá đơn điện tử. Phạm vi tập trung trọn vòng đời hàng hoá trên Lazada và TikTok Shop, mỗi công ty một kho.
 >
-> Bây giờ mình theo chân chiếc áo qua năm chặng.
+> Giờ mình cùng theo chân chiếc áo qua năm chặng.
 
 ### Hành trình chiếc áo
 
 **Slide 11. Áo vào kho** · Bình · 40 giây (từ 5:10)
 
-> Chặng một, áo vào kho. Nhân viên kho lập đề nghị nhập 20 chiếc áo và gửi duyệt. CEO xét, và hệ thống không cho người lập tự duyệt đề nghị của mình; chưa ổn thì CEO trả lại để sửa.
+> Chặng một: áo vào kho. Nhân viên kho lập đề nghị nhập 20 chiếc áo rồi gửi duyệt. CEO xét duyệt, và hệ thống chặn người lập tự duyệt đề nghị của mình; chưa ổn thì CEO trả lại sửa.
 >
-> Hàng tới, kho đếm và lập phiếu nhận, rồi một người khác ghi sổ. Chỉ khi ghi sổ, tồn mới tăng: bảng tồn ở góc lên 20. Không ai gõ tay số tồn.
+> Vài hôm sau hàng tới, kho đếm và lập phiếu nhận, rồi một người khác kiểm tra và ghi sổ. Chỉ khi ghi sổ thì tồn mới tăng: bảng ở góc lên 20. Không ai được sửa tay số tồn.
 >
-> Các chặng tiếp theo, bạn Thành trình bày.
+> Các chặng tiếp theo, mời bạn Thành trình bày.
 
 **Slide 12. Áo lên sàn** · Thành · 40 giây (từ 5:55)
 
-> Chặng hai, áo lên sàn. Chiếc áo đã có trên Lazada và TikTok Shop. Commerio ghép SKU trong kho với listing trên từng sàn. Từ đó, mỗi khi số có thể bán đổi, hệ thống đẩy con số đó lên mọi listing: cả hai sàn cùng thấy 20.
+> Cảm ơn Bình. Chặng hai: đưa áo lên sàn. Khi áo đã đăng trên Lazada và TikTok Shop, Commerio ghép SKU trong kho với từng listing. Hễ số có thể bán đổi, hệ thống đẩy ngay lên mọi listing: cả hai sàn cùng thấy 20.
 >
-> Giá cũng đi cùng đường này. Nếu giá thực nhận sau phí thấp hơn giá vốn cộng mức lãi tối thiểu công ty đặt, dòng đó bị chặn, không đẩy lên sàn được, để không ai lỡ tay bán lỗ.
+> Giá cũng được kiểm soát tương tự: nếu giá thực nhận sau phí thấp hơn giá vốn cộng mức lãi tối thiểu, hệ thống chặn không cho đẩy lên sàn, tránh bán lỗ. Cứ 15 phút hệ thống lại đối chiếu một lần; nếu tồn trên sàn cao hơn thực tế thì kéo về ngay.
 
 **Slide 13. Hai đơn cùng về** · Thành · 50 giây (từ 6:35)
 
-> Chặng ba, đúng tình huống lúc đầu. Cả tuần chiếc áo bán dần 19 cái trên hai sàn, kho còn đúng một.
+> Chặng ba, đúng sự cố lúc đầu. Cả tuần chiếc áo bán dần 19 cái trên hai sàn, kho còn đúng một chiếc cuối cùng.
 >
-> Cứ năm phút Commerio kéo đơn từ các sàn về, lưu đơn và lập kiện. 10 giờ 2 phút 1 giây, đơn Lazada được ghi trước: còn một chiếc, hệ thống giữ hàng cho kiện ngay, kể cả khi khách chưa trả tiền. Tạm giữ lên 1, có thể bán về 0, và số 0 được đẩy lên cả hai sàn.
+> Cứ năm phút Commerio kéo đơn về, lưu đơn và lập kiện. Lúc 10 giờ 02 phút 01 giây, đơn Lazada ghi trước: còn một chiếc, hệ thống giữ hàng ngay, kể cả khi khách chưa trả tiền. Tạm giữ lên 1, có thể bán về 0 và đẩy ngay sang hai sàn.
 >
-> Hai giây sau, đơn TikTok được ghi: không còn hàng để giữ, kiện vào trạng thái Thiếu hàng. Hai đơn cùng lúc không bao giờ cùng giữ được món cuối. Chủ shop biết ngay đơn nào cần xử lý, thay vì phát hiện lúc đóng gói.
+> Hai giây sau, đơn TikTok ghi vào: hết hàng để giữ, kiện chuyển sang Thiếu hàng. Hai đơn không bao giờ cùng giữ được món cuối; chủ shop biết ngay đơn nào cần xử lý trước khi đóng gói.
 
 **Slide 14. Đóng gói, bàn giao** · Thành · 35 giây (từ 7:25)
 
-> Chặng bốn. Nhân viên kho quét đủ món trong kiện rồi mới đóng gói được. Sau đó báo sàn sẵn sàng, in vận đơn và bàn giao cho đơn vị vận chuyển.
+> Sang chặng bốn: đóng gói và bàn giao. Nhân viên kho phải quét đủ mã từng món trong kiện mới xác nhận đóng gói được. Sau đó báo sàn sẵn sàng, in vận đơn và bàn giao cho đơn vị vận chuyển.
 >
-> Đúng lúc chiếc áo rời kho, tồn kho và tạm giữ cùng giảm, giá vốn của đơn được chốt. Trước lúc đó, áo vẫn nằm trong kho, chỉ đang được giữ cho đơn.
+> Đúng lúc áo rời kho, tồn kho và tạm giữ cùng trừ 1, giá vốn của đơn được chốt. Trước đó, chiếc áo vẫn nằm trong kho, chỉ đang được giữ riêng cho đơn này.
 
 **Slide 15. Hàng hoàn** · Thành · 40 giây (từ 8:00)
 
-> Có khi khách trả áo về. Kho quét nhận và kiểm từng món. Áo còn tốt thì nhập lại tồn, có thể bán lên 1 và được đẩy lên sàn để bán tiếp.
+> Nếu khách trả áo về, kho quét nhận và kiểm từng món. Áo còn tốt thì nhập lại tồn, số có thể bán lên 1 và đẩy lên sàn bán tiếp.
 >
-> Áo hỏng thì không ai được tự trừ tồn. Nhân viên lập phiếu xuất huỷ, CEO duyệt, và người duyệt phải khác người lập. Trong lúc chờ, phần giảm bị khoá ngay để không bán nhầm. Duyệt xong, thẻ kho có một dòng trỏ về phiếu. Đây là câu trả lời cho câu hỏi: ai đã đưa hàng ra khỏi kho.
+> Nếu áo hỏng, không ai được tự trừ tồn. Nhân viên lập phiếu xuất huỷ gửi CEO duyệt, người duyệt khác người lập. Trong lúc chờ duyệt, phần hàng hỏng bị khoá ngay để không bán nhầm. Duyệt xong, thẻ kho ghi một dòng trỏ về phiếu — trả lời câu hỏi ai đã đưa hàng ra khỏi kho.
 
 **Slide 16. Tiền về** · Thành · 50 giây (từ 8:40)
 
-> Chặng cuối, tiền về. Lúc bán, Commerio ghi số tiền ước tính theo phí sàn. Khi sàn quyết toán, hệ thống kéo bảng kê về và so số thực nhận với số ước tính.
+> Chặng cuối: tiền về. Lúc bán, Commerio ghi sẵn số tiền ước tính theo phí sàn. Khi sàn quyết toán, hệ thống kéo bảng kê về và so số thực nhận với số ước tính từng đơn.
 >
-> Lệch trong mức cho phép, ví dụ trong báo cáo là 1.000 đồng hoặc 1%, thì đơn tự quyết toán, không ai phải xem. Lệch quá mức thì đơn chuyển sang Lệch: Admin tìm nguyên nhân và chốt kèm lý do. Lệch vượt mức Admin được tự chốt, ví dụ 80.000 đồng khi mức là 50.000, thì CEO phải duyệt trước.
+> Lệch trong mức cho phép, ví dụ 500 đồng như trên slide, đơn tự quyết toán và ra ngay lãi thật sau phí, thuế. Lệch quá mức, ví dụ 5.000 đồng, đơn chuyển sang Lệch để Admin tìm nguyên nhân và chốt kèm lý do. Lệch lớn vượt quyền Admin, ví dụ 80.000 đồng, thì CEO phải duyệt trước.
 >
-> Cuối cùng, chủ shop biết lãi thật của từng đơn, sau phí và thuế, chứ không chỉ biết tổng tiền sàn chuyển về.
+> Cuối cùng, chủ shop biết lãi thật của từng đơn, thay vì chỉ thấy cục tiền tổng sàn chuyển.
 
 **Slide 17. Vòng đời** · Thành · 30 giây (từ 9:30)
 
-> Năm chặng vừa rồi nằm trên một biểu đồ hoạt động trong báo cáo: sáu làn là sáu bên tham gia, từ CEO, Admin, Sale, Nhân viên kho tới hệ thống và sàn. Toàn bộ được đặc tả thành 8 epic, 29 use case và 105 story.
+> Năm chặng vừa rồi nằm trên một biểu đồ hoạt động duy nhất trong báo cáo, gồm sáu làn cho sáu bên tham gia: CEO, Admin, Sale, Nhân viên kho, hệ thống và sàn. Toàn bộ được đặc tả thành 8 epic, 29 use case và 105 story.
 >
 > Phần tiếp theo, bạn Khang trình bày kiến trúc và kỹ thuật.
 
@@ -143,53 +145,57 @@ Mỗi người: Khoa 3:35; Bình 3:20; Thành 4:05; Khang 3:15. Người nói xo
 
 **Slide 18. Kiến trúc** · Khang · 35 giây (từ 10:05)
 
-> Backend là một modular monolith: một mã nguồn, đóng thành một image, chạy thành ba loại tiến trình. api nhận yêu cầu; worker lấy đơn, đồng bộ listing, kéo quyết toán và chuyển sự kiện lên Kafka; realtime đẩy thông báo qua SSE.
+> Cảm ơn Thành. Backend theo kiến trúc modular monolith: một mã nguồn, đóng thành một image nhưng chạy ba loại tiến trình. `api` nhận yêu cầu REST; `worker` kéo đơn, đồng bộ listing, đối soát và đẩy sự kiện lên Kafka; `realtime` giữ kết nối SSE để báo thông báo tức thì.
 >
-> Nhóm không chọn microservice vì nhiều nghiệp vụ phải cùng thành công hoặc cùng huỷ, như ghi đơn cùng các kiện. Ranh giới module vẫn được kiểm tự động mỗi lần build.
+> Nhóm không tách microservice vì nhiều nghiệp vụ phải trọn vẹn trong một giao dịch, như ghi đơn cùng các kiện. Ranh giới module vẫn được kiểm tự động mỗi lần build.
 
 **Slide 19. Khó khăn kỹ thuật 1** · Khang · 30 giây (từ 10:40)
 
-> Mười hai khó khăn kỹ thuật trong báo cáo, mỗi thẻ là vấn đề và lựa chọn. Đáng chú ý nhất là KT-03, hai đơn cùng giữ món cuối, chính là chặng ba: khoá dòng và ràng buộc trong cơ sở dữ liệu để tồn không bao giờ âm. KT-01 cô lập công ty ngay ở tầng cơ sở dữ liệu bằng Row-Level Security.
+> Nhóm tổng hợp mười hai khó khăn kỹ thuật trong báo cáo. Trang đầu là bài toán dữ liệu và đồng thời.
+>
+> Đáng chú ý nhất là hai đơn cùng giữ món cuối ở chặng ba: nhóm dùng khoá dòng và ràng buộc ở cơ sở dữ liệu để tồn không bao giờ âm. Để cô lập công ty, nhóm dùng Row-Level Security ngay trong PostgreSQL, kèm phân quyền chi tiết và tính tiền bằng số thập phân cố định.
 
 **Slide 20. Khó khăn kỹ thuật 2** · Khang · 25 giây (từ 11:10)
 
-> Sáu khó khăn còn lại. KT-11 gắn với chặng hai: tồn đổi thì phải báo lên sàn, nên tin cần gửi được ghi cùng giao dịch với thay đổi rồi mới gửi đi. KT-12 nhóm nói thẳng là chưa làm: bản hiện tại đọc thẳng cơ sở dữ liệu, Redis để giai đoạn sau.
+> Sáu bài toán sau xoay quanh tích hợp sàn và vận hành. Ở chặng hai, để tránh lưu tồn xong mà gửi sàn lỗi, nhóm dùng Transactional Outbox — ghi tin cùng giao dịch rồi mới gửi. Ngoài ra là lưu dữ liệu gốc sàn bằng cột JSON, SSE cho thông báo và sinh test từ biểu đồ trạng thái.
+>
+> Riêng bộ nhớ đệm, nhóm nói thẳng là bản này vẫn đọc thẳng cơ sở dữ liệu, Redis để giai đoạn sau.
 
 ### Kết quả
 
 **Slide 21. Kết quả: kiểm thử** · Khang · 40 giây (từ 11:35)
 
-> 5814 test unit và integration đạt. 115 trên 115 test hộp đen đạt cả trên CI và trên staging. E2E chạy mỗi đêm trên staging với backend thật, lượt gần nhất đạt 32 ca, hỏng 6.
+> Về kiểm thử: 5.814 test unit và integration đạt; 115 trên 115 test hộp đen đạt cả trên CI lẫn staging. E2E chạy mỗi đêm trên staging với backend thật, lượt gần nhất đạt 32 trên 38 ca, còn 6 ca hỏng.
 >
-> Mỗi thay đổi đi qua Pull Request, qua CI, gộp vào main là tự build và triển khai lên staging, rồi chạy hộp đen trên staging.
+> Mỗi Pull Request đều qua CI kiểm kiểu, lint, luật phụ thuộc và test; gộp vào `main` sẽ tự build và triển khai lên staging.
 >
-> Nhóm nói thẳng phần chưa đạt: hiệu năng, cảnh báo và đổi phiên bản chưa đo; bảy luồng chưa chạy trọn bằng tay; sáu ca E2E đang hỏng.
+> Nhóm xin nói thẳng phần chưa đạt: hiệu năng, độ trễ thông báo và đổi phiên bản chưa đo; 7 luồng chưa chạy trọn bằng tay và còn 6 ca E2E đang hỏng.
 
 **Slide 22. Kết quả: triển khai** · Khang · 30 giây (từ 12:15)
 
-> Hệ thống đang chạy thật trên cloud. Caddy nhận HTTPS ở tên miền công khai rồi chia vào cụm K3S. Một image backend chạy thành ba tiến trình, mỗi loại tăng bản sao độc lập. Dữ liệu ở PostgreSQL ngoài cụm, tệp ở Cloudflare R2; giám sát bằng Prometheus, Grafana và Alertmanager. Phần demo lát nữa chạy đúng trên môi trường này.
+> Hệ thống hiện chạy thật trên cloud. Caddy nhận HTTPS ở tên miền công khai rồi chia vào cụm K3s. Một image backend chạy ba tiến trình `api`, `worker`, `realtime`, tăng giảm bản sao độc lập. Cơ sở dữ liệu PostgreSQL đặt ngoài cụm, tệp lưu ở Cloudflare R2, giám sát bằng Prometheus, Grafana và Alertmanager. Phần demo lát nữa chạy đúng trên môi trường này.
 
 **Slide 23. Kết quả: sơ đồ triển khai** · Khang · 35 giây (từ 12:45)
 
-> Đây là sơ đồ triển khai trên staging. Người dùng vào bằng HTTPS qua Caddy; Caddy chia ra FE, api và realtime. api và worker đọc ghi PostgreSQL ngoài cụm; worker gọi API sàn, gửi thư và phát sự kiện lên Kafka để realtime đẩy thông báo. Prometheus thu số liệu, Grafana hiển thị. Khi gộp vào main, GitHub Actions build image lên GHCR rồi SSH vào cụm để đổi image.
+> Đây là sơ đồ luồng chạy trên staging. Người dùng qua HTTPS vào Caddy để chia tới frontend, `api` hoặc `realtime`. Bên trong, `api` và `worker` làm việc với PostgreSQL; `worker` gọi API sàn, gửi thư và phát sự kiện qua Kafka để `realtime` đẩy về trình duyệt. Prometheus thu số liệu cho Grafana. Khi gộp vào `main`, GitHub Actions đẩy image lên GHCR rồi SSH vào cụm cập nhật tự động.
 >
-> Phần cuối, bạn Bình trình bày kế hoạch.
+> Phần cuối về kế hoạch, mời bạn Bình trình bày.
 
 ### Kế hoạch
 
 **Slide 24. Kế hoạch: hoàn thiện** · Bình · 25 giây (từ 13:25)
 
-> Kế hoạch chia hai phần. Mười hai tuần đầu hoàn thiện phạm vi đã đặt: Thành và Bình chạy trọn bảy luồng trên staging với shop thử; Bình và Khang sửa E2E và phủ ca cô lập công ty; Thành xử lý TikTok chia lại kiện; sau đó đo hiệu năng và đưa Redis vào.
+> Cảm ơn Khang. Trong 12 tuần tới, nhóm tập trung hoàn thiện dứt điểm phạm vi đã đặt: chạy trọn 7 luồng trên staging, xử lý TikTok chia lại kiện, sửa E2E và phủ kín test cô lập công ty. Tiếp đó là nhập tệp quyết toán, hỗ trợ nhập sản phẩm bằng AI, rồi mới đo hiệu năng và đưa Redis vào.
 
 **Slide 25. Kế hoạch: giai đoạn tiếp theo** · Bình · 30 giây (từ 13:50)
 
-> Giai đoạn tiếp theo có năm hướng: thanh toán qua cổng cho đơn ngoài sàn; trợ lý AI gợi ý nhập theo tốc độ bán và giải thích lãi lỗ, chỉ trả lời trong quyền của người hỏi; thêm sàn và chuyển sang nhận đơn do sàn đẩy tới; hộp thư chung để tạo đơn từ hội thoại; và mở rộng kho với nhiều kho, lô, hạn dùng, hoá đơn điện tử.
+> Xa hơn ở giai đoạn tiếp theo có năm hướng: tích hợp cổng thanh toán cho đơn ngoài sàn; trợ lý AI gợi ý nhập hàng và giải thích lãi lỗ trong quyền của người hỏi; thêm sàn mới và nhận đơn đẩy trực tiếp; hộp thư chung tạo đơn từ hội thoại; và mở rộng nhiều kho, lô hạn dùng cùng hoá đơn điện tử.
 
 ### Chuyển sang demo
 
 **Slide 26. Demo** · Bình · 15 giây (từ 14:20)
 
-> Chiếc áo đã đi qua năm chặng. Bây giờ mời thầy xem nó chạy thật trên staging; số tồn trong demo là số thật, khác số ví dụ trên slide.
+> Chiếc áo đã đi trọn năm chặng. Bây giờ mời quý thầy cô xem hệ thống chạy thật trên staging; lưu ý là số tồn trong demo là dữ liệu thật nên sẽ khác số ví dụ trên slide ạ.
 
 
 ## Phần B. Demo trực tiếp (5 phút)
