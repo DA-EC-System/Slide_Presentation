@@ -15,7 +15,7 @@ Bộ slide HTML cho buổi bảo vệ đồ án chuyên ngành "Phát triển H�
 
 ## 2. Trạng thái hiện tại
 
-Deck đã xong, 26 slide, commit mới nhất là `e29d538` (03/12/2026). Các mốc đã làm:
+Deck đã xong, 25 slide, commit mới nhất là `e29d538` (03/12/2026). Các mốc đã làm:
 
 1. `389190f`: dựng lại toàn bộ deck theo mạch chiếc áo, xoá bản cũ (`slide-thuyet-trinh.html`, thư mục `pitch/`).
 2. `ab67842`: sửa UI theo `/impeccable critique` (lần đầu 21/32):
@@ -48,31 +48,30 @@ Chưa chạy lại critique sau các lần sửa.
 ## 4. Danh sách slide (số theo thứ tự trong deck, hash `#/n` = số − 1)
 
 1. Bìa
-2. Bối cảnh (3 con số, hai đơn cùng 10:02)
-3. Bốn câu hỏi của chủ shop
+2. Bối cảnh: shop bán trên nhiều sàn
+3. Bốn vấn đề của chủ shop
 4. Sapo
 5. Haravan
 6. Nhanh.vn
-7. Bảng so sánh
-8. Commerio là gì (4 điểm mạnh + nhiều công ty)
-9. Bảy mục tiêu
-10. Phạm vi
-11. Chặng 1: Áo vào kho (UC-NH-01, NH-02)
-12. Chặng 2: Áo lên sàn (UC-GH-02, GH-04)
-13. Chặng 3: Hai đơn, một chiếc áo (UC-DH-01, DH-02)
+7. So sánh với phần mềm hiện có
+8. Giải pháp: Commerio (4 điểm mạnh + nhiều công ty)
+9. Mục tiêu đề tài
+10. Phạm vi đề tài
+11. Chặng 1: Nhập kho có duyệt (UC-NH-01, NH-02)
+12. Chặng 2: Đồng bộ lên sàn (UC-GH-02, GH-04)
+13. Chặng 3: Giữ hàng khi đơn về, không bán trùng (UC-DH-01, DH-02)
 14. Chặng 4: Đóng gói, bàn giao (UC-DH-03)
-15. Chặng 4: Áo bị trả về (UC-TH-02, TK-02)
-16. Chặng 5: Tiền về (UC-TI-02, TI-03)
-17. Năm chặng, một chiếc áo
+15. Chặng 4: Xử lý hàng hoàn (UC-TH-02, TK-02)
+16. Chặng 5: Đối soát, lãi từng đơn (UC-TI-02, TI-03)
+17. Tóm tắt năm chặng
 18. Phụ lục kỹ thuật: Kiến trúc
 19. Phụ lục kỹ thuật: 12 KT (1/2)
 20. Phụ lục kỹ thuật: 12 KT (2/2)
-21. Phụ lục kỹ thuật: Khác đề bài
-22. Kết quả: mục tiêu
-23. Kết quả: kiểm thử
-24. Kết quả: triển khai
-25. Kế hoạch
-26. Demo ("It's time for demo")
+21. Kết quả: kiểm thử
+22. Kết quả: triển khai
+23. Kế hoạch: hoàn thiện phạm vi đã đặt (Gantt 12 tuần)
+24. Kế hoạch: giai đoạn tiếp theo
+25. Demo ("It's time for demo")
 
 ## 5. Nguồn sự thật
 
@@ -94,7 +93,7 @@ Chưa chạy lại critique sau các lần sửa.
 - **Lấy toạ độ nút:** đọc file `.drawio` cùng tên trong báo cáo. Ảnh PNG xuất ở tỉ lệ khoảng 2 (`hang-quay-ve` khoảng 1,9), lề khoảng 20px. Toạ độ PNG = (x − minX) × tỉ lệ + lề. Chữ gốc trong PNG khoảng 24px, nên muốn chữ chiếu ≥16px thì thu nhỏ không quá khoảng 0,67 lần.
 - **Crop ảnh:** máy không có PIL hay ImageMagick. Đã dùng playwright-core với chromium cache ở `~/.cache/ms-playwright/chromium-1194/chrome-linux/chrome`: mở ảnh, chụp màn hình có `clip`. Các script cũ ở scratchpad của phiên trước **đã mất**, cần viết lại nếu cần.
 - **Sinh lại kịch bản:** đọc mọi `<aside class="notes">` trong deck, ghi đè phần "## Phần A" của `kich-ban-thuyet-trinh.md`, giữ nguyên từ "## Phần B" trở đi. File dùng CRLF, nên đọc và ghi bằng `newline=''`.
-- **Kiểm tra trước khi push:** render cả 26 slide; không lỗi JS; không phần tử nào tràn khỏi khung 1280×720.
+- **Kiểm tra trước khi push:** render cả 25 slide; không lỗi JS; không phần tử nào tràn khỏi khung 1280×720.
 - **Detector:** `/home/khoa/.claude/skills/impeccable/scripts/impeccable detect --json slide/index.html`. Còn 2 phát hiện chấp nhận được: ảnh rỗng trong `dialog#zoom` và mã vạch kẻ sọc.
 
 ## 7. Quy ước git
@@ -127,12 +126,12 @@ Chưa chạy lại critique sau các lần sửa.
 
 1. **Build PDF báo cáo:** chưa build được vì máy thiếu gói `vntex`. Cách sửa: người dùng chạy `! sudo apt install texlive-lang-other`, rồi build bằng `latexmk -pdf main.tex`.
 2. **Chạy lại `/impeccable critique`** để xem điểm sau khi sửa (lần đầu 21/32).
-3. **Dải tem trên slide 26:** mình thêm dải 5 tem chặng và câu tiếng Việt quanh dòng "It's time for demo". Người dùng chưa xác nhận giữ.
-4. **Kế hoạch (slide 25):** người làm và số tuần là đề xuất ghép từ kế hoạch cũ, cả nhóm phải duyệt.
+3. **Dải tem trên slide 25:** mình thêm dải 5 tem chặng và câu tiếng Việt quanh dòng "It's time for demo". Người dùng chưa xác nhận giữ.
+4. **Kế hoạch (slide 23):** người làm và số tuần là đề xuất ghép từ kế hoạch cũ, cả nhóm phải duyệt.
 5. **Chuẩn bị demo** (từ kịch bản cũ, chưa ai xác nhận đã làm):
    - mượn lại tài khoản seller Lazada thử và lấy token mới;
    - sửa workflow "Reset staging" để dựng lại dữ liệu demo sạch;
    - quay video dự phòng;
    - phân công người nói và người thao tác.
-6. **Thời lượng:** tập bấm giờ và cắt lời nói. 26 slide trong 10 phút là khoảng 23 giây mỗi slide; phụ lục kỹ thuật có thể lướt.
+6. **Thời lượng:** tập bấm giờ và cắt lời nói. 25 slide trong 10 phút là khoảng 24 giây mỗi slide; phụ lục kỹ thuật có thể lướt.
 7. **Theo dõi báo cáo:** nếu Report có commit mới hơn `9b58a69`, tải lại và đối chiếu với slide như lần trước. Danh sách đã khớp ghi ở cuối `chot-noi-dung.md`.

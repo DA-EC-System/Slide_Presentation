@@ -257,7 +257,7 @@ Thêm nữa, nhiều công ty dùng chung một hệ thống, dữ liệu tách 
     </div>
   </div>
   <aside class="notes">
-Đề tài có bảy mục tiêu, theo mục 1.2 của báo cáo: nhiều công ty dùng chung; trọn chuỗi nghiệp vụ bán lẻ trên sàn, chia tám epic; khảo sát và đặc tả; nền tảng kỹ thuật; các phân hệ nghiệp vụ đề bài nêu; thông báo thời gian thực; và chất lượng, vận hành. Cuối bài nhóm sẽ đối chiếu lại từng mục tiêu.
+Đề tài có bảy mục tiêu, theo mục 1.2 của báo cáo: nhiều công ty dùng chung; trọn chuỗi nghiệp vụ bán lẻ trên sàn, chia tám epic; khảo sát và đặc tả; nền tảng kỹ thuật; các phân hệ nghiệp vụ đề bài nêu; thông báo thời gian thực; và chất lượng, vận hành.
   </aside>
 </section>
 
@@ -548,11 +548,11 @@ Nhóm không chọn microservice vì nhiều nghiệp vụ phải cùng thành c
     <div class="hd"><span class="tag app">Phụ lục kỹ thuật</span><div><h2 class="ttl">Mười hai khó khăn kỹ thuật · 1/2</h2><div class="sub">Vấn đề và lựa chọn của nhóm</div></div></div>
     <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px">
       <div class="kt"><div class="id">KT-01</div><h3>Cô lập dữ liệu giữa các công ty</h3><div class="p">Một câu truy vấn quên lọc là lộ dữ liệu công ty khác.</div><div class="s"><b>Row-Level Security:</b> cơ sở dữ liệu tự lọc theo công ty của phiên.</div></div>
-      <div class="kt"><div class="id">KT-02</div><h3>Quyền đến từng loại số liệu</h3><div class="p">Người thấy giá vốn, người không; công ty tự tạo vai trò.</div><div class="s"><b>RBAC quyền chi tiết:</b> kiểm theo quyền, không theo tên vai trò.</div></div>
-      <div class="kt"><div class="id">KT-03</div><h3>Hai đơn cùng giữ món cuối</h3><div class="p">Hai đơn cùng đọc thấy còn một món.</div><div class="s"><b>Khoá dòng, ràng buộc:</b> giao dịch sau chờ; từ chối mọi thay đổi làm tồn âm.</div></div>
-      <div class="kt"><div class="id">KT-04</div><h3>Làm việc với nhiều sàn</h3><div class="p">Mỗi sàn một cách cấp quyền, định dạng; lượt lấy đơn gối nhau.</div><div class="s"><b>OAuth 2.0, Adapter, idempotency:</b> nhận lại một đơn không tạo đơn thứ hai.</div></div>
-      <div class="kt"><div class="id">KT-05</div><h3>Nhiều bên cùng đổi trạng thái</h3><div class="p">Huỷ đơn đã giao làm lệch tồn và tiền; hai người bấm cùng lúc.</div><div class="s"><b>State Machine, khoá lạc quan:</b> một bảng chuyển; chỉ một lần cập nhật thắng.</div></div>
-      <div class="kt"><div class="id">KT-06</div><h3>Tính tiền đúng đến đồng</h3><div class="p">Số thực dấu phẩy động cộng dồn thành khoản lệch giả.</div><div class="s"><b>Số thập phân cố định</b> để lưu và tính tiền.</div></div>
+      <div class="kt"><div class="id">KT-02</div><h3>Quyền đến từng loại số liệu</h3><div class="p">Người thấy giá vốn, người không; công ty tự tạo vai trò.</div><div class="s"><b>RBAC, Fine-grained Permission:</b> kiểm theo quyền, không theo tên vai trò.</div></div>
+      <div class="kt"><div class="id">KT-03</div><h3>Hai đơn cùng giữ món cuối</h3><div class="p">Hai đơn cùng đọc thấy còn một món.</div><div class="s"><b>Row Lock, Check Constraint:</b> Transaction sau chờ; từ chối mọi thay đổi làm tồn âm.</div></div>
+      <div class="kt"><div class="id">KT-04</div><h3>Làm việc với nhiều sàn</h3><div class="p">Mỗi sàn một cách cấp quyền, định dạng; lượt lấy đơn gối nhau.</div><div class="s"><b>OAuth 2.0, Adapter Pattern, Idempotency:</b> nhận lại một đơn không tạo đơn thứ hai.</div></div>
+      <div class="kt"><div class="id">KT-05</div><h3>Nhiều bên cùng đổi trạng thái</h3><div class="p">Huỷ đơn đã giao làm lệch tồn và tiền; hai người bấm cùng lúc.</div><div class="s"><b>State Machine, Optimistic Locking:</b> một bảng chuyển; chỉ một lần cập nhật thắng.</div></div>
+      <div class="kt"><div class="id">KT-06</div><h3>Tính tiền đúng đến đồng</h3><div class="p">Floating-point cộng dồn sai số thành khoản lệch giả.</div><div class="s"><b>Fixed-point Decimal:</b> lưu và tính tiền bằng số thập phân cố định.</div></div>
     </div>
   </div>
   <aside class="notes">
@@ -565,60 +565,16 @@ Mười hai khó khăn kỹ thuật trong báo cáo, mỗi thẻ là vấn đề
   <div class="pg">
     <div class="hd"><span class="tag app">Phụ lục kỹ thuật</span><div><h2 class="ttl">Mười hai khó khăn kỹ thuật · 2/2</h2></div></div>
     <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px">
-      <div class="kt"><div class="id">KT-07</div><h3>Dữ liệu sàn khác cấu trúc</h3><div class="p">Cần giữ nguyên bản để đối chiếu khi tranh chấp.</div><div class="s"><b>JSON trong CSDL quan hệ:</b> lưu nguyên bản, vẫn truy vấn được.</div></div>
-      <div class="kt"><div class="id">KT-08</div><h3>Thông báo tới đúng người</h3><div class="p">Vài giây, đúng công ty, đúng vai trò, khi chạy nhiều bản sao.</div><div class="s"><b>Server-Sent Events:</b> đẩy một chiều xuống trình duyệt.</div></div>
-      <div class="kt"><div class="id">KT-09</div><h3>Cập nhật không ngừng phục vụ</h3><div class="p">Lên phiên bản mới mà không gián đoạn; biết tiến trình nào lỗi.</div><div class="s"><b>Điều phối container, giám sát</b> theo chuỗi thời gian.</div></div>
-      <div class="kt"><div class="id">KT-10</div><h3>Kiểm chứng tự động</h3><div class="p">Số ca lớn, không viết tay từng ca được.</div><div class="s"><b>Sinh ca từ biểu đồ trạng thái:</b> mỗi mũi tên một ca đúng, thiếu mũi tên là ca sai.</div></div>
-      <div class="kt"><div class="id">KT-11</div><h3>Lưu xong nhưng báo không tới</h3><div class="p">Lưu xong mà gửi lỗi thì sàn không biết tồn đã đổi.</div><div class="s"><b>Transactional outbox:</b> ghi tin cùng giao dịch; bên nhận idempotent.</div></div>
-      <div class="kt"><div class="id">KT-12</div><h3>Dữ liệu đọc nhiều</h3><div class="p">Danh mục, bảng giá đọc ở mọi yêu cầu.</div><div class="s"><b>Bộ đệm, vô hiệu hoá bộ đệm.</b> Bản này đọc thẳng CSDL; Redis làm sau.</div></div>
+      <div class="kt"><div class="id">KT-07</div><h3>Dữ liệu sàn khác cấu trúc</h3><div class="p">Cần giữ nguyên bản để đối chiếu khi tranh chấp.</div><div class="s"><b>JSON Column trong Relational Database:</b> lưu nguyên bản, vẫn Query được.</div></div>
+      <div class="kt"><div class="id">KT-08</div><h3>Thông báo tới đúng người</h3><div class="p">Vài giây, đúng công ty, đúng vai trò, khi chạy nhiều bản sao.</div><div class="s"><b>Server-Sent Events:</b> đẩy một chiều xuống Browser.</div></div>
+      <div class="kt"><div class="id">KT-09</div><h3>Cập nhật không ngừng phục vụ</h3><div class="p">Lên phiên bản mới mà không gián đoạn; biết tiến trình nào lỗi.</div><div class="s"><b>Container Orchestration, Time-series Monitoring:</b> thay dần bản cũ, thu số liệu từng tiến trình.</div></div>
+      <div class="kt"><div class="id">KT-10</div><h3>Kiểm chứng tự động</h3><div class="p">Số ca lớn, không viết tay từng ca được.</div><div class="s"><b>Model-based Testing:</b> sinh ca từ biểu đồ trạng thái; mỗi mũi tên một ca đúng, thiếu mũi tên là ca sai.</div></div>
+      <div class="kt"><div class="id">KT-11</div><h3>Lưu xong nhưng báo không tới</h3><div class="p">Lưu xong mà gửi lỗi thì sàn không biết tồn đã đổi.</div><div class="s"><b>Transactional Outbox:</b> ghi tin cùng Transaction; bên nhận Idempotent.</div></div>
+      <div class="kt"><div class="id">KT-12</div><h3>Dữ liệu đọc nhiều</h3><div class="p">Danh mục, bảng giá đọc ở mọi yêu cầu.</div><div class="s"><b>Cache, Cache Invalidation:</b> bản này đọc thẳng Database; Redis làm sau.</div></div>
     </div>
   </div>
   <aside class="notes">
 Sáu khó khăn còn lại. KT-11 gắn với chặng hai: tồn đổi thì phải báo lên sàn, nên tin cần gửi được ghi cùng giao dịch với thay đổi rồi mới gửi đi. KT-12 nhóm nói thẳng là chưa làm: bản hiện tại đọc thẳng cơ sở dữ liệu, Redis để giai đoạn sau.
-  </aside>
-</section>
-
-<!-- ============ PHỤ: KHÁC ĐỀ BÀI ============ -->
-<section data-title="Khác đề bài">
-  <div class="pg">
-    <div class="hd"><span class="tag app">Phụ lục kỹ thuật</span><div><h2 class="ttl">Khác biệt so với đề bài</h2></div></div>
-    <table class="tbl" style="font-size:18.5px">
-      <thead><tr><th style="width:200px">Đề bài</th><th style="width:210px">Nhóm dùng</th><th>Lý do</th></tr></thead>
-      <tbody>
-        <tr><td>Next.js 16</td><td>Vite (vẫn React 19, TailwindCSS v4)</td><td>Trang quản trị sau đăng nhập, không cần render phía máy chủ, không cần SEO.</td></tr>
-        <tr><td>MongoDB</td><td>PostgreSQL</td><td>Cần Row-Level Security, khoá dòng và CHECK cho tồn không âm, UNIQUE chặn ghi trùng, số thập phân cho tiền; dữ liệu khác cấu trúc vẫn lưu ở cột JSON.</td></tr>
-        <tr><td>Redis</td><td>Hoãn</td><td>Chưa đo được nhu cầu bộ đệm; việc định giao cho Redis làm được bằng PostgreSQL.</td></tr>
-        <tr><td>WebSocket hoặc SSE</td><td>Chỉ SSE</td><td>Thông báo đi một chiều; SSE chạy trên HTTP thường, trình duyệt tự nối lại.</td></tr>
-        <tr><td>Cypress</td><td>Playwright</td><td>Chạy song song có sẵn; bộ Cypress mất 55 phút trên CI (đo 28/10/2026).</td></tr>
-        <tr><td>Git Flow</td><td>Pull Request vào thẳng nhánh chính</td><td>Mỗi PR nhỏ đều qua CI; nhánh trung gian thêm bước gộp mà không thêm bước kiểm. Bỏ từ 29/10/2026.</td></tr>
-        <tr><td>Admin, Sale, Khách hàng</td><td>CEO, Admin, Sale, Nhân viên kho</td><td>Khách mua trên sàn, không đăng nhập; CEO cần quyền xem lãi và duyệt; việc kho do Nhân viên kho làm.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <aside class="notes">
-Bảy chỗ nhóm làm khác đề bài, mỗi chỗ có lý do. Quan trọng nhất là đổi MongoDB sang PostgreSQL: các điểm mạnh như không bán trùng và cô lập công ty dựa trên khoá dòng, ràng buộc và Row-Level Security của PostgreSQL.
-  </aside>
-</section>
-
-<!-- ============ 10a. KẾT QUẢ: MỤC TIÊU ============ -->
-<section data-title="Kết quả: mục tiêu">
-  <div class="pg">
-    <div class="hd"><span class="tag">Kết quả</span><div><h2 class="ttl">Đối chiếu bảy mục tiêu</h2><div class="sub">Số liệu ngày 02/12/2026</div></div></div>
-    <table class="tbl" style="font-size:18.5px">
-      <thead><tr><th style="width:290px">Mục tiêu</th><th>Kết quả</th><th style="width:150px">Mức</th></tr></thead>
-      <tbody>
-        <tr><td>1 · Nhiều công ty, dữ liệu tách riêng</td><td>Cô lập ép ở cơ sở dữ liệu; các ca cô lập đều đạt, chưa phủ mọi API nhận mã bản ghi</td><td><span class="lv part">Một phần</span></td></tr>
-        <tr><td>2 · Chuỗi nghiệp vụ trên sàn</td><td>Đủ từ đề nghị nhập tới đối soát; TikTok chia lại kiện còn làm; 7 luồng chưa chạy trọn bằng tay trên staging</td><td><span class="lv part">Một phần</span></td></tr>
-        <tr><td>3 · Phân tích và đặc tả</td><td>105 story, 29 use case; trạng thái, DFD, ERD, OpenAPI, bộ giao diện dùng chung</td><td><span class="lv ok">Đạt</span></td></tr>
-        <tr><td>4 · Nền tảng kỹ thuật</td><td>Module 4 lớp, lỗi tập trung, Zod; Vite thay Next.js</td><td><span class="lv chg">Đạt, có thay đổi</span></td></tr>
-        <tr><td>5 · Phân hệ nghiệp vụ</td><td>JWT, Google, RBAC; tồn, ngưỡng, phiếu có duyệt; kiện; thu chi, đối soát, xuất Excel theo mẫu MISA</td><td><span class="lv ok">Đạt</span></td></tr>
-        <tr><td>6 · Thời gian thực</td><td>SSE chạy trên staging; độ trễ chưa đo</td><td><span class="lv ok">Đạt, chưa đo</span></td></tr>
-        <tr><td>7 · Chất lượng và vận hành</td><td>5814 test, hộp đen 115/115, k3s HTTPS, giám sát; hiệu năng chưa đo</td><td><span class="lv part">Một phần</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <aside class="notes">
-Đối chiếu bảy mục tiêu. Đặc tả, nền tảng kỹ thuật và các phân hệ nghiệp vụ đã đạt. Ba mục tiêu đạt một phần. Chức năng của trọn vòng đời đã có; phần còn thiếu nằm ở kiểm chứng: chạy trọn bảy luồng trên sàn thật, phủ ca cô lập ra mọi API, đo hiệu năng.
   </aside>
 </section>
 
@@ -678,12 +634,11 @@ Hệ thống đang chạy thật trên cloud: k3s có HTTPS, tự triển khai k
   </aside>
 </section>
 
-<!-- ============ 11. KẾ HOẠCH ============ -->
-<section data-title="Kế hoạch">
+<!-- ============ 11a. KẾ HOẠCH: HOÀN THIỆN ============ -->
+<section data-title="Kế hoạch: hoàn thiện">
   <div class="pg">
-    <div class="hd"><span class="tag">Kế hoạch</span><div><h2 class="ttl">Hướng phát triển</h2><div class="sub">Người làm và tuần là đề xuất, nhóm duyệt lại</div></div></div>
-    <div style="font:700 16px var(--mono);text-transform:uppercase;margin-bottom:6px">Hoàn thiện phạm vi đã đặt · 12 tuần</div>
-    <div class="paper gantt-tight" style="padding:4px 16px">
+    <div class="hd"><span class="tag">Kế hoạch</span><div><h2 class="ttl">Hoàn thiện phạm vi đã đặt · 12 tuần</h2><div class="sub">Người làm và tuần là đề xuất, nhóm duyệt lại</div></div></div>
+    <div class="paper" style="padding:6px 18px">
       <div class="g-head"><div>Việc</div><div>Người làm</div><div class="g-weeks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div>
       <div class="g-row"><div>Chạy trọn 7 luồng trên staging với shop thử</div><div class="who">Thành, Bình</div><div class="g-track"><span class="g-bar" style="left:0;width:25%">T1–3</span></div></div>
       <div class="g-row"><div>TikTok Shop chia lại kiện sau khi đã lấy đơn</div><div class="who">Thành</div><div class="g-track"><span class="g-bar" style="left:8.33%;width:25%">T2–4</span></div></div>
@@ -693,18 +648,26 @@ Hệ thống đang chạy thật trên cloud: k3s có HTTPS, tự triển khai k
       <div class="g-row"><div>Đo cảnh báo, xoá pod, đổi phiên bản, hiệu năng</div><div class="who">Thành, Bình</div><div class="g-track"><span class="g-bar" style="left:50%;width:25%">T7–9</span></div></div>
       <div class="g-row" style="border-bottom:0"><div>Redis: bộ đệm, giới hạn tần suất gọi sàn</div><div class="who">Khang</div><div class="g-track"><span class="g-bar" style="left:66.6%;width:25%">T9–11</span></div></div>
     </div>
-    <div style="font:700 16px var(--mono);text-transform:uppercase;margin:16px 0 6px">Giai đoạn tiếp theo</div>
-    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px">
-      <div class="box">Thanh toán qua cổng<small>VNPay, MoMo, ZaloPay, VietQR</small></div>
-      <div class="box">Trợ lý AI tư vấn<small>gợi ý nhập, giải thích lãi lỗ</small></div>
-      <div class="box">Thêm sàn<small>sàn đẩy đơn thay cho kéo 5 phút</small></div>
-      <div class="box">Hộp thư chung<small>đơn ngoài sàn, COD</small></div>
-      <div class="box">Mở rộng kho, tiền<small>nhiều kho, lô, hoá đơn điện tử</small></div>
+  </div>
+  <aside class="notes">
+Kế hoạch chia hai phần. Mười hai tuần đầu hoàn thiện phạm vi đã đặt: Thành và Bình chạy trọn bảy luồng trên staging với shop thử; Bình và Khang sửa E2E và phủ ca cô lập công ty; Thành xử lý TikTok chia lại kiện; sau đó đo hiệu năng và đưa Redis vào.
+  </aside>
+</section>
+
+<!-- ============ 11b. KẾ HOẠCH: GIAI ĐOẠN TIẾP THEO ============ -->
+<section data-title="Kế hoạch: giai đoạn tiếp theo">
+  <div class="pg">
+    <div class="hd"><span class="tag">Kế hoạch</span><div><h2 class="ttl">Giai đoạn tiếp theo</h2></div></div>
+    <div class="grid" style="grid-template-columns:1fr;gap:14px">
+      <div class="card fragment" style="display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;padding:16px 22px"><h3 style="margin:0">Thanh toán qua cổng</h3><p style="margin:0">VNPay, MoMo, ZaloPay, VietQR. Sale gửi mã QR hoặc link cho đơn ngoài sàn; khách trả tiền thì hệ thống ghi chứng từ thu.</p></div>
+      <div class="card fragment" style="display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;padding:16px 22px"><h3 style="margin:0">Trợ lý AI tư vấn</h3><p style="margin:0">Gợi ý nhập theo tốc độ bán, giải thích lãi lỗ từng đơn. Chỉ trả lời trong quyền của người hỏi; CEO bật, tắt.</p></div>
+      <div class="card fragment" style="display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;padding:16px 22px"><h3 style="margin:0">Thêm sàn</h3><p style="margin:0">Thêm sàn khi được cấp API. Đủ chứng chỉ của Lazada thì nhận đơn sàn đẩy tới, thay cho lấy đơn 5 phút một lần.</p></div>
+      <div class="card fragment" style="display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;padding:16px 22px"><h3 style="margin:0">Hộp thư chung</h3><p style="margin:0">Gom tin nhắn khách từ các sàn và mạng xã hội; tạo đơn ngay từ hội thoại, giao và thu tiền khi giao.</p></div>
+      <div class="card fragment" style="display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;padding:16px 22px"><h3 style="margin:0">Mở rộng kho và tiền</h3><p style="margin:0">Nhiều kho, chuyển kho; lô và hạn dùng; combo trừ tồn theo thành phần; hoá đơn điện tử.</p></div>
     </div>
   </div>
   <aside class="notes">
-Kế hoạch tiếp theo chia hai nhóm. Mười hai tuần đầu hoàn thiện phạm vi đã đặt: Thành và Bình chạy trọn bảy luồng trên staging với shop thử; Bình và Khang sửa E2E và phủ ca cô lập công ty; Thành xử lý TikTok chia lại kiện; sau đó đo hiệu năng và đưa Redis vào.
-Giai đoạn sau là thanh toán qua cổng, trợ lý AI gợi ý nhập theo tốc độ bán, thêm sàn, hộp thư chung và mở rộng kho.
+Giai đoạn tiếp theo có năm hướng: thanh toán qua cổng cho đơn ngoài sàn; trợ lý AI gợi ý nhập theo tốc độ bán và giải thích lãi lỗ, chỉ trả lời trong quyền của người hỏi; thêm sàn và chuyển sang nhận đơn do sàn đẩy tới; hộp thư chung để tạo đơn từ hội thoại; và mở rộng kho với nhiều kho, lô, hạn dùng, hoá đơn điện tử.
   </aside>
 </section>
 

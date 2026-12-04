@@ -4,7 +4,7 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 - 10 phút nói, 10 phút demo, 5 phút hỏi. Thời lượng từng slide sẽ cắt sau khi tập.
 - Số liệu theo báo cáo main 9b58a69 (02/12/2026). Bảng tồn ở góc các slide hành trình là số ví dụ.
-- Phụ lục kỹ thuật (nhãn viền xanh) nằm sau slide Năm chặng, trước Kết quả: thiếu giờ thì lướt, để thầy xem sau.
+- Phụ lục kỹ thuật (nhãn viền xanh) nằm sau slide Tóm tắt năm chặng, trước Kết quả: thiếu giờ thì lướt, để thầy xem sau.
 - Ở các slide hành trình, mỗi lần bấm hiện một khung đỏ trên diagram và một câu ở dải đáy; bấm vào diagram để phóng to biểu đồ gốc, Esc để đóng.
 
 ## Phần A. Thuyết trình (10 phút)
@@ -67,7 +67,7 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 **Slide 9. Mục tiêu**
 
-> Đề tài có bảy mục tiêu, theo mục 1.2 của báo cáo: nhiều công ty dùng chung; trọn chuỗi nghiệp vụ bán lẻ trên sàn, chia tám epic; khảo sát và đặc tả; nền tảng kỹ thuật; các phân hệ nghiệp vụ đề bài nêu; thông báo thời gian thực; và chất lượng, vận hành. Cuối bài nhóm sẽ đối chiếu lại từng mục tiêu.
+> Đề tài có bảy mục tiêu, theo mục 1.2 của báo cáo: nhiều công ty dùng chung; trọn chuỗi nghiệp vụ bán lẻ trên sàn, chia tám epic; khảo sát và đặc tả; nền tảng kỹ thuật; các phân hệ nghiệp vụ đề bài nêu; thông báo thời gian thực; và chất lượng, vận hành.
 
 **Slide 10. Phạm vi**
 
@@ -137,17 +137,9 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 > Sáu khó khăn còn lại. KT-11 gắn với chặng hai: tồn đổi thì phải báo lên sàn, nên tin cần gửi được ghi cùng giao dịch với thay đổi rồi mới gửi đi. KT-12 nhóm nói thẳng là chưa làm: bản hiện tại đọc thẳng cơ sở dữ liệu, Redis để giai đoạn sau.
 
-**Slide 21. Khác đề bài**
-
-> Bảy chỗ nhóm làm khác đề bài, mỗi chỗ có lý do. Quan trọng nhất là đổi MongoDB sang PostgreSQL: các điểm mạnh như không bán trùng và cô lập công ty dựa trên khoá dòng, ràng buộc và Row-Level Security của PostgreSQL.
-
 ### Kết quả
 
-**Slide 22. Kết quả: mục tiêu**
-
-> Đối chiếu bảy mục tiêu. Đặc tả, nền tảng kỹ thuật và các phân hệ nghiệp vụ đã đạt. Ba mục tiêu đạt một phần. Chức năng của trọn vòng đời đã có; phần còn thiếu nằm ở kiểm chứng: chạy trọn bảy luồng trên sàn thật, phủ ca cô lập ra mọi API, đo hiệu năng.
-
-**Slide 23. Kết quả: kiểm thử**
+**Slide 21. Kết quả: kiểm thử**
 
 > 5814 test unit và integration đạt. 115 trên 115 test hộp đen đạt cả trên CI và trên staging. E2E chạy mỗi đêm trên staging với backend thật, lượt gần nhất đạt 32 ca, hỏng 6.
 >
@@ -155,21 +147,23 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 >
 > Nhóm nói thẳng phần chưa đạt: hiệu năng, cảnh báo và đổi phiên bản chưa đo; bảy luồng chưa chạy trọn bằng tay; sáu ca E2E đang hỏng.
 
-**Slide 24. Kết quả: triển khai**
+**Slide 22. Kết quả: triển khai**
 
 > Hệ thống đang chạy thật trên cloud: k3s có HTTPS, tự triển khai khi gộp vào main, có giám sát trong cụm. Phần demo lát nữa chạy đúng trên môi trường này.
 
 ### Kế hoạch
 
-**Slide 25. Kế hoạch**
+**Slide 23. Kế hoạch: hoàn thiện**
 
-> Kế hoạch tiếp theo chia hai nhóm. Mười hai tuần đầu hoàn thiện phạm vi đã đặt: Thành và Bình chạy trọn bảy luồng trên staging với shop thử; Bình và Khang sửa E2E và phủ ca cô lập công ty; Thành xử lý TikTok chia lại kiện; sau đó đo hiệu năng và đưa Redis vào.
->
-> Giai đoạn sau là thanh toán qua cổng, trợ lý AI gợi ý nhập theo tốc độ bán, thêm sàn, hộp thư chung và mở rộng kho.
+> Kế hoạch chia hai phần. Mười hai tuần đầu hoàn thiện phạm vi đã đặt: Thành và Bình chạy trọn bảy luồng trên staging với shop thử; Bình và Khang sửa E2E và phủ ca cô lập công ty; Thành xử lý TikTok chia lại kiện; sau đó đo hiệu năng và đưa Redis vào.
+
+**Slide 24. Kế hoạch: giai đoạn tiếp theo**
+
+> Giai đoạn tiếp theo có năm hướng: thanh toán qua cổng cho đơn ngoài sàn; trợ lý AI gợi ý nhập theo tốc độ bán và giải thích lãi lỗ, chỉ trả lời trong quyền của người hỏi; thêm sàn và chuyển sang nhận đơn do sàn đẩy tới; hộp thư chung để tạo đơn từ hội thoại; và mở rộng kho với nhiều kho, lô, hạn dùng, hoá đơn điện tử.
 
 ### Chuyển sang demo
 
-**Slide 26. Demo**
+**Slide 25. Demo**
 
 > Chiếc áo đã đi qua năm chặng. Bây giờ mời thầy xem nó chạy thật trên staging; số tồn trong demo là số thật, khác số ví dụ trên slide.
 
@@ -213,9 +207,10 @@ Câu hỏi dễ gặp và ý trả lời ngắn (mỗi câu trả lời không q
 | Đơn về chậm 5 phút có chấp nhận được không? | Lazada chỉ đẩy thông báo tới địa chỉ có chứng chỉ OV/EV, cần đăng ký kinh doanh. Có chứng chỉ thì chuyển sang nhận push. |
 | Sao không có Shopee? | Shopee không cấp quyền API cho tài khoản sinh viên. Thêm sàn chỉ là thêm một adapter. |
 | Kafka và pg-boss khác nhau thế nào, sao dùng cả hai? | Kafka chở sự kiện cho nhiều bên nghe; pg-boss chạy việc có lịch, thử lại, tạo trong cùng giao dịch ghi dữ liệu. |
-| Sao không dùng Prisma, NestJS, XState, WebSocket...? | Mở phần Kỹ thuật (kiến trúc, 12 khó khăn kỹ thuật, khác đề bài). |
+| Sao không dùng Prisma, NestJS, XState, WebSocket...? | Mở phụ lục kỹ thuật (kiến trúc, 12 khó khăn kỹ thuật); các chỗ khác đề bài trả lời theo dòng dưới. |
+| Nhóm làm khác đề bài ở đâu? | Bảy chỗ: Vite thay Next.js (trang quản trị, không cần SEO); PostgreSQL thay MongoDB (Row-Level Security, khoá dòng, CHECK, UNIQUE, số thập phân); hoãn Redis (chưa đo được nhu cầu); chỉ SSE (thông báo một chiều); Playwright thay Cypress (Cypress mất 55 phút trên CI); PR vào thẳng main thay Git Flow (từ 29/10/2026); vai trò CEO, Admin, Sale, Nhân viên kho thay Khách hàng (khách mua trên sàn). |
 | Độ phủ kiểm thử theo story còn thấp? | Trả lời thật: test tập trung ở unit, integration và bảo mật; giai đoạn tới sinh test từ các biểu đồ trạng thái còn lại (slide Kế hoạch). |
-| Giai đoạn tới ai làm gì, bao lâu? | Theo Gantt ở slide Kế hoạch. |
+| Giai đoạn tới ai làm gì, bao lâu? | Theo Gantt ở slide "Hoàn thiện phạm vi đã đặt"; hướng dài hạn ở slide "Giai đoạn tiếp theo". |
 | Tiền tính có sai số không? | Lưu bằng kiểu số thập phân cố định, tính bằng decimal.js, không dùng số thực. |
 | Ba con số ở slide Bối cảnh lấy ở đâu? | 38,5 tỷ USD, tăng 21%: VECOM 2026. Hơn 97% giá trị hàng của 4 sàn lớn: Metric 2025. 55,4% nhà bán bán từ hai kênh: khảo sát của Sapo năm 2023. |
 | Nhận xét về Sapo, Haravan, Nhanh.vn dựa vào đâu? | Trang chính thức của từng hãng, chụp ngày 03/12/2026; bấm ảnh trên slide để xem trang đầy đủ. Dấu — nghĩa là trang không nói, không khẳng định hãng không có. |
