@@ -109,7 +109,6 @@ html,body{background:var(--kraft)}
 .photo{position:relative;margin:0;background:#fff;padding:10px 10px 36px;border:1px solid rgba(0,0,0,.2);box-shadow:var(--sh-lg)}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .photo figcaption{position:absolute;left:12px;right:12px;bottom:8px;font:500 16px/1.3 var(--sans);color:var(--ink-2)}
-.credit{position:absolute;right:16px;bottom:8px;font:400 12px/1.3 var(--mono);color:#4a3c2a}
 
 /* ---------- bìa ---------- */
 .cover .hcmut{width:62px;height:62px;object-fit:contain}

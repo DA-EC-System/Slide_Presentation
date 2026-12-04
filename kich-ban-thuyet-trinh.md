@@ -217,6 +217,9 @@ Câu hỏi dễ gặp và ý trả lời ngắn (mỗi câu trả lời không q
 | Độ phủ kiểm thử theo story còn thấp? | Trả lời thật: test tập trung ở unit, integration và bảo mật; giai đoạn tới sinh test từ các biểu đồ trạng thái còn lại (slide Kế hoạch). |
 | Giai đoạn tới ai làm gì, bao lâu? | Theo Gantt ở slide Kế hoạch. |
 | Tiền tính có sai số không? | Lưu bằng kiểu số thập phân cố định, tính bằng decimal.js, không dùng số thực. |
+| Ba con số ở slide Bối cảnh lấy ở đâu? | 38,5 tỷ USD, tăng 21%: VECOM 2026. Hơn 97% giá trị hàng của 4 sàn lớn: Metric 2025. 55,4% nhà bán bán từ hai kênh: khảo sát của Sapo năm 2023. |
+| Nhận xét về Sapo, Haravan, Nhanh.vn dựa vào đâu? | Trang chính thức của từng hãng, chụp ngày 03/12/2026; bấm ảnh trên slide để xem trang đầy đủ. Dấu — nghĩa là trang không nói, không khẳng định hãng không có. |
+| Bốn câu hỏi của chủ shop lấy từ đâu? | Phần phân tích người dùng (chương 1) và yêu cầu kiểm soát nội bộ trong báo cáo. Mã use case của từng chặng ghi ở slide "Năm chặng, một chiếc áo". |
 
 ---
 
