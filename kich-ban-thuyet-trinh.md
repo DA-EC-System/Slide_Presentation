@@ -3,7 +3,7 @@
 Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". Nội dung đã chốt nằm ở `chot-noi-dung.md`; deck ở `slide/index.html` (mở bằng trình duyệt, phím S để xem ghi chú người nói). Lời nói dưới đây trùng với ghi chú người nói trong deck.
 
 - 10 phút nói, 10 phút demo, 5 phút hỏi. Thời lượng từng slide sẽ cắt sau khi tập.
-- Số liệu theo báo cáo main 9b58a69 (02/12/2026). Bảng tồn ở góc các slide hành trình là số ví dụ.
+- Số liệu theo báo cáo main 9642110 (03/12/2026). Bảng tồn ở góc các slide hành trình là số ví dụ.
 - Phụ lục kỹ thuật (nhãn viền xanh) nằm sau slide Tóm tắt năm chặng, trước Kết quả: thiếu giờ thì lướt, để thầy xem sau.
 - Ở các slide hành trình, mỗi lần bấm hiện một khung đỏ trên diagram và một câu ở dải đáy; bấm vào diagram để phóng to biểu đồ gốc, Esc để đóng.
 
@@ -149,21 +149,25 @@ Bản viết lại ngày 03/12/2026 theo mạch "theo chân một chiếc áo". 
 
 **Slide 22. Kết quả: triển khai**
 
-> Hệ thống đang chạy thật trên cloud: k3s có HTTPS, tự triển khai khi gộp vào main, có giám sát trong cụm. Phần demo lát nữa chạy đúng trên môi trường này.
+> Hệ thống đang chạy thật trên cloud: K3S có HTTPS, tự triển khai khi gộp vào main, có giám sát trong cụm. Phần demo lát nữa chạy đúng trên môi trường này.
+
+**Slide 23. Kết quả: sơ đồ triển khai**
+
+> Đây là sơ đồ triển khai trên staging. Người dùng vào bằng HTTPS qua Caddy; Caddy chia ra FE, api và realtime. api và worker đọc ghi PostgreSQL ngoài cụm; worker gọi API sàn, gửi thư và phát sự kiện lên Kafka để realtime đẩy thông báo. Prometheus thu số liệu, Grafana hiển thị. Khi gộp vào main, GitHub Actions build image lên GHCR rồi SSH vào cụm để đổi image.
 
 ### Kế hoạch
 
-**Slide 23. Kế hoạch: hoàn thiện**
+**Slide 24. Kế hoạch: hoàn thiện**
 
 > Kế hoạch chia hai phần. Mười hai tuần đầu hoàn thiện phạm vi đã đặt: Thành và Bình chạy trọn bảy luồng trên staging với shop thử; Bình và Khang sửa E2E và phủ ca cô lập công ty; Thành xử lý TikTok chia lại kiện; sau đó đo hiệu năng và đưa Redis vào.
 
-**Slide 24. Kế hoạch: giai đoạn tiếp theo**
+**Slide 25. Kế hoạch: giai đoạn tiếp theo**
 
 > Giai đoạn tiếp theo có năm hướng: thanh toán qua cổng cho đơn ngoài sàn; trợ lý AI gợi ý nhập theo tốc độ bán và giải thích lãi lỗ, chỉ trả lời trong quyền của người hỏi; thêm sàn và chuyển sang nhận đơn do sàn đẩy tới; hộp thư chung để tạo đơn từ hội thoại; và mở rộng kho với nhiều kho, lô, hạn dùng, hoá đơn điện tử.
 
 ### Chuyển sang demo
 
-**Slide 25. Demo**
+**Slide 26. Demo**
 
 > Chiếc áo đã đi qua năm chặng. Bây giờ mời thầy xem nó chạy thật trên staging; số tồn trong demo là số thật, khác số ví dụ trên slide.
 

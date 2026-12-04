@@ -156,3 +156,9 @@ Phần phụ: kiến trúc, 4 khó khăn kỹ thuật, chỗ khác đề bài, c
 - Khớp: bìa (MSSV, GVHD), 3 con số thị trường, 7 mục tiêu, phạm vi, mọi mã và tên UC trên slide, các hành vi ở 5 chặng (duyệt khác người lập, 5 phút lấy đơn, 15 phút đối chiếu, chặn giá dưới lãi tối thiểu, giữ hàng kể cả khi khách chưa trả tiền, quét đủ món, giá vốn chốt lúc bàn giao, khoá chờ duyệt, thẻ kho trỏ về phiếu, ngưỡng và hạn mức lệch), 6 làn vòng đời, 8 epic / 29 UC / 105 story, 12 KT, bảng khác đề bài, đối chiếu mục tiêu, số test, hướng phát triển.
 - Đã sửa cho khớp: con số >97% (Shopee và TikTok Shop trong 4 sàn lớn nhất, theo giá trị hàng bán) và 38,5 tỷ USD (năm 2025, tăng 21%); công thức có thể bán thêm "Khoá chờ duyệt"; ô CI (kiểm kiểu, lint, luật phụ thuộc, unit, hộp đen) và bước triển khai (migration, blue-green); chặng 2 ghi rõ đối chiếu 15 phút.
 - Không build được PDF trên máy: thiếu gói vntex của TeX Live; đối chiếu trực tiếp trên mã nguồn .tex.
+
+### Đối chiếu lại với báo cáo main 9642110 (04/12/2026)
+
+- Từ 9b58a69 có 5 commit, chỉ đổi cách viết story: "kịch bản Cho / Khi / Thì" thành "tiêu chí chấp nhận" (tối đa 3 tiêu chí mỗi story), bỏ các file story cũ.
+- Số liệu không đổi: 8 epic, 29 UC, 105 story; 5814 test; hộp đen 115/115; 313 ca, 146 ca có test tự động; mục Hướng phát triển giữ nguyên ý.
+- Slide không dùng chữ "kịch bản" cho story nên không phải sửa; slide "Giai đoạn tiếp theo" đã lấy theo bản này.

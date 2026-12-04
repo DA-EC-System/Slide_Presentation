@@ -15,7 +15,7 @@ Bộ slide HTML cho buổi bảo vệ đồ án chuyên ngành "Phát triển H�
 
 ## 2. Trạng thái hiện tại
 
-Deck đã xong, 25 slide, commit mới nhất là `e29d538` (03/12/2026). Các mốc đã làm:
+Deck đã xong, 26 slide, commit mới nhất là `e29d538` (03/12/2026). Các mốc đã làm:
 
 1. `389190f`: dựng lại toàn bộ deck theo mạch chiếc áo, xoá bản cũ (`slide-thuyet-trinh.html`, thư mục `pitch/`).
 2. `ab67842`: sửa UI theo `/impeccable critique` (lần đầu 21/32):
@@ -35,7 +35,7 @@ Chưa chạy lại critique sau các lần sửa.
 |---|---|
 | `slide/index.html` | Deck (Reveal.js 5). Mỗi `<section data-title="...">` là một slide; lời nói nằm trong `<aside class="notes">` |
 | `slide/style.css` | Phong cách "Nhãn kho vận"; token màu ở `:root` |
-| `slide/app.js` | Bảng tồn đổi theo bước bấm; đặt làn và khung đánh dấu theo toạ độ; hộp phóng to |
+| `slide/app.js` | Bảng tồn đổi theo bước bấm; đặt làn và khung đánh dấu theo toạ độ; hộp phóng to; chuyển cảnh |
 | `slide/lib/` | reveal.js, notes.js, gsap (chép từ deck tham khảo môn Khởi nghiệp) |
 | `slide/assets/dg/` | Diagram crop từ báo cáo (`c5a`, `c5b`, `c7`, `c8a`, `c8b`, `c9`), bản đầy đủ để phóng to (`full-*.png`), `vong-doi.png`, `trien-khai.png` |
 | `slide/assets/ev/` | Ảnh chụp trang đối thủ ngày 03/12/2026: bản đầy đủ và vùng tô phóng to (`z-*.png`). Đã bỏ ảnh bảng giá |
@@ -68,14 +68,15 @@ Chưa chạy lại critique sau các lần sửa.
 19. Phụ lục kỹ thuật: 12 KT (1/2)
 20. Phụ lục kỹ thuật: 12 KT (2/2)
 21. Kết quả: kiểm thử
-22. Kết quả: triển khai
-23. Kế hoạch: hoàn thiện phạm vi đã đặt (Gantt 12 tuần)
-24. Kế hoạch: giai đoạn tiếp theo
-25. Demo ("It's time for demo")
+22. Kết quả: triển khai (4 thẻ có logo)
+23. Kết quả: sơ đồ triển khai (vẽ bằng HTML, logo từ Simple Icons trong `slide/assets/logo/`)
+24. Kế hoạch: hoàn thiện phạm vi đã đặt (Gantt 12 tuần)
+25. Kế hoạch: giai đoạn tiếp theo
+26. Demo ("It's time for demo")
 
 ## 5. Nguồn sự thật
 
-- **Báo cáo:** repo `DA-EC-System/Report`, nhánh `main`, commit `9b58a69` (03/12/2026; 8 epic, 29 UC, 105 story).
+- **Báo cáo:** repo `DA-EC-System/Report`, nhánh `main`, commit `9642110` (03/12/2026; 8 epic, 29 UC, 105 story).
   - Tải bằng `gh api repos/DA-EC-System/Report/tarball/main`.
   - Đặc tả UC ở `sections/phu-luc/uc/*.tex`, story ở `sections/us/*.tex`, diagram ở `assets/`.
   - **Không dùng thư mục `../Report` dưới máy**: bản 22/10, mã UC cũ.
@@ -88,12 +89,13 @@ Chưa chạy lại critique sau các lần sửa.
 
 - **Xem thử:** mở `slide/index.html` bằng trình duyệt. Phím S mở ghi chú người nói. Hash `#/n` nhảy tới slide n+1.
 - **Bảng tồn:** đặt `data-init="a,b,c"` trên `.stock`. Phần tử nào có `data-stock="a,b,c"` và đang hiện (fragment) sẽ đổi số trên bảng.
+- **Chuyển cảnh:** sang phần mới (chữ trước dấu `·` trong `.tag` đổi, hoặc vào/ra bìa, Demo) thì rèm mực `.wipe` quét ngang mang tên phần, đi lùi thì ngược chiều; cùng phần thì tiêu đề và các khối nội dung nổi lên lần lượt. Không đụng phần tử `.fragment`. Tắt khi máy bật giảm chuyển động, khi in PDF và trong cửa sổ ghi chú.
 - **Bước bấm:** dùng `data-f="1..n"`; `app.js` đổi thành `data-fragment-index`. Khung đỏ, câu ở dải đáy và chú thích cùng một `data-f` thì hiện cùng lúc.
 - **Diagram crop:** `<figure class="dg" data-crop="x,y,w,h" data-lanes="Tên:x0:x1|...">`. Khung đánh dấu `<span class="pin" data-box="x,y,w,h">`. Mọi toạ độ là **pixel trên ảnh PNG gốc của báo cáo**; `app.js` tự quy ra phần trăm.
 - **Lấy toạ độ nút:** đọc file `.drawio` cùng tên trong báo cáo. Ảnh PNG xuất ở tỉ lệ khoảng 2 (`hang-quay-ve` khoảng 1,9), lề khoảng 20px. Toạ độ PNG = (x − minX) × tỉ lệ + lề. Chữ gốc trong PNG khoảng 24px, nên muốn chữ chiếu ≥16px thì thu nhỏ không quá khoảng 0,67 lần.
 - **Crop ảnh:** máy không có PIL hay ImageMagick. Đã dùng playwright-core với chromium cache ở `~/.cache/ms-playwright/chromium-1194/chrome-linux/chrome`: mở ảnh, chụp màn hình có `clip`. Các script cũ ở scratchpad của phiên trước **đã mất**, cần viết lại nếu cần.
 - **Sinh lại kịch bản:** đọc mọi `<aside class="notes">` trong deck, ghi đè phần "## Phần A" của `kich-ban-thuyet-trinh.md`, giữ nguyên từ "## Phần B" trở đi. File dùng CRLF, nên đọc và ghi bằng `newline=''`.
-- **Kiểm tra trước khi push:** render cả 25 slide; không lỗi JS; không phần tử nào tràn khỏi khung 1280×720.
+- **Kiểm tra trước khi push:** render cả 26 slide; không lỗi JS; không phần tử nào tràn khỏi khung 1280×720.
 - **Detector:** `/home/khoa/.claude/skills/impeccable/scripts/impeccable detect --json slide/index.html`. Còn 2 phát hiện chấp nhận được: ảnh rỗng trong `dialog#zoom` và mã vạch kẻ sọc.
 
 ## 7. Quy ước git
@@ -126,12 +128,12 @@ Chưa chạy lại critique sau các lần sửa.
 
 1. **Build PDF báo cáo:** chưa build được vì máy thiếu gói `vntex`. Cách sửa: người dùng chạy `! sudo apt install texlive-lang-other`, rồi build bằng `latexmk -pdf main.tex`.
 2. **Chạy lại `/impeccable critique`** để xem điểm sau khi sửa (lần đầu 21/32).
-3. **Dải tem trên slide 25:** mình thêm dải 5 tem chặng và câu tiếng Việt quanh dòng "It's time for demo". Người dùng chưa xác nhận giữ.
-4. **Kế hoạch (slide 23):** người làm và số tuần là đề xuất ghép từ kế hoạch cũ, cả nhóm phải duyệt.
+3. **Dải tem trên slide 26:** mình thêm dải 5 tem chặng và câu tiếng Việt quanh dòng "It's time for demo". Người dùng chưa xác nhận giữ.
+4. **Kế hoạch (slide 24):** người làm và số tuần là đề xuất ghép từ kế hoạch cũ, cả nhóm phải duyệt.
 5. **Chuẩn bị demo** (từ kịch bản cũ, chưa ai xác nhận đã làm):
    - mượn lại tài khoản seller Lazada thử và lấy token mới;
    - sửa workflow "Reset staging" để dựng lại dữ liệu demo sạch;
    - quay video dự phòng;
    - phân công người nói và người thao tác.
-6. **Thời lượng:** tập bấm giờ và cắt lời nói. 25 slide trong 10 phút là khoảng 24 giây mỗi slide; phụ lục kỹ thuật có thể lướt.
-7. **Theo dõi báo cáo:** nếu Report có commit mới hơn `9b58a69`, tải lại và đối chiếu với slide như lần trước. Danh sách đã khớp ghi ở cuối `chot-noi-dung.md`.
+6. **Thời lượng:** tập bấm giờ và cắt lời nói. 26 slide trong 10 phút là khoảng 23 giây mỗi slide; phụ lục kỹ thuật có thể lướt.
+7. **Theo dõi báo cáo:** nếu Report có commit mới hơn `9642110`, tải lại và đối chiếu với slide như lần trước. Danh sách đã khớp ghi ở cuối `chot-noi-dung.md`.
