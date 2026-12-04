@@ -43,7 +43,6 @@ Chưa chạy lại critique sau các lần sửa.
 | `kich-ban-thuyet-trinh.md` | Kịch bản. Phần A được **sinh lại từ notes trong deck** (xem mục 6); phần B (demo) và C (hỏi đáp) viết tay |
 | `chot-noi-dung.md` | Nhật ký quyết định nội dung |
 | `kich-ban-demo-staging.html` | Kịch bản demo chi tiết (bản 20/11, chưa sửa) |
-| `PRODUCT.md`, `brief-*.md` | Tài liệu cũ, **đã lỗi thời** (vẫn ghi 12 slide, một file HTML). Chưa sửa |
 | `.impeccable/critique/` | Bản lưu kết quả critique (không commit) |
 
 ## 4. Danh sách slide (số theo thứ tự trong deck, hash `#/n` = số − 1)
@@ -104,7 +103,7 @@ Chưa chạy lại critique sau các lần sửa.
 - **Push:** người dùng đã yêu cầu push thẳng lên `main` khi làm xong (để GitHub Pages cập nhật).
 - **Commit message:** tiếng Việt, kết thúc bằng các dòng attribution theo hướng dẫn của harness.
 - **File không commit:**
-  - `PRODUCT.md`, ba file `brief-*.md` và `kich-ban-demo-staging.html` đang hiện là đã sửa, nhưng chỉ khác ký tự xuống dòng (CRLF/LF).
+  - `kich-ban-demo-staging.html` đang hiện là đã sửa, nhưng chỉ khác ký tự xuống dòng (CRLF/LF).
   - `.impeccable/` (bản lưu critique).
 
 ## 8. Sở thích và quy tắc của người dùng
@@ -130,11 +129,10 @@ Chưa chạy lại critique sau các lần sửa.
 2. **Chạy lại `/impeccable critique`** để xem điểm sau khi sửa (lần đầu 21/32).
 3. **Dải tem trên slide 26:** mình thêm dải 5 tem chặng và câu tiếng Việt quanh dòng "It's time for demo". Người dùng chưa xác nhận giữ.
 4. **Kế hoạch (slide 25):** người làm và số tuần là đề xuất ghép từ kế hoạch cũ, cả nhóm phải duyệt.
-5. **`PRODUCT.md` và các file `brief-*.md` đã lỗi thời.** Chỉ sửa khi người dùng yêu cầu.
-6. **Chuẩn bị demo** (từ kịch bản cũ, chưa ai xác nhận đã làm):
+5. **Chuẩn bị demo** (từ kịch bản cũ, chưa ai xác nhận đã làm):
    - mượn lại tài khoản seller Lazada thử và lấy token mới;
    - sửa workflow "Reset staging" để dựng lại dữ liệu demo sạch;
    - quay video dự phòng;
    - phân công người nói và người thao tác.
-7. **Thời lượng:** tập bấm giờ và cắt lời nói. 26 slide trong 10 phút là khoảng 23 giây mỗi slide; phụ lục kỹ thuật có thể lướt.
-8. **Theo dõi báo cáo:** nếu Report có commit mới hơn `9b58a69`, tải lại và đối chiếu với slide như lần trước. Danh sách đã khớp ghi ở cuối `chot-noi-dung.md`.
+6. **Thời lượng:** tập bấm giờ và cắt lời nói. 26 slide trong 10 phút là khoảng 23 giây mỗi slide; phụ lục kỹ thuật có thể lướt.
+7. **Theo dõi báo cáo:** nếu Report có commit mới hơn `9b58a69`, tải lại và đối chiếu với slide như lần trước. Danh sách đã khớp ghi ở cuối `chot-noi-dung.md`.
