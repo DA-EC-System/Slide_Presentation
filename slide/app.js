@@ -32,7 +32,7 @@ Reveal.initialize({
 
 // ---- chuyển cảnh: sang phần mới thì rèm mực quét ngang mang tên phần; cùng phần thì nội dung nổi lên lần lượt ----
 const quietMotion = reduceMotion || /print-pdf|receiver/.test(location.search) || !window.gsap;
-const chapterOf = s => s.classList.contains('cover') ? 'Mở đầu' : s.classList.contains('demo') ? 'Demo'
+const chapterOf = s => s.classList.contains('cover') ? 'Mở đầu' : s.matches('.demo, .thanks') ? 'Demo'
   : ((s.querySelector('.hd .tag') || {}).textContent || '').split('·')[0].trim();
 let wipe = null, motion = null;
 if (!quietMotion) {
@@ -46,7 +46,7 @@ function riseTargets(slide) {
   const head = [...pg.querySelectorAll(':scope > .hd > .tag, :scope > .hd .ttl, :scope > .hd .sub')];
   let body = [...pg.children].filter(e => !e.matches('.hd, aside'));
   if (body.length === 1 && body[0].children.length > 1 && body[0].children.length <= 8) body = [...body[0].children];
-  if (slide.matches('.cover, .demo')) body = [...pg.children].flatMap(e => e.querySelector('h1, h2') ? [...e.children] : [e]);
+  if (slide.matches('.cover, .demo, .thanks')) body = [...pg.children].flatMap(e => e.querySelector('h1, h2') ? [...e.children] : [e]);
   const ok = e => !e.matches('.fragment, .wipe') && !/transform/.test(e.getAttribute('style') || '');
   return [head.filter(ok), body.filter(ok)];
 }
@@ -99,6 +99,31 @@ Reveal.on('slidechanged', e => {
   stampIn(e.currentSlide, e.previousSlide && chapterOf(e.previousSlide) !== chapterOf(e.currentSlide) ? .7 : 0);
 });
 Reveal.on('overviewshown', settle);
+
+// ---- slide cảm ơn: áo bật ra khỏi hộp, pháo giấy bắn từ ống, rồi áo nhún nhẹ; rời slide là dừng ----
+let bob = null;
+function party(slide) {
+  if (bob) { bob.kill(); bob = null; }
+  if (quietMotion || !slide.classList.contains('thanks')) return;
+  const sc = slide.querySelector('.thx-scene'), cf = sc.querySelector('.thx-cf'), shirt = sc.querySelector('.thx-shirt');
+  cf.textContent = '';
+  const cols = ['#a42a18', '#245a2f', '#1f4677', '#f2b134', '#fbf6ea', '#221d17'], r = (a, b) => a + Math.random() * (b - a);
+  const tl = gsap.timeline({ delay: .35 });
+  tl.from(shirt, { y: 150, scale: .6, duration: .8, ease: 'back.out(1.7)' }, 0)
+    .from(sc.querySelectorAll('.thx-spark, .thx-ball, .thx-heart'), { scale: 0, opacity: 0, duration: .5, stagger: .08, ease: 'back.out(2)' }, .25);
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement('i'); c.style.background = cols[i % cols.length];
+    if (i % 3 === 0) c.style.borderRadius = '50%';
+    cf.appendChild(c);
+    const x = r(40, 470), y = r(-470, -160);
+    tl.fromTo(c, { x: 0, y: 0, rotation: 0, opacity: 1 }, { x, y, rotation: r(-540, 540), duration: r(.7, 1), ease: 'power3.out' }, .1 + r(0, .12))
+      .to(c, { y: y + r(380, 560), x: x + r(-40, 40), rotation: '+=' + r(-360, 360), opacity: 0, duration: r(1.3, 1.9), ease: 'power1.in' }, '>');
+  }
+  tl.add(() => { bob = gsap.to(shirt, { y: -10, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }); }, 1.2);
+  motion = tl;
+}
+Reveal.on('slidechanged', e => party(e.currentSlide));
+Reveal.on('ready', e => party(e.currentSlide));
 Reveal.on('fragmentshown', () => updateStock(Reveal.getCurrentSlide(), true));
 Reveal.on('fragmenthidden', () => updateStock(Reveal.getCurrentSlide(), true));
 

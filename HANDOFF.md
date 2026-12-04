@@ -6,7 +6,8 @@ Cập nhật 04/12/2026. Đọc file này trước, rồi đọc `chot-noi-dung.
 
 Bộ slide HTML cho buổi bảo vệ đồ án chuyên ngành "Phát triển Hệ thống Thương mại Điện tử Doanh nghiệp" (sản phẩm Commerio: quản lý bán hàng đa sàn Lazada, TikTok Shop cho doanh nghiệp bán lẻ).
 
-- **Hình thức buổi bảo vệ:** 10 phút nói, 10 phút demo trên staging, 5 phút hỏi đáp.
+- **Hình thức buổi bảo vệ:** 15 phút nói, 5 phút demo trên staging, 5 phút hỏi đáp (đổi từ 10/10/5 ngày 04/12/2026).
+- **Người nói:** Khoa slide 1–7; Bình 8–11 và 24–26, nói demo; Thành 12–17, thao tác demo; Khang 18–23 (kỹ thuật, kết quả). Mốc giờ từng lượt ở đầu Phần A của `kich-ban-thuyet-trinh.md`.
 - **Người nghe:** hội đồng chấm, xem qua máy chiếu.
 - **Kiểu trình bày:** chào bán sản phẩm. Câu chuyện theo chân **một chiếc áo** qua 5 chặng: vào kho, lên sàn, hai đơn cùng về, đóng gói và hàng hoàn, tiền về.
 - **Bốn điểm mạnh phải nổi bật:** không bán trùng; kiểm soát nội bộ (người duyệt khác người lập, phiếu kho, thẻ kho); biết lãi thật từng đơn; nhiều công ty dùng chung.
@@ -134,6 +135,6 @@ Chưa chạy lại critique sau các lần sửa.
    - mượn lại tài khoản seller Lazada thử và lấy token mới;
    - sửa workflow "Reset staging" để dựng lại dữ liệu demo sạch;
    - quay video dự phòng;
-   - phân công người nói và người thao tác.
-6. **Thời lượng:** tập bấm giờ và cắt lời nói. 26 slide trong 10 phút là khoảng 23 giây mỗi slide; phụ lục kỹ thuật có thể lướt.
+   - làm sẵn các bước chờ của demo 5 phút (Phần B của kịch bản).
+6. **Thời lượng:** lời nói ước khoảng 14:35 cho 15 phút, theo số chữ từng slide. Tập bấm giờ từng lượt rồi chỉnh; phụ lục kỹ thuật không còn lướt vì Khang trình bày.
 7. **Theo dõi báo cáo:** nếu Report có commit mới hơn `9642110`, tải lại và đối chiếu với slide như lần trước. Danh sách đã khớp ghi ở cuối `chot-noi-dung.md`.

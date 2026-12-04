@@ -4,7 +4,7 @@ File này ghi những gì đã chốt qua các vòng hỏi. Đã build ngày 03/
 
 ## Khung chung
 
-- Buổi bảo vệ: 10 phút nói, 10 phút demo, 5 phút hỏi.
+- Buổi bảo vệ: 15 phút nói, 5 phút demo, 5 phút hỏi (đổi ngày 04/12/2026).
 - Kiểu trình bày: chào bán sản phẩm. Lấy điểm mạnh của Commerio nối thành một câu chuyện, dẫn người nghe thấy sản phẩm giải quyết vấn đề người dùng ra sao. Dẫn chứng bằng diagram trong báo cáo. Công nghệ chỉ nhắc ít. Phần sau dồn cho demo.
 - Nhân vật chính: một món hàng (chiếc áo), đi từ lúc nhập tới khi tiền về.
 - Bốn điểm mạnh bắt buộc: không bán trùng; kiểm soát nội bộ; biết lãi thật; nhiều công ty dùng chung.
@@ -162,3 +162,10 @@ Phần phụ: kiến trúc, 4 khó khăn kỹ thuật, chỗ khác đề bài, c
 - Từ 9b58a69 có 5 commit, chỉ đổi cách viết story: "kịch bản Cho / Khi / Thì" thành "tiêu chí chấp nhận" (tối đa 3 tiêu chí mỗi story), bỏ các file story cũ.
 - Số liệu không đổi: 8 epic, 29 UC, 105 story; 5814 test; hộp đen 115/115; 313 ca, 146 ca có test tự động; mục Hướng phát triển giữ nguyên ý.
 - Slide không dùng chữ "kịch bản" cho story nên không phải sửa; slide "Giai đoạn tiếp theo" đã lấy theo bản này.
+
+### Đổi thời lượng: 15 phút nói, 5 phút demo (04/12/2026)
+
+- Slide giữ nguyên. Ghi chú người nói chỉ đổi lời: rút gọn slide Tiền về, viết lại slide Triển khai theo bốn thẻ, bỏ câu "thiếu giờ thì lướt" ở slide Tóm tắt năm chặng, thêm câu chuyển người ở slide 7, 11, 17, 23.
+- Bốn người nói: Khoa 1–7, Bình 8–11 và 24–26, Thành 12–17, Khang 18–23 (phần kỹ thuật, theo yêu cầu). Ước khoảng 14:35.
+- Demo 5 phút: Bình nói, Thành thao tác; bốn đoạn nhập hàng, đơn và kiện, phiếu kho, thẻ kho. Bỏ đoạn nối gian hàng Lazada, làm sẵn trước giờ.
+- Bảng hỏi đáp thêm cột người trả lời; câu kỹ thuật giao Khang.

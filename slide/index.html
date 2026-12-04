@@ -216,6 +216,7 @@ Nhanh.vn mạnh nhất trong ba hãng: nối năm sàn, đối soát cả ba sà
   <aside class="notes">
 Gom lại theo bốn câu hỏi. Các hãng đã giải tốt câu một và hai, phần lớn câu bốn. Cột thứ ba gần như trống: không hãng nào nói về chứng từ kho phải duyệt, người duyệt khác người lập.
 Commerio nối ít sàn hơn, chỉ Lazada và TikTok Shop, nhưng trả lời đủ bốn câu. Đó là điều nhóm muốn chứng minh trong phần còn lại.
+Phần tiếp theo, bạn Bình giới thiệu Commerio.
   </aside>
 </section>
 
@@ -327,6 +328,7 @@ Bây giờ mình theo chân chiếc áo qua năm chặng.
   <aside class="notes">
 Chặng một, áo vào kho. Nhân viên kho lập đề nghị nhập 20 chiếc áo và gửi duyệt. CEO xét, và hệ thống không cho người lập tự duyệt đề nghị của mình; chưa ổn thì CEO trả lại để sửa.
 Hàng tới, kho đếm và lập phiếu nhận, rồi một người khác ghi sổ. Chỉ khi ghi sổ, tồn mới tăng: bảng tồn ở góc lên 20. Không ai gõ tay số tồn.
+Các chặng tiếp theo, bạn Thành trình bày.
   </aside>
 </section>
 
@@ -476,8 +478,9 @@ Có khi khách trả áo về. Kho quét nhận và kiểm từng món. Áo còn
     </div>
   </div>
   <aside class="notes">
-Chặng cuối, tiền về. Lúc bán, Commerio ghi số tiền ước tính theo phí sàn đã cấu hình. Khi sàn quyết toán, hệ thống kéo bảng kê về, ghi số thực nhận và so với số ước tính.
-Hai số này thường lệch nhau, vì sàn có thể trừ một khoản phí hệ thống chưa nhận diện, trừ thuế khác số ước tính, hoặc điều chỉnh muộn. Công ty đặt hai mức. Mức thứ nhất là mức lệch cho phép: trong ví dụ của báo cáo là 1.000 đồng hoặc 1%. Lệch trong mức này, như 500 đồng do làm tròn, thì đơn tự quyết toán, không ai phải xem. Lệch quá mức, như 5.000 đồng, thì đơn chuyển sang Lệch: Admin phải tìm nguyên nhân và chốt kèm lý do. Mức thứ hai là khoản lệch tối đa Admin được tự chốt, ví dụ 50.000 đồng; lệch 80.000 đồng thì CEO phải duyệt trước. Lệch càng lớn, càng nhiều người phải nhìn. Cuối cùng, chủ shop biết lãi thật của từng đơn, sau phí và thuế, chứ không chỉ biết tổng tiền sàn chuyển về.
+Chặng cuối, tiền về. Lúc bán, Commerio ghi số tiền ước tính theo phí sàn. Khi sàn quyết toán, hệ thống kéo bảng kê về và so số thực nhận với số ước tính.
+Lệch trong mức cho phép, ví dụ trong báo cáo là 1.000 đồng hoặc 1%, thì đơn tự quyết toán, không ai phải xem. Lệch quá mức thì đơn chuyển sang Lệch: Admin tìm nguyên nhân và chốt kèm lý do. Lệch vượt mức Admin được tự chốt, ví dụ 80.000 đồng khi mức là 50.000, thì CEO phải duyệt trước.
+Cuối cùng, chủ shop biết lãi thật của từng đơn, sau phí và thuế, chứ không chỉ biết tổng tiền sàn chuyển về.
   </aside>
 </section>
 
@@ -499,7 +502,7 @@ Hai số này thường lệch nhau, vì sàn có thể trừ một khoản phí
   </div>
   <aside class="notes">
 Năm chặng vừa rồi nằm trên một biểu đồ hoạt động trong báo cáo: sáu làn là sáu bên tham gia, từ CEO, Admin, Sale, Nhân viên kho tới hệ thống và sàn. Toàn bộ được đặc tả thành 8 epic, 29 use case và 105 story.
-Phần tiếp theo là phụ lục kỹ thuật; nếu thiếu giờ nhóm em sẽ lướt nhanh, thầy có thể xem lại sau.
+Phần tiếp theo, bạn Khang trình bày kiến trúc và kỹ thuật.
   </aside>
 </section>
 
@@ -626,7 +629,7 @@ Nhóm nói thẳng phần chưa đạt: hiệu năng, cảnh báo và đổi phi
     </div>
   </div>
   <aside class="notes">
-Hệ thống đang chạy thật trên cloud: K3S có HTTPS, tự triển khai khi gộp vào main, có giám sát trong cụm. Phần demo lát nữa chạy đúng trên môi trường này.
+Hệ thống đang chạy thật trên cloud. Caddy nhận HTTPS ở tên miền công khai rồi chia vào cụm K3S. Một image backend chạy thành ba tiến trình, mỗi loại tăng bản sao độc lập. Dữ liệu ở PostgreSQL ngoài cụm, tệp ở Cloudflare R2; giám sát bằng Prometheus, Grafana và Alertmanager. Phần demo lát nữa chạy đúng trên môi trường này.
   </aside>
 </section>
 
@@ -639,6 +642,7 @@ Hệ thống đang chạy thật trên cloud: K3S có HTTPS, tự triển khai k
   </div>
   <aside class="notes">
 Đây là sơ đồ triển khai trên staging. Người dùng vào bằng HTTPS qua Caddy; Caddy chia ra FE, api và realtime. api và worker đọc ghi PostgreSQL ngoài cụm; worker gọi API sàn, gửi thư và phát sự kiện lên Kafka để realtime đẩy thông báo. Prometheus thu số liệu, Grafana hiển thị. Khi gộp vào main, GitHub Actions build image lên GHCR rồi SSH vào cụm để đổi image.
+Phần cuối, bạn Bình trình bày kế hoạch.
   </aside>
 </section>
 
@@ -696,6 +700,35 @@ Giai đoạn tiếp theo có năm hướng: thanh toán qua cổng cho đơn ngo
   </div>
   <aside class="notes">
 Chiếc áo đã đi qua năm chặng. Bây giờ mời thầy xem nó chạy thật trên staging; số tồn trong demo là số thật, khác số ví dụ trên slide.
+  </aside>
+</section>
+
+<!-- ============ 13. CẢM ƠN ============ -->
+<section class="thanks" data-title="Cảm ơn">
+  <div class="pg">
+    <div class="thx-l">
+      <h2>Thanks for<br>watching!</h2>
+      <p class="thx-vi">Cảm ơn thầy và các bạn đã theo chân chiếc áo tới đây.</p>
+      <span class="stamp green hit thx-stamp">Giao thành công</span>
+    </div>
+    <div class="label thx-ask">
+      <img src="assets/fun/clap.svg" alt="" width="56" height="56">
+      <div><b>Mời thầy đặt câu hỏi</b>
+        <div class="people thx-people"><div>Khoa</div><div>Bình</div><div>Thành</div><div>Khang</div></div></div>
+    </div>
+    <div class="thx-scene" aria-hidden="true">
+      <img class="thx-spark" src="assets/fun/sparkles.svg" alt="">
+      <img class="thx-ball" src="assets/fun/confetti.svg" alt="">
+      <img class="thx-heart" src="assets/fun/heart.svg" alt="">
+      <img class="thx-shirt" src="assets/fun/tshirt.svg" alt="">
+      <img class="thx-box" src="assets/fun/package.svg" alt="">
+      <div class="thx-tag"><span>GỬI</span>Hội đồng chấm<span>TỪ</span>Nhóm Commerio</div>
+      <img class="thx-pop" src="assets/fun/popper.svg" alt="">
+      <div class="thx-cf"></div>
+    </div>
+  </div>
+  <aside class="notes">
+Chiếc áo đã về tới tay khách. Nhóm em cảm ơn thầy và các bạn đã lắng nghe, và xin mời thầy đặt câu hỏi.
   </aside>
 </section>
 
