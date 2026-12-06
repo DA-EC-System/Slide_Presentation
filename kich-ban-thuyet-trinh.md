@@ -75,19 +75,19 @@ Mỗi người: Khoa 3:35; Bình 3:20; Thành 4:05; Khang 3:15. Người nói xo
 
 **Slide 8. Commerio là gì** · Bình · 40 giây (từ 3:40)
 
-> Cảm ơn Khoa. Commerio là một chỗ tập trung cho kho, đơn và tiền của mọi sàn. Mỗi điểm mạnh trả lời thẳng một câu hỏi.
+> Cảm ơn Khoa. Commerio là một hub tập trung dữ liệu kho, đơn hàng và tiền khi kết nối nhiều sàn thương mại điện tử với nhau. Commerio có ba điểm chính.
 >
-> Để không bán trùng: đơn về là giữ hàng ngay; số có thể bán bằng tồn kho trừ tạm giữ và phần khoá chờ duyệt, rồi đẩy lên mọi sàn. Mọi đơn gom về một màn hình. Để kiểm soát nội bộ: tồn chỉ đổi qua phiếu, người duyệt khác người lập, thẻ kho ghi từng dòng. Và đối soát từng đơn để biết lãi thật sau phí, thuế.
+> Một, không bán trùng: đơn về từ sàn nào thì hàng được giữ ngay, số còn bán được đẩy lên mọi sàn. Hai, mọi đơn hàng của các sàn được quản lý trên một giao diện. Ba, hệ thống phân quyền giúp kiểm soát nội bộ: tồn chỉ đổi qua phiếu có người duyệt, và đối soát từng đơn để nắm dòng tiền.
 >
-> Thêm nữa, nhiều công ty dùng chung hệ thống nhưng dữ liệu tách riêng hoàn toàn.
+> Bên cạnh đó, một người dùng có thể làm việc với nhiều công ty, và mỗi công ty sở hữu dữ liệu riêng của mình.
 
 **Slide 9. Mục tiêu** · Bình · 25 giây (từ 4:20)
 
-> Đề tài đặt ra bảy mục tiêu chính: xây dựng hệ thống đa công ty tách biệt dữ liệu, bao phủ trọn chuỗi bán lẻ trên sàn qua tám epic; hoàn thiện bộ hồ sơ đặc tả cùng nền tảng kỹ thuật bài bản; triển khai các phân hệ nghiệp vụ, thông báo thời gian thực và đảm bảo kiểm thử, vận hành thực tế.
+> Mục tiêu của đề tài tập trung vào: xây dựng workspace đa công ty; bao phủ trọn chuỗi nghiệp vụ bán lẻ trên sàn, từ nhập hàng tới đối soát tiền; hoàn thiện tài liệu đặc tả kỹ thuật; triển khai phân quyền và thông báo thời gian thực; và đảm bảo kiểm thử, vận hành thực tế.
 
 **Slide 10. Phạm vi** · Bình · 25 giây (từ 4:45)
 
-> Commerio là công cụ nội bộ cho đội ngũ người bán. Khách mua hàng trên sàn và không đăng nhập vào hệ thống, nên nhóm không làm giỏ hàng hay website bán hàng, cũng như các phần ngoài phạm vi như nhiều kho hay hoá đơn điện tử. Phạm vi tập trung trọn vòng đời hàng hoá trên Lazada và TikTok Shop, mỗi công ty một kho.
+> Phạm vi đề tài chỉ tập trung vào người bán. Commerio giải quyết quy trình từ nhập sản phẩm, đẩy sản phẩm lên Lazada và TikTok Shop, tới quản lý đơn hàng, hàng trả và tiền sàn trên một giao diện chung. Giỏ hàng, website bán hàng và thanh toán cho khách hàng nằm ngoài phạm vi, vì khách mua ngay trên sàn.
 >
 > Giờ mình cùng theo chân chiếc áo qua năm chặng.
 
@@ -95,9 +95,11 @@ Mỗi người: Khoa 3:35; Bình 3:20; Thành 4:05; Khang 3:15. Người nói xo
 
 **Slide 11. Áo vào kho** · Bình · 40 giây (từ 5:10)
 
-> Chặng một: áo vào kho. Nhân viên kho lập đề nghị nhập 20 chiếc áo rồi gửi duyệt. CEO xét duyệt, và hệ thống chặn người lập tự duyệt đề nghị của mình; chưa ổn thì CEO trả lại sửa.
+> Tiếp theo là hành trình của một sản phẩm khi vào hệ thống Commerio, bắt đầu với chặng một: vào kho. Giả sử chúng ta nhập chiếc áo.
 >
-> Vài hôm sau hàng tới, kho đếm và lập phiếu nhận, rồi một người khác kiểm tra và ghi sổ. Chỉ khi ghi sổ thì tồn mới tăng: bảng ở góc lên 20. Không ai được sửa tay số tồn.
+> Đầu tiên, nhân viên kho lập đề nghị nhập 20 chiếc áo và gửi duyệt. *(bấm 1)* CEO xét duyệt đề nghị; hệ thống không cho người lập tự duyệt đề nghị của mình. *(bấm 2)*
+>
+> Khi hàng được giao tới kho, một người khác kiểm tra và ghi sổ phiếu nhận *(bấm 3)*; lúc đó số tồn kho mới tăng lên 20. Không ai được sửa tay số tồn. *(bấm 4)*
 >
 > Các chặng tiếp theo, mời bạn Thành trình bày.
 
