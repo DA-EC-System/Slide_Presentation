@@ -1,65 +1,63 @@
 # Lời nói của Thành, slide 12–17
 
-Bản sửa ngày 07/12/2026 từ bản Thành gửi, đã đối chiếu với `Documents/25-vong-doi-ly-tuong.md` và deck `slide/index.html`. `(bấm n)` là lúc bấm hiện mục n trên slide.
+Bản 07/12/2026, dùng thuật ngữ chuyên môn kèm giải thích ngắn; đã đối chiếu với `Documents/25-vong-doi-ly-tuong.md` và deck `slide/index.html`. `(bấm n)` là lúc bấm hiện mục n trên slide. Nhịp khoảng 150–180 tiếng/phút.
 
 ---
 
 ## Slide 12. Áo lên sàn · 40 giây (từ 5:55)
 
-Cảm ơn Bình. Chặng hai, đưa áo lên sàn. Áo đã đăng trên cả Lazada và TikTok Shop. Commerio ghép SKU trong kho với listing trên từng sàn (bấm 1), nên mỗi khi số có thể bán thay đổi, hệ thống đẩy con số đó lên mọi listing: cả hai sàn cùng hiện 20. (bấm 2)
+Cảm ơn Bình. Chặng hai, đưa áo lên sàn. Commerio ánh xạ mỗi SKU trong kho với listing trên từng sàn. (bấm 1) Số có thể bán, bằng tồn thực trừ phần tạm giữ, hễ đổi là đồng bộ lên mọi listing: cả hai sàn cùng hiện 20. (bấm 2)
 
-Giá cũng đi cùng đường này. Nếu tiền thực nhận sau phí sàn thấp hơn giá vốn cộng mức lãi tối thiểu công ty đặt, giá đó bị chặn, không đẩy lên sàn được, để shop không lỡ tay bán lỗ. (bấm 3)
+Giá thì có ngưỡng chặn: giá vốn nhân với một cộng biên lãi tối thiểu. Thực nhận sau phí thấp hơn ngưỡng này thì giá bị chặn ngay ở bước xem trước. (bấm 3)
 
-Thêm nữa, cứ 15 phút Commerio đối chiếu một lần: thấy tồn trên sàn cao hơn số có thể bán thì đẩy giảm ngay. (bấm 4)
+Cứ 15 phút, hệ thống đối soát tồn với sàn. Sàn cao hơn thì đẩy giảm ngay; sàn thấp hơn thì chờ thêm một lượt mới đẩy tăng, vì bán vượt tồn rủi ro hơn bán hụt. (bấm 4)
 
 ## Slide 13. Hai đơn cùng về · 50 giây (từ 6:35)
 
-Chặng ba là tình huống oái oăm tụi mình nhắc lúc đầu. Cả tuần bán dần 19 chiếc, kho còn đúng một. (bấm 1)
+Chặng ba là tình huống tranh chấp tụi mình nêu lúc đầu. Cả tuần bán 19 chiếc, kho còn đúng một. (bấm 1)
 
-Cứ 5 phút Commerio kéo đơn từ các sàn về, lưu đơn và lập kiện. (bấm 2) 10 giờ 2 phút 1 giây, đơn Lazada được ghi trước: còn một chiếc, hệ thống giữ hàng cho kiện ngay, kể cả khi khách chưa thanh toán. Tạm giữ lên 1, có thể bán về 0, và số 0 được đẩy lên cả hai sàn. (bấm 3)
+Commerio lấy đơn bằng polling mỗi 5 phút, vì webhook của Lazada chỉ gửi tới máy chủ có chứng chỉ SSL loại OV hoặc EV, nhóm không xin được. Đơn về thì lưu đơn và lập kiện. (bấm 2) 10 giờ 2 phút 1 giây, đơn Lazada được ghi trước: hệ thống giữ hàng cho kiện ngay, kể cả khi đơn chưa thanh toán, vì sàn cũng đã trừ tồn lúc khách đặt. Tạm giữ lên 1, có thể bán về 0 và được đồng bộ lên cả hai sàn. (bấm 3)
 
-Hai giây sau, đơn TikTok được ghi: không còn hàng để giữ, kiện vào trạng thái Thiếu hàng. (bấm 4) Hai đơn không bao giờ cùng giữ được món cuối, và chủ shop biết ngay đơn nào cần xử lý, thay vì tới lúc đóng gói mới phát hiện.
+Hai giây sau, đơn TikTok được ghi: không còn hàng để giữ, kiện chuyển sang trạng thái Thiếu hàng. (bấm 4) Hai đơn không bao giờ cùng giữ được món cuối, nên không bán vượt tồn, và chủ shop thấy ngay đơn nào cần xử lý.
 
 ## Slide 14. Đóng gói, bàn giao · 35 giây (từ 7:25)
 
-Chặng bốn, đóng gói và bàn giao. Khi khách đã thanh toán hoặc hết thời gian được huỷ, đơn sang Đang xử lý thì kho mới đóng gói. Nhân viên kho phải quét đủ từng món trong kiện mới xác nhận đóng gói được. (bấm 1) Sau đó báo sàn sẵn sàng giao, in vận đơn và bàn giao cho đơn vị vận chuyển. (bấm 2)
+Chặng bốn, đóng gói và bàn giao. Kiện chỉ được đóng gói khi đơn đã sang Đang xử lý, tức khách đã thanh toán hoặc hết thời gian được huỷ. Nhân viên kho quét mã vạch đủ từng món mới xác nhận được. (bấm 1) Sau đó báo sàn sẵn sàng giao, in vận đơn và bàn giao cho đơn vị vận chuyển. (bấm 2)
 
-Đúng lúc chiếc áo rời kho, tồn kho và tạm giữ cùng giảm 1, giá vốn của đơn được chốt. (bấm 3) Trước đó, áo vẫn nằm trong kho, chỉ đang được giữ riêng cho đơn này.
+Tồn chỉ bị trừ đúng lúc bàn giao: tồn thực và tạm giữ cùng giảm 1, giá vốn bình quân lúc đó được chốt vào kiện. (bấm 3) Trước đó, áo vẫn nằm trong kho, chỉ là đã được giữ cho đơn.
 
 ## Slide 15. Hàng hoàn · 40 giây (từ 8:00)
 
-Còn đơn TikTok thiếu hàng hôm trước, khách đã huỷ, nên không còn kiện nào chờ hàng. Vài hôm sau, khách Lazada trả chiếc áo về. Kho quét nhận và kiểm từng món. (bấm 1) Áo còn tốt thì nhập lại tồn, có thể bán lên 1 và được đẩy lên sàn để bán tiếp. (bấm 2)
+Đơn TikTok thiếu hàng hôm trước, khách đã huỷ. Vài hôm sau, khách Lazada trả áo về. Kho quét nhận, hàng vào khu chờ xử lý, rồi kiểm từng món trên phiếu kiểm hàng hoàn. (bấm 1) Áo còn tốt thì nhập lại tồn thực, có thể bán lên 1 và được đồng bộ lên sàn. (bấm 2)
 
-Áo hỏng thì hệ thống sinh phiếu xuất huỷ, CEO duyệt, người duyệt phải khác người lập. (bấm 3) Trong lúc chờ, áo hỏng nằm ở khu chờ xử lý, không tính vào số có thể bán nên không bị đẩy lên sàn. Duyệt xong, thẻ kho có một dòng trỏ về phiếu đó: đây là câu trả lời cho câu hỏi ai đã đưa hàng ra khỏi kho. (bấm 4)
+Áo hỏng thì hệ thống tự sinh phiếu xuất huỷ, CEO duyệt theo nguyên tắc maker-checker: người duyệt phải khác người lập. (bấm 3) Áo hỏng không thuộc tồn thực nên không bao giờ bị đẩy lên sàn. Mọi biến động tồn đều ghi qua thẻ kho, nên duyệt xong có một dòng trỏ về phiếu: truy vết được ai đã đưa hàng ra khỏi kho. (bấm 4)
 
 ## Slide 16. Tiền về · 50 giây (từ 8:40)
 
-Chặng cuối, tiền về. Lúc bán, Commerio đã ghi số tiền ước tính sau phí sàn. Đến kỳ quyết toán, hệ thống kéo bảng kê của sàn về và so từng đơn: thực nhận với ước tính. (bấm 1)
+Chặng cuối, tiền về. Ngay khi có đơn, Commerio ghi số thực nhận ước tính theo biểu phí của từng sàn. Đến kỳ quyết toán, hệ thống lấy bảng kê của sàn và đối soát từng đơn: thực nhận so với ước tính. (bấm 1)
 
-Lệch trong mức cho phép, ví dụ 500 đồng, thì đơn tự quyết toán và ra lãi thật sau phí và thuế. (bấm 2) Lệch quá mức, ví dụ 5.000 đồng, thì đơn chuyển sang Lệch: Admin tìm nguyên nhân và chốt kèm lý do. (bấm 3) Lệch vượt mức Admin được tự chốt, ví dụ 80.000 đồng, thì CEO phải duyệt trước. (bấm 4)
+Có hai ngưỡng do CEO duyệt. Lệch trong mức dung sai, ví dụ 500 đồng, thì đơn tự quyết toán và ra lãi thực của đơn sau phí và thuế. (bấm 2) Vượt mức đó, ví dụ 5.000 đồng, đơn chuyển sang Lệch: Admin tìm nguyên nhân, chốt kèm lý do. (bấm 3) Vượt hạn mức Admin được tự chốt, ví dụ 80.000 đồng, thì CEO phải duyệt trước. (bấm 4)
 
-Nhờ vậy, chủ shop biết lãi thật của từng đơn, chứ không chỉ thấy một khoản tổng sàn chuyển về.
+Nhờ vậy, chủ shop thấy lãi của từng đơn, thay vì chỉ một khoản tổng sàn chuyển về.
 
 ## Slide 17. Vòng đời · 30 giây (từ 9:30)
 
-Năm chặng vừa rồi, từ lúc vào kho tới khi tiền về, nằm trên một biểu đồ hoạt động trong báo cáo, với sáu làn cho sáu bên tham gia: CEO, Admin, Sale, Nhân viên kho, hệ thống và sàn. Toàn bộ được đặc tả thành 8 epic, 29 use case và 105 user story.
+Năm chặng vừa rồi được mô hình hoá trong một biểu đồ hoạt động UML, gồm sáu làn cho sáu tác nhân: CEO, Admin, Sale, Nhân viên kho, hệ thống và sàn. Yêu cầu được đặc tả thành 8 epic, 29 use case theo mẫu Cockburn và 105 user story.
 
 Tiếp theo, mời bạn Khang trình bày kiến trúc và kỹ thuật.
 
 ---
 
-## Đã sửa so với bản Thành gửi
+## Nếu hội đồng hỏi lại thuật ngữ
 
-| Slide | Bản cũ | Bản mới | Lý do |
-|---|---|---|---|
-| 12 | "nối SKU trong kho với từng gian hàng" | "ghép SKU trong kho với listing trên từng sàn" | Ghép theo listing, khớp chữ trên slide |
-| 12 | "tồn trên sàn cao hơn kho thực tế là tự động kéo về" | "cao hơn số có thể bán thì đẩy giảm ngay" | Documents/25 dòng 511–514 so với số có thể bán, không so tồn kho |
-| 13 | "đổ về" lúc 10:02:01 | "được ghi" | Kéo đơn 5 phút một lần, mốc giờ là lúc ghi đơn |
-| 13 | "không bao giờ hai đơn cùng tranh một món cuối" | "không bao giờ cùng giữ được món cuối" | Hai đơn vẫn tranh nhau, chỉ một đơn giữ được |
-| 14 | "Khi đơn đã chốt xong" | "khách đã thanh toán hoặc hết thời gian được huỷ, đơn sang Đang xử lý" | Documents/25 dòng 848: đóng gói khi đơn `processing` |
-| 15 | (không có) | Câu mở: đơn TikTok thiếu hàng đã bị khách huỷ | Nếu kiện TikTok còn chờ, áo hoàn về sẽ được giữ cho kiện đó, có thể bán không lên 1 (Documents/25 dòng 642) |
-| 15 | "nhân viên phải lập phiếu xuất huỷ", "không ai được tự ý trừ tồn", "áo hỏng bị khoá lại để tránh bán nhầm" | Hệ thống sinh phiếu; áo hỏng nằm ở khu chờ xử lý, không tính vào số có thể bán | Documents/25 dòng 535, 598: hàng hoàn vào chờ xử lý, không thuộc tồn thực; phiếu xuất huỷ tự sinh |
-| 16 | "lợi nhuận ròng" | "lãi thật" | Commerio tính lãi theo đơn, không phải lợi nhuận ròng kế toán |
-| 17 | "từ lúc lên sàn tới khi tiền về" | "từ lúc vào kho tới khi tiền về" | Biểu đồ gồm cả chặng vào kho của Bình |
-
-Nhịp nói: bản cũ khoảng 190–200 tiếng/phút; bản mới bớt chữ đệm, khoảng 165–180 tiếng/phút.
+| Thuật ngữ | Nói ngắn | Nguồn |
+|---|---|---|
+| Số có thể bán | Tồn thực trừ tạm giữ (và phần giữ lại chờ duyệt phiếu). Đây là số đẩy lên sàn | Documents/25 mục 7.1 |
+| Đẩy giảm ngay, đẩy tăng chờ một lượt | Sàn thấp hơn có thể do đơn mới chưa kéo về; chờ lượt sau (đã lấy đơn thêm lần nữa) mới tăng, tránh bán vượt tồn | Documents/25 mục 6.5 |
+| Ngưỡng giá thấp nhất | Giá vốn × (1 + lãi tối thiểu); đổi phí hay lãi tối thiểu đều cần CEO duyệt | Documents/25 mục 6.2 |
+| Polling thay webhook | Lazada chỉ push tới HTTPS có chứng chỉ OV/EV; nhóm chốt kéo định kỳ 5 phút cho cả Lazada và TikTok | Documents/25 mục 8.1 |
+| Giữ hàng khi chưa thanh toán | Sàn đã trừ tồn ngay khi khách đặt, nên app giữ theo | Documents/25 mục 8.1 |
+| Máy trạng thái của kiện | Kiện có trạng thái riêng, tách khỏi đơn: Thiếu hàng, Đã giữ, Đã đóng gói, Chờ ĐVVC lấy… | Documents/25 mục 8.3 |
+| Maker-checker | Người lập và người duyệt chứng từ phải khác nhau (ngoại lệ: CEO tự lập, hoặc công ty một người, có ghi dấu) | Báo cáo, phân tích yêu cầu |
+| Thẻ kho | Sổ ghi mọi biến động tồn, mỗi dòng trỏ về chứng từ gây ra nó; không sửa tay số tồn | Documents/25 mục 7 |
+| Hai ngưỡng đối soát | Mức lệch cho phép (khớp hay Lệch) và mức Admin được tự chấp nhận (vượt thì CEO duyệt) | Báo cáo, phân tích yêu cầu |
