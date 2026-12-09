@@ -30,12 +30,13 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid 
 ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 .note{color:var(--muted);font-size:14px}
 .pause{font-size:13px;font-weight:600;color:var(--warn)}
+code { cursor: copy; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Kịch bản quay video demo Commerio: trọn vòng đời</h1>
-<p class="sub">Bản 09/12/2026, chuẩn bị lúc 23:20 ngày 09/12/2026. Kể chuyện một người bán mới: mở trang giới thiệu, đăng ký công ty, đi hết thiết lập ban đầu, tạo sản phẩm, nhập hàng, đăng lên TikTok Shop, có đơn, đóng gói, giao và hoàn tất. Khoảng 18–22 phút; chỗ ghi <span class="pause">TẠM DỪNG</span> là chỗ dừng quay rồi quay tiếp, khi dựng cắt đi.</p>
+<p class="sub">Bản 09/12/2026, chuẩn bị lúc 23:30 ngày 09/12/2026. Kể chuyện một người bán mới: mở trang giới thiệu, đăng ký công ty, đi hết thiết lập ban đầu, tạo sản phẩm, nhập hàng, đăng lên TikTok Shop, có đơn, đóng gói, giao và hoàn tất. Khoảng 18–22 phút; chỗ ghi <span class="pause">TẠM DỪNG</span> là chỗ dừng quay rồi quay tiếp, khi dựng cắt đi.</p>
 
 <div class="grid">
   <div class="card"><h3><span class="tag m1">Màn 1</span>được quay</h3>
@@ -51,13 +52,43 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 <tr><td>Tên công ty</td><td style="text-align:left"><code>Hộ kinh doanh Thời trang Sao Mai</code></td></tr>
 <tr><td>Thuế</td><td style="text-align:left">Hộ kinh doanh, thuế GTGT sàn khấu trừ <code>1</code>%, thuế TNCN sàn khấu trừ <code>0,5</code>%</td></tr>
 <tr><td>Mã số thuế</td><td style="text-align:left"><code>0319990101</code> (còn trống trên staging)</td></tr>
-<tr><td>Họ tên CEO</td><td style="text-align:left">tên anh</td></tr>
-<tr><td>Email</td><td style="text-align:left">email của anh, chưa kiểm (chạy lại với --email)</td></tr>
+<tr><td>Họ tên CEO</td><td style="text-align:left"><code>Nguyễn Công Thành</code></td></tr>
+<tr><td>Email</td><td style="text-align:left"><code>email-cua-anh@gmail.com</code>, đã kiểm, chưa có tài khoản</td></tr>
 <tr><td>Địa chỉ đăng ký</td><td style="text-align:left"><code>268 Lý Thường Kiệt, Phường Diên Hồng, TP. Hồ Chí Minh</code></td></tr>
 <tr><td>Shop TikTok thử</td><td style="text-align:left">Thoi trang Sao Mai 0912 2110 · trên Commerio hiện tên <code>SANDBOX_VN7715861935938012980</code> · seller 7495108420294116662</td></tr>
 <tr><td>Ảnh sản phẩm</td><td style="text-align:left"><code>/home/thanhnguyen/.local/share/commerio-demo/anh</code>: <code>ao-bia.jpg</code>, <code>ao-den.jpg</code>, <code>ao-trang.jpg</code>, bảng size <code>bang-size.jpg</code></td></tr>
 <tr><td>Sản phẩm</td><td style="text-align:left"><code>Áo thun nam cổ tròn cotton 100% Sao Mai</code></td></tr>
 <tr><td>Nhà cung cấp</td><td style="text-align:left"><code>Xưởng may Phú Thịnh</code>, <code>0909123456</code></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Số và chữ cần nhập, theo thứ tự quay</h2>
+<p class="note">Bấm vào ô chữ xám bất kỳ trong trang để chép, rồi dán vào ô trên Màn 1. Mật khẩu tự gõ, không ghi ở đây.</p>
+<table>
+<tr><th>Cảnh · màn</th><th style="text-align:left">Ô</th><th style="text-align:left">Nhập</th></tr>
+<tr><td>1 · Đăng ký</td><td style="text-align:left">Tên công ty</td><td style="text-align:left"><code>Hộ kinh doanh Thời trang Sao Mai</code></td></tr>
+<tr><td>1 · Đăng ký</td><td style="text-align:left">Mã số thuế</td><td style="text-align:left"><code>0319990101</code></td></tr>
+<tr><td>1 · Đăng ký</td><td style="text-align:left">Họ tên</td><td style="text-align:left"><code>Nguyễn Công Thành</code></td></tr>
+<tr><td>1 · Đăng ký</td><td style="text-align:left">Email</td><td style="text-align:left"><code>email-cua-anh@gmail.com</code></td></tr>
+<tr><td>2 · Bước 1</td><td style="text-align:left">Địa chỉ đăng ký</td><td style="text-align:left"><code>268 Lý Thường Kiệt, Phường Diên Hồng, TP. Hồ Chí Minh</code></td></tr>
+<tr><td>2 · Bước 1</td><td style="text-align:left">Loại hình kinh doanh</td><td style="text-align:left">chọn Hộ kinh doanh</td></tr>
+<tr><td>2 · Bước 1</td><td style="text-align:left">Thuế GTGT sàn khấu trừ</td><td style="text-align:left"><code>1</code></td></tr>
+<tr><td>2 · Bước 1</td><td style="text-align:left">Thuế TNCN sàn khấu trừ</td><td style="text-align:left"><code>0,5</code></td></tr>
+<tr><td>2 · Bước 2</td><td style="text-align:left">Email liên hệ trên trang uỷ quyền TikTok</td><td style="text-align:left"><code>email-cua-anh@gmail.com</code></td></tr>
+<tr><td>2 · Bước 6</td><td style="text-align:left">Phí sàn</td><td style="text-align:left">không nhập, đã điền sẵn Shop thường (14%, 6%, 3.000 đ/món)</td></tr>
+<tr><td>3 · Sản phẩm</td><td style="text-align:left">Tên sản phẩm</td><td style="text-align:left"><code>Áo thun nam cổ tròn cotton 100% Sao Mai</code></td></tr>
+<tr><td>3 · Sản phẩm</td><td style="text-align:left">Mô tả</td><td style="text-align:left"><code>Áo thun nam cổ tròn, vải cotton 100% dày dặn, thấm hút mồ hôi, form regular dễ mặc. Hàng may tại xưởng Sao Mai, TP. Hồ Chí Minh.</code></td></tr>
+<tr><td>3 · Biến thể</td><td style="text-align:left">Giá chuẩn · Giá muốn thực nhận</td><td style="text-align:left"><code>199000</code> · <code>160000</code></td></tr>
+<tr><td>3 · Biến thể</td><td style="text-align:left">Cân nặng · Dài · Rộng · Cao</td><td style="text-align:left"><code>250</code> · <code>300</code> · <code>250</code> · <code>30</code></td></tr>
+<tr><td>3 · Biến thể</td><td style="text-align:left">Ngưỡng tồn</td><td style="text-align:left"><code>5</code></td></tr>
+<tr><td>4 · Nhập hàng</td><td style="text-align:left">Nhà cung cấp · Điện thoại</td><td style="text-align:left"><code>Xưởng may Phú Thịnh</code> · <code>0909123456</code></td></tr>
+<tr><td>4 · Nhập hàng</td><td style="text-align:left">Ghi chú đề nghị</td><td style="text-align:left"><code>Nhập lô áo thun đầu tiên để mở bán trên TikTok Shop</code></td></tr>
+<tr><td>4 · Nhập hàng</td><td style="text-align:left">Tìm SKU</td><td style="text-align:left"><code>SP00001</code> <code>SP00002</code> <code>SP00003</code> <code>SP00004</code></td></tr>
+<tr><td>4 · Nhập hàng</td><td style="text-align:left">Số lượng · Giá nhập mỗi dòng</td><td style="text-align:left"><code>20</code> · <code>70000</code></td></tr>
+<tr><td>4 · Nhận hàng</td><td style="text-align:left">Dòng SP00001-DEN-M: SL đạt · Lỗi · Lý do</td><td style="text-align:left"><code>19</code> · <code>1</code> · <code>Lỗi đường may</code></td></tr>
+<tr><td>5 · Đăng TikTok</td><td style="text-align:left">Số sẽ thấy (không nhập)</td><td style="text-align:left">Giá niêm yết 208.000 ₫ · Phí và thuế 22,9% · Thực nhận 160.280 ₫</td></tr>
+<tr><td>7 · Đóng gói</td><td style="text-align:left">Quét SKU (2 lần)</td><td style="text-align:left"><code>SP00003-TRANG-M</code></td></tr>
 </table>
 </div>
 
@@ -109,7 +140,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 <div class="say">“Loại hình và biểu thuế quyết định giá bán và lãi: với hộ kinh doanh, sàn khấu trừ 1% GTGT và 0,5% thuế thu nhập trên doanh thu, nên Commerio cộng phần này vào khi tính giá. Địa chỉ này in trên phiếu nhập kho, phiếu trả nhà cung cấp, và được điền sẵn vào ô tổ chức chịu trách nhiệm hàng hoá mà sàn bắt buộc khi đăng sản phẩm.”</div>
 <ol class="act">
 <li><span class="tag m1">Màn 1</span>Bước 2: bấm <b>TikTok Shop · Mở trang uỷ quyền của TikTok Shop</b>. Trang Seller Center của shop thử mở ra (bấm <b>Đã hiểu</b> nếu có thông báo).</li>
-<li><span class="tag m1">Màn 1</span>Ở bước Cài đặt: điền <b>Địa chỉ email liên hệ</b> (email của anh), bấm <b>Xác nhận cài đặt</b>. Ở bước Ủy quyền: tick ô <b>Tôi xác nhận…</b>, bấm <b>Ủy quyền</b> (nút đếm ngược vài giây mới bấm được).</li>
+<li><span class="tag m1">Màn 1</span>Ở bước Cài đặt: điền <b>Địa chỉ email liên hệ</b> <code>email-cua-anh@gmail.com</code>, bấm <b>Xác nhận cài đặt</b>. Ở bước Ủy quyền: tick ô <b>Tôi xác nhận…</b>, bấm <b>Ủy quyền</b> (nút đếm ngược vài giây mới bấm được).</li>
 </ol>
 <div class="say">“Kết nối gian hàng theo chuẩn OAuth: người bán đăng nhập trang của sàn và cho phép Commerio đọc sản phẩm, đơn hàng, cập nhật tồn và giá. Commerio không giữ mật khẩu sàn. Ở đây em dùng shop thử của TikTok, nên tài khoản người bán là tài khoản sandbox.”</div>
 <p class="see">Phải thấy: “Đang kết nối gian hàng TikTok Shop” rồi về bước 3. Thẻ category báo đã tải khoảng 2.369 category.</p>
@@ -229,5 +260,11 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 
 <p class="note">Lỗi giữa chừng: dừng quay và ghi lại màn hình lỗi. Đã tập trọn luồng này trên staging lúc 20:25–20:50 ngày 09/12/2026 với một công ty thử (email miền thử, đã xoá), đơn TikTok 587686492776334346 hoàn tất đủ.</p>
 </div>
+<script>
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('code'); if (!c) return;
+  navigator.clipboard.writeText(c.innerText.trim()).then(() => { c.style.outline = '2px solid #16a34a'; setTimeout(() => (c.style.outline = ''), 700); });
+});
+</script>
 </body>
 </html>
