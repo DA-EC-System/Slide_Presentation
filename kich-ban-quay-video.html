@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kịch bản quay demo</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#e3e6ea;--accent:#0f6fde;--say:#fff7e0;--say-line:#e9c46a;--m1:#0f6fde;--m2:#7a4cc2;--ok:#1f8a4c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1b1e23;--ink:#e8eaed;--muted:#9aa3ad;--line:#2c3138;--accent:#5aa2ff;--say:#2a2516;--say-line:#8a7432;--m1:#5aa2ff;--m2:#b08ae8;--ok:#5cc98a}}
-:root[data-theme="dark"]{--bg:#121417;--card:#1b1e23;--ink:#e8eaed;--muted:#9aa3ad;--line:#2c3138;--accent:#5aa2ff;--say:#2a2516;--say-line:#8a7432;--m1:#5aa2ff;--m2:#b08ae8;--ok:#5cc98a}
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#e3e6ea;--accent:#0f6fde;--say:#fff7e0;--say-line:#e9c46a;--m1:#0f6fde;--m2:#7a4cc2;--ok:#1f8a4c;--warn:#b25e09}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1b1e23;--ink:#e8eaed;--muted:#9aa3ad;--line:#2c3138;--accent:#5aa2ff;--say:#2a2516;--say-line:#8a7432;--m1:#5aa2ff;--m2:#b08ae8;--ok:#5cc98a;--warn:#f0a050}}
+:root[data-theme="dark"]{--bg:#121417;--card:#1b1e23;--ink:#e8eaed;--muted:#9aa3ad;--line:#2c3138;--accent:#5aa2ff;--say:#2a2516;--say-line:#8a7432;--m1:#5aa2ff;--m2:#b08ae8;--ok:#5cc98a;--warn:#f0a050}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
@@ -24,115 +24,208 @@ a{color:var(--accent)}
 .say{background:var(--say);border-left:3px solid var(--say-line);border-radius:6px;padding:10px 12px;margin:10px 0;font-size:17px}
 ol.act{margin:8px 0 0;padding-left:22px}ol.act li{margin:6px 0}
 .see{color:var(--ok);font-weight:600}
+.warn{color:var(--warn)}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:right}th:first-child,td:first-child{text-align:left}
 .scroll{overflow-x:auto}
 ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 .note{color:var(--muted);font-size:14px}
+.pause{font-size:13px;font-weight:600;color:var(--warn)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>Kịch bản quay video demo Commerio</h1>
-<p class="sub">Bản 09/12/2026, khớp với dữ liệu đã chuẩn bị trên staging. Một người vừa nói vừa bấm, khoảng 6 phút. Chỉ quay <b>màn hình 1</b>; màn hình 2 để đọc kịch bản và làm phần của sàn.</p>
+<h1>Kịch bản quay video demo Commerio: trọn vòng đời</h1>
+<p class="sub">Bản 09/12/2026, chuẩn bị lúc 21:15 ngày 09/12/2026. Kể chuyện một người bán mới: mở trang giới thiệu, đăng ký công ty, đi hết thiết lập ban đầu, tạo sản phẩm, nhập hàng, đăng lên TikTok Shop, có đơn, đóng gói, giao và hoàn tất. Khoảng 18–22 phút; chỗ ghi <span class="pause">TẠM DỪNG</span> là chỗ dừng quay rồi quay tiếp, khi dựng cắt đi.</p>
 
 <div class="grid">
   <div class="card"><h3><span class="tag m1">Màn 1</span>được quay</h3>
-    <ul><li>Brave thường của anh, đăng nhập <code>ceo@bk.demo</code>, Công ty Demo Commerio.</li><li>Phóng to 110–125% cho dễ đọc; ẩn thanh dấu trang.</li><li>Mở sẵn 5 tab theo thứ tự ở mục Chuẩn bị.</li></ul></div>
+    <ul><li><b>Cửa sổ mới của Brave điều khiển</b> (cửa sổ “Partner Center”, bấm Ctrl+N trong đó). Không dùng Brave thường: phiên Seller Center của shop thử chỉ có trong profile này, thiếu nó thì nút kết nối TikTok rơi vào trang đăng nhập Seller Center thật.</li><li>Mở <a href="https://116-118-6-7.sslip.io/">https://116-118-6-7.sslip.io/</a> (script đã đăng xuất sẵn và tắt các hộp hướng dẫn).</li><li>Phóng to 110–125%; ẩn thanh dấu trang.</li></ul></div>
   <div class="card"><h3><span class="tag m2">Màn 2</span>không quay</h3>
-    <ul><li>Trang kịch bản này.</li><li>Cửa sổ Brave “Partner Center” (cửa sổ mình mở, đã đăng nhập) ở tab <b>Development Shops › Test functions</b>, shop Demo NE.</li><li>Nút desktop <b>Hoàn tất đơn (staging)</b> cho cảnh 5.</li></ul></div>
+    <ul><li>Trang kịch bản này.</li><li>Hộp thư email đăng ký (lấy mã xác minh).</li><li>Cửa sổ Brave điều khiển, tab Partner Center › Development Shops.</li><li>Terminal cho <code>commerio-chuan-bi-quay.py --tao-don</code> và <code>--giao</code>; nút desktop <b>Hoàn tất đơn (staging)</b>.</li></ul></div>
 </div>
 
 <div class="card">
-<h2>Chuẩn bị (đã làm xong, chỉ cần mở tab)</h2>
-<p class="note">Dữ liệu đã dựng bằng script chuẩn bị lúc 18:50 ngày 09/12. Nếu quay hỏng giữa chừng và muốn quay lại từ đầu: bấm nút desktop <b>Chuẩn bị demo Commerio</b>, script in link mới thay các link dưới.</p>
+<h2>Thông tin cho lượt quay này</h2>
+<table>
+<tr><th>Mục</th><th style="text-align:left">Giá trị</th></tr>
+<tr><td>Tên công ty</td><td style="text-align:left"><code>Công ty TNHH Thời trang Sao Mai</code></td></tr>
+<tr><td>Mã số thuế</td><td style="text-align:left"><code>0319990101</code> (còn trống trên staging)</td></tr>
+<tr><td>Họ tên CEO</td><td style="text-align:left">tên anh</td></tr>
+<tr><td>Email</td><td style="text-align:left">email của anh, chưa kiểm (chạy lại với --email)</td></tr>
+<tr><td>Địa chỉ đăng ký</td><td style="text-align:left"><code>268 Lý Thường Kiệt, Phường Diên Hồng, TP. Hồ Chí Minh</code></td></tr>
+<tr><td>Shop TikTok thử</td><td style="text-align:left">Thoi trang Sao Mai 0912 2110 · trên Commerio hiện tên <code>SANDBOX_VN7715861935938012980</code> · seller 7495108420294116662</td></tr>
+<tr><td>Ảnh sản phẩm</td><td style="text-align:left"><code>/home/thanhnguyen/.local/share/commerio-demo/anh</code>: <code>ao-bia.jpg</code>, <code>ao-den.jpg</code>, <code>ao-trang.jpg</code>, bảng size <code>bang-size.jpg</code></td></tr>
+<tr><td>Sản phẩm</td><td style="text-align:left"><code>Áo thun nam cổ tròn cotton 100% Sao Mai</code></td></tr>
+<tr><td>Nhà cung cấp</td><td style="text-align:left"><code>Xưởng may Phú Thịnh</code>, <code>0909123456</code></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Trước khi bấm quay</h2>
 <ol class="act">
-  <li>Tab 1, đơn nhập DN-000010: <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/purchasing/requests/22140627-50b8-4cba-9d0a-3064a0a8f763">mở</a></li>
-  <li>Tab 2, phiếu nhập NH-000003 (Đang kiểm hàng): <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/purchasing/receipts/6730014f-71f5-4ea2-9ad5-0e526a5dfa35">mở</a></li>
-  <li>Tab 3, Kho › Tồn kho: <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/inventory">mở</a>, gõ <code>DEMO-0001-DEN</code> vào ô tìm.</li>
-  <li>Tab 4, kiện KH-000009 của đơn TikTok DH-000010: <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/fulfillment/packages/9570dc67-be9a-4832-a15f-ef5802b292c8">mở</a></li>
-  <li>Tab 5, phiếu xuất huỷ XH-000003 (Nháp): <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/inventory/documents/6d100f8c-5004-40b9-ba2f-de8a97e63815">mở</a></li>
-  <li>Đi qua từng tab một lần trước khi bấm quay: hộp “Giới thiệu nhanh trang này” hiện thì tick <b>Không hiện lại</b> rồi <b>Đóng</b>. Thêm trang đơn hàng DH-000010 (bấm mã đơn ở tab 4) và Kênh bán › Gian hàng cũng mở qua một lần.</li>
-  <li>Đơn TikTok trên sàn: <code>587684160762512394</code>, đang Awaiting shipment.</li>
+  <li>Cửa sổ Brave điều khiển đang mở và đã đăng nhập Partner Center (chưa có thì chạy <code>commerio-chuan-bi-demo.py --mo-tiktok</code> rồi đăng nhập).</li>
+  <li>Bấm nút desktop <b>Chuẩn bị quay video Commerio</b>, nhập email sẽ dùng. Script tạo shop TikTok thử mới, mở phiên Seller Center của shop đó (chưa uỷ quyền), đăng xuất Commerio trong cửa sổ Brave, chọn mã số thuế còn trống và sinh lại trang này với số mới. Mất 3–6 phút.</li>
+  <li><b>Thử thư trước một lần</b>: ở Màn 1 vào Đăng ký công ty, điền email của anh và mã số thuế khác (vd <code>0319990199</code>), bấm Đăng ký, đợi thư có mã về hộp thư thì đóng tab, không nhập mã. Lượt đăng ký chưa xác minh không giữ email hay mã số thuế, lúc quay dùng lại bình thường. Một email chỉ được 3 lượt dở cùng lúc và 5 thư mỗi giờ.</li>
+  <li>Trên Màn 1 mở lại <a href="https://116-118-6-7.sslip.io/">landing page</a> (Ctrl+N nếu cần), phóng to, bắt đầu quay.</li>
 </ol>
+<p class="note">Quay hỏng muốn làm lại từ đầu: chạy lại nút chuẩn bị. Mỗi lượt cần shop thử mới, mã số thuế mới và một email chưa có tài khoản (Gmail thêm <code>+2</code> trước @ là được). Công ty của lượt hỏng nằm lại trên staging, không ảnh hưởng Công ty Demo Commerio.</p>
 </div>
 
 <div class="card scroll">
-<h2>Số của DEMO-0001-DEN qua từng cảnh</h2>
+<h2>Số của áo Trắng / M (SP00003-TRANG-M) qua từng cảnh</h2>
 <table>
-<tr><th>Sau</th><th>Tồn kho</th><th>Tạm giữ</th><th>Khoá chờ duyệt</th><th>Có thể bán</th><th>Chưa về</th></tr>
-<tr><td>Đầu video</td><td>75</td><td>2</td><td>0</td><td>73</td><td>35</td></tr>
-<tr><td>Cảnh 1: Nhập kho</td><td>95</td><td>2</td><td>0</td><td>93</td><td>15</td></tr>
-<tr><td>Cảnh 2: Bàn giao</td><td>93</td><td>0</td><td>0</td><td>93</td><td>15</td></tr>
-<tr><td>Cảnh 3: Gửi duyệt</td><td>93</td><td>0</td><td>2</td><td>91</td><td>15</td></tr>
-<tr><td>Cảnh 3: Duyệt</td><td>91</td><td>0</td><td>0</td><td>91</td><td>15</td></tr>
+<tr><th>Sau</th><th>Tồn kho</th><th>Tạm giữ</th><th>Có thể bán</th></tr>
+<tr><td>Cảnh 3: tạo sản phẩm</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Cảnh 4: nhập kho</td><td>20</td><td>0</td><td>20</td></tr>
+<tr><td>Cảnh 6: đơn TikTok về</td><td>20</td><td>2</td><td>18</td></tr>
+<tr><td>Cảnh 7: bàn giao</td><td>18</td><td>0</td><td>18</td></tr>
 </table>
-<p class="note">Không dừng khung hình ở cột Giá vốn: số này trông lạ vì giá vốn đầu kỳ của dữ liệu mẫu là 0 ₫.</p>
+<p class="note">Đen / M nhập 20 nhưng 1 áo lỗi nên chỉ 19 vào tồn. Giá: giá chuẩn 199.000 ₫, muốn thực nhận 160.000 ₫, phí sàn 12% nên giá niêm yết TikTok tính ra 182.000 ₫ (thực nhận 160.160 ₫). Mã chứng từ của công ty mới đều bắt đầu từ 1: DN-000001, NH-000001, DH-000001, KH-000001.</p>
 </div>
 
 <div class="card scene">
-<h2>Mở đầu <span class="t">· 20 giây · Tab 3 Tồn kho</span></h2>
-<div class="say">“Đây là Commerio, nền tảng quản lý bán hàng đa sàn. Em đăng nhập bằng tài khoản CEO của một công ty mẫu đang bán trên TikTok Shop. Cả video em bám theo một mã hàng: áo thun đen, mã DEMO-0001-DEN, để thầy thấy số tồn thay đổi qua từng bước.”</div>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Rê chuột qua dòng DEMO-0001-DEN, chỉ lần lượt các cột Tồn kho 75, Tạm giữ 2, Có thể bán 73, Đang về 35.</li></ol>
-<div class="say">“Tồn kho 75 áo. Hai áo đang tạm giữ cho một đơn TikTok vừa về, nên có thể bán là 73. Con số có thể bán này là số hệ thống đẩy lên mọi gian hàng.”</div>
+<h2>Mở đầu: trang giới thiệu <span class="t">· 40 giây</span></h2>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Landing page. Cuộn chậm qua phần Vấn đề (bán quá số hàng có, mở nhiều trang duyệt đơn, nhập theo cảm tính, không biết lãi thực) và Phân hệ.</li></ol>
+<div class="say">“Đây là Commerio, nền tảng quản lý bán hàng đa sàn cho doanh nghiệp. Người bán trên nhiều sàn thường gặp bốn chuyện: bán quá số hàng có, mỗi sàn một trang duyệt đơn, nhập hàng theo cảm tính và không biết lãi thực. Trong video này em đóng vai một xưởng thời trang mới, đi từ lúc đăng ký tới khi một đơn TikTok hoàn tất.”</div>
 </div>
 
 <div class="card scene">
-<h2>Cảnh 1: Nhập hàng <span class="t">· 1 phút · Tab 1, 2, 3</span></h2>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 1: chỉ lịch sử trạng thái của DN-000010 (Nháp → Chờ duyệt → Đã duyệt có nhãn Tự duyệt → Đã đặt hàng).</li></ol>
-<div class="say">“Muốn tăng tồn thì phải có đơn đặt hàng nhà cung cấp. Đơn này đặt 20 áo, giá nhập 65 nghìn, đã qua duyệt rồi mới đặt hàng. Ở đây CEO tự lập nên hệ thống ghi rõ là tự duyệt.”</div>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 2: chỉ dòng hàng (NCC giao 20, đạt 20, lỗi 0). Bấm <b>Nhập kho</b>, hộp xác nhận hiện ra, bấm <b>Nhập kho</b>.</li></ol>
-<div class="say">“Hàng về, kho kiểm đủ 20 cái đạt. Tồn chỉ tăng khi bấm Nhập kho; không có chỗ nào cho sửa tay số tồn.”</div>
-<p class="see">Phải thấy: phiếu sang Đã nhập kho, lịch sử có dòng Tự duyệt.</p>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 3: tải lại trang (F5), chỉ Tồn kho 95, Có thể bán 93, Đang về 15.</li></ol>
-<div class="say">“Tồn lên 95, hàng đang về giảm từ 35 xuống 15, phần còn lại là của một đơn nhập khác.”</div>
-</div>
-
-<div class="card scene">
-<h2>Cảnh 2: Đơn TikTok và kiện hàng <span class="t">· 2 phút · Tab 4</span></h2>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 4: chỉ kiện KH-000009 ở Chờ đóng gói, kênh bán là shop TikTok sandbox. Bấm mã đơn <b>DH-000010</b> để mở đơn, chỉ “Trên sàn: AWAITING_SHIPMENT”, rồi quay lại kiện.</li></ol>
-<div class="say">“Đơn này người mua đặt trên TikTok, hệ thống tự kéo về, không ai nhập tay. Đơn về là hai áo được giữ ngay, để hai sàn không bán trùng món cuối. Đơn và kiện là hai thứ riêng: đơn là giao dịch với người mua, kiện là gói hàng kho phải giao.”</div>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Bấm <b>Đóng gói</b>. Ô <b>Quét SKU</b>: gõ <code>DEMO-0001-DEN</code> Enter, gõ lại lần nữa Enter (2/2 món). Bấm <b>Đóng gói</b>.</li></ol>
-<div class="say">“Kho quét từng món; quét sai mã hoặc thừa là báo ngay. Đủ hai áo thì đóng gói.”</div>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Bấm <b>Sẵn sàng giao</b> (chờ vài giây gọi sàn). Chỉ mã vận đơn và đơn vị vận chuyển vừa hiện.</li>
-<li><span class="tag m1">Màn 1</span>Bấm <b>In phiếu giao hàng</b>: PDF vận đơn của TikTok mở ở tab mới. Cho xem 2 giây rồi đóng tab.</li></ol>
-<div class="say">“Báo sàn sẵn sàng giao thì TikTok cấp mã vận đơn, em in phiếu dán lên gói hàng.”</div>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Bấm <b>Bàn giao</b>. Kiện sang Đang vận chuyển.</li><li><span class="tag m1">Màn 1</span>Tab 3 F5: Tồn kho 93, Tạm giữ 0, Có thể bán 93.</li></ol>
-<div class="say">“Giao cho shipper thì tồn kho mới bị trừ: 95 còn 93, phần tạm giữ được giải phóng. Có thể bán không đổi vì hai áo này đã giữ từ lúc đơn về.”</div>
-<p class="note">Sẵn sàng giao báo “Sàn chưa cấp mã kiện”: đơn trên sàn còn On hold. Ở màn 2 bấm Change order status trên đơn 587684160762512394, đợi 30 giây, F5 rồi bấm lại.</p>
-</div>
-
-<div class="card scene">
-<h2>Cảnh 3: Xuất huỷ hàng lỗi <span class="t">· 1 phút · Tab 5, 3</span></h2>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 5: chỉ phiếu XH-000003, 2 áo, lý do “Áo lỗi đường may”. Bấm <b>Gửi duyệt</b>, xác nhận <b>Gửi duyệt</b>.</li><li><span class="tag m1">Màn 1</span>Tab 3 F5: Khoá chờ duyệt 2, Có thể bán 91.</li></ol>
-<div class="say">“Giảm tồn cũng phải qua phiếu. Vừa gửi duyệt là hai áo lỗi bị khoá ngay, có thể bán giảm còn 91, để món đã biết là hỏng không bị bán tiếp trong lúc chờ duyệt.”</div>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 5: bấm <b>Duyệt</b>, xác nhận <b>Duyệt</b>. Phiếu sang Đã ghi sổ.</li><li><span class="tag m1">Màn 1</span>Tab 3 F5: Tồn kho 91, Khoá 0.</li></ol>
-<div class="say">“CEO duyệt thì tồn mới trừ thật: còn 91.”</div>
-</div>
-
-<div class="card scene">
-<h2>Cảnh 4: Thẻ kho <span class="t">· 40 giây · Tab 3</span></h2>
-<ol class="act"><li><span class="tag m1">Màn 1</span>Dòng DEMO-0001-DEN, bấm <b>Xem thẻ kho</b>. Chỉ từ dưới lên: NH-000003 +20, XK hai dòng −1, XH-000003 −2, cột Tồn sau.</li></ol>
-<div class="say">“Mỗi lần tồn đổi là một dòng trên thẻ kho, có số chứng từ gốc và người làm: nhập 20 từ phiếu nhập, xuất 2 khi giao đơn TikTok, huỷ 2 áo lỗi. Cộng trừ lại khớp đúng số 91.”</div>
-</div>
-
-<div class="card scene">
-<h2>Cảnh 5: Đơn hoàn tất <span class="t">· 1 phút · màn 2 rồi màn 1</span></h2>
+<h2>Cảnh 1: Đăng ký công ty <span class="t">· 1,5 phút</span></h2>
 <ol class="act">
-<li><span class="tag m2">Màn 2</span>Partner Center, dòng đơn <code>587684160762512394</code>: bấm <b>Change order status</b> → Confirm, lặp tới khi cột Status là <b>Delivered</b> (Awaiting collection → In transit → Delivered). Có thể làm trước khi vào cảnh, tạm dừng quay.</li>
-<li><span class="tag m1">Màn 1</span>Kênh bán › Gian hàng: bấm <b>Đồng bộ đơn ngay</b> trên shop TikTok.</li>
-<li><span class="tag m2">Màn 2</span>Bấm nút desktop <b>Hoàn tất đơn (staging)</b>, dán <code>587684160762512394</code>, đợi hộp báo “Hoàn thành (full)”.</li>
-<li><span class="tag m1">Màn 1</span>Mở đơn DH-000010 (F5): trạng thái Hoàn thành, kiện Đã giao, khung <b>Lợi nhuận đơn hàng</b> (thực nhận, lợi nhuận sau phí sàn), lịch sử có dòng Hoàn thành của Hệ thống.</li>
+<li><span class="tag m1">Màn 1</span>Bấm <b>Đăng ký công ty</b>. Điền Tên công ty, Mã số thuế <code>0319990101</code>, Họ tên, Email, Mật khẩu hai lần. Bấm <b>Đăng ký</b>.</li>
+<li><span class="tag m2">Màn 2</span>Mở thư Commerio trong hộp thư, đọc mã 6 số. <span class="pause">TẠM DỪNG nếu thư về chậm.</span></li>
+<li><span class="tag m1">Màn 1</span>Gõ mã vào ô <b>Mã xác minh</b>, bấm <b>Xác minh và vào công ty</b>.</li>
 </ol>
-<div class="say">“Shipper giao xong, TikTok báo đã giao và hệ thống tự cập nhật. Hết hạn trả hàng thì đơn tự hoàn tất; trong video em cho hết hạn ngay để không phải chờ. Đơn hoàn tất thì có luôn lợi nhuận thực của đơn sau phí sàn.”</div>
-<p class="note">Nút Hoàn tất đơn chỉ đưa hạn trả hàng về quá khứ rồi chạy đúng hàm tự hoàn tất mà worker vẫn chạy mỗi giờ; không ghi thẳng trạng thái. Đã thử trọn trên đơn DH-000009 lúc 19:00 ngày 09/12.</p>
+<div class="say">“Một công ty đăng ký bằng mã số thuế, người đăng ký thành CEO. Commerio gửi mã xác minh tới email; nhập đúng mã là công ty được tạo và vào làm việc ngay. Mỗi công ty là một không gian riêng, dữ liệu không lẫn với công ty khác.”</div>
+<p class="see">Phải thấy: trang thiết lập ban đầu 7 bước, đang ở bước 1 Hồ sơ công ty.</p>
 </div>
 
 <div class="card scene">
-<h2>Kết <span class="t">· 15 giây</span></h2>
-<div class="say">“Tóm lại: tồn chỉ đổi qua chứng từ, đơn từ sàn tự về và được giữ hàng ngay, kiện đi theo trạng thái của sàn, và mọi thay đổi đều truy được trên thẻ kho.”</div>
+<h2>Cảnh 2: Thiết lập ban đầu và kết nối TikTok Shop <span class="t">· 3 phút</span></h2>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Bước 1: điền <b>Địa chỉ đăng ký</b>, để trống phần tổ chức chịu trách nhiệm. Bấm <b>Lưu và tiếp</b>.</li>
+</ol>
+<div class="say">“Địa chỉ này in trên phiếu nhập kho, phiếu trả nhà cung cấp, và được điền sẵn vào ô tổ chức chịu trách nhiệm hàng hoá mà sàn bắt buộc khi đăng sản phẩm.”</div>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Bước 2: bấm <b>TikTok Shop · Mở trang uỷ quyền của TikTok Shop</b>. Trang Seller Center của shop thử mở ra (bấm <b>Đã hiểu</b> nếu có thông báo).</li>
+<li><span class="tag m1">Màn 1</span>Ở bước Cài đặt: điền <b>Địa chỉ email liên hệ</b> (email của anh), bấm <b>Xác nhận cài đặt</b>. Ở bước Ủy quyền: tick ô <b>Tôi xác nhận…</b>, bấm <b>Ủy quyền</b> (nút đếm ngược vài giây mới bấm được).</li>
+</ol>
+<div class="say">“Kết nối gian hàng theo chuẩn OAuth: người bán đăng nhập trang của sàn và cho phép Commerio đọc sản phẩm, đơn hàng, cập nhật tồn và giá. Commerio không giữ mật khẩu sàn. Ở đây em dùng shop thử của TikTok, nên tài khoản người bán là tài khoản sandbox.”</div>
+<p class="see">Phải thấy: “Đang kết nối gian hàng TikTok Shop” rồi về bước 3. Thẻ category báo đã tải khoảng 2.369 category.</p>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Bước 3 Liên kết SKU sàn: bảng trống, “Gian hàng chưa có SKU nào trên sàn”. Bấm <b>Tiếp</b>. Bước 4 Danh mục sản phẩm: bấm <b>Tiếp</b>.</li>
+</ol>
+<div class="say">“Nếu shop đã bán sẵn, bước này nối từng SKU trên sàn với SKU kho, hoặc tạo sản phẩm từ sàn. Shop của em mới mở nên chưa có gì, sản phẩm sẽ tạo trong Commerio rồi đăng lên.”</div>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Bước 5 Đồng bộ tồn lần đầu: chỉ dòng “Gian hàng đầu tiên của công ty phải kiểm kê đầu kỳ”, chọn <b>Kiểm kho trước khi đồng bộ</b>, bấm <b>Tiếp</b>.</li>
+<li><span class="tag m1">Màn 1</span>Bước 6: đọc khung “Bấm Hoàn tất, Commerio sẽ…”, bấm <b>Hoàn tất thiết lập gian hàng</b>. Đợi các dòng tiến độ chuyển Hoàn thành, bấm <b>Tiếp</b>.</li>
+<li><span class="tag m1">Màn 1</span>Bước 7 Tồn đầu kỳ: đã xong (“Phiếu kiểm kho đầu kỳ đã ghi sổ”). Bấm <b>Tiếp</b>, trang <b>Sẵn sàng bán</b>, bấm <b>Vào Tổng quan</b>.</li>
+</ol>
+<div class="say">“Tồn của Commerio là nguồn sự thật, nên gian hàng đầu tiên phải kiểm kê đầu kỳ trước khi đẩy tồn lên sàn. Mốc kiểm kê cũng là mốc bắt đầu lấy đơn, để đơn cũ trên sàn không giữ nhầm hàng. Xong bảy bước là công ty sẵn sàng bán.”</div>
 </div>
 
-<p class="note">Lỡ tay hoặc lỗi giữa chừng: dừng quay, báo lại để chạy lại script chuẩn bị (mỗi lần chạy lập bộ chứng từ mới, số đầu video sẽ khác bảng trên).</p>
+<div class="card scene">
+<h2>Cảnh 3: Tạo sản phẩm <span class="t">· 3 phút</span></h2>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Tổng quan, khung Việc nên làm thêm: bấm <b>Tạo sản phẩm</b>.</li>
+<li><span class="tag m1">Màn 1</span>Tên sản phẩm <code>Áo thun nam cổ tròn cotton 100% Sao Mai</code>. Danh mục sản phẩm: chọn <b>Thời trang nam</b>. Mô tả: <code>Áo thun nam cổ tròn, vải cotton 100% dày dặn, thấm hút mồ hôi, form regular dễ mặc. Hàng may tại xưởng Sao Mai, TP. Hồ Chí Minh.</code> Xuất xứ: <b>Việt Nam</b>.</li>
+<li><span class="tag m1">Màn 1</span>Thuộc tính: Chất liệu <b>Cotton</b>; Hướng dẫn giặt <b>Giặt máy</b>, <b>Giặt nước lạnh</b>; thêm tuỳ thích Phong cách <b>Basic</b>, Tính năng <b>Thấm hút mồ hôi</b>.</li>
+<li><span class="tag m1">Màn 1</span>Ảnh sản phẩm: <b>Thêm ảnh</b>, chọn cùng lúc <code>ao-bia.jpg</code>, <code>ao-den.jpg</code>, <code>ao-trang.jpg</code>. Bảng size: <b>Thêm ảnh</b>, chọn <code>bang-size.jpg</code>.</li>
+</ol>
+<div class="say">“Danh mục quyết định thuộc tính cần điền. Thông tin chung như tên, mô tả, ảnh, xuất xứ nhập một lần, dùng cho mọi sàn.”</div>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Biến thể: hai thuộc tính Màu sắc và Kích cỡ có sẵn. Bấm <b>+ Đen</b>, <b>+ Trắng</b>, <b>+ M</b>, <b>+ L</b>: bảng ra 4 dòng, SKU dự kiến <code>SP00001-DEN-M</code> … <code>SP00004-TRANG-L</code>.</li>
+<li><span class="tag m1">Màn 1</span>Dòng <b>Điền một lần cho mọi biến thể</b>: Giá chuẩn <code>199000</code>, Giá muốn thực nhận <code>160000</code>, Cân nặng <code>250</code>, Dài × rộng × cao <code>300</code> × <code>250</code> × <code>30</code>, bấm <b>Áp dụng</b>. Ngưỡng tồn <code>5</code>.</li>
+<li><span class="tag m1">Màn 1</span>Bấm <b>Tạo sản phẩm</b>.</li>
+</ol>
+<div class="say">“Mỗi biến thể là một SKU kho riêng, mã sinh theo mẫu. Em nhập giá chuẩn và số tiền muốn thực nhận; giá niêm yết trên từng sàn sẽ tự tính ngược từ phí của sàn đó. Ngưỡng tồn là mức để hệ thống nhắc nhập thêm.”</div>
+<p class="see">Phải thấy: khung “Đã tạo sản phẩm · Tiếp theo” và mục “Cần xử lý trước khi đăng”: gian hàng chưa có cấu hình phí sàn. Tải lại trang (F5) nếu khung còn báo SKU thiếu giá.</p>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Bấm tab <b>TikTok Shop</b> → <b>Chọn category</b>. Gợi ý số 1 của sàn: Trang phục nam &amp; đồ lót › Áo nam › <b>Áo thun</b>. Bấm <b>Lưu category</b>.</li>
+</ol>
+<div class="say">“Category trên TikTok khác danh mục nội bộ. Commerio hỏi chính TikTok để gợi ý, và tự điền các attribute bắt buộc từ thuộc tính sản phẩm và hồ sơ công ty.”</div>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 4: Nhập hàng từ nhà cung cấp <span class="t">· 3 phút</span></h2>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Menu Nhập hàng › tab <b>Nhà cung cấp</b> › <b>Thêm nhà cung cấp</b>: tên <code>Xưởng may Phú Thịnh</code>, điện thoại <code>0909123456</code>, <b>Lưu</b>.</li>
+<li><span class="tag m1">Màn 1</span>Tab <b>Đề nghị nhập hàng</b> › <b>Tạo đề nghị nhập hàng</b>. Chọn nhà cung cấp, ghi chú <code>Nhập lô áo thun đầu tiên để mở bán trên TikTok Shop</code>.</li>
+<li><span class="tag m1">Màn 1</span>Bấm <b>Khoá sửa</b> để mở khoá bảng (hoặc Ctrl+E). Ô tìm SKU: gõ <code>SP00001</code>, chọn; lặp với <code>SP00002</code>, <code>SP00003</code>, <code>SP00004</code>.</li>
+<li><span class="tag m1">Màn 1</span>Bấm ô Số lượng từng dòng gõ <code>20</code> Enter, ô Giá nhập gõ <code>70000</code> Enter.</li>
+<li><span class="tag m1">Màn 1</span><b>Gửi duyệt</b> → xác nhận <b>Gửi duyệt</b>. Trang DN-000001 hiện, bấm <b>Duyệt</b> → <b>Duyệt</b>. Bấm <b>Đã đặt hàng</b>, chọn Ngày giao dự kiến, <b>Xác nhận đã đặt hàng</b>.</li>
+</ol>
+<div class="say">“Muốn tăng tồn phải đi qua đề nghị nhập hàng: lập, gửi duyệt, duyệt, rồi mới đặt nhà cung cấp. Bình thường người duyệt phải khác người lập; công ty em mới có một người là CEO nên hệ thống cho tự duyệt và ghi rõ trong nhật ký. Đặt hàng xong, 80 áo hiện ở cột hàng đang về.”</div>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Bấm <b>Tạo phiếu nhập kho</b>, chọn <b>Kiểm cùng người giao</b>, <b>Tạo phiếu</b>. Phiếu NH-000001 điền sẵn SL giao và SL đạt.</li>
+<li><span class="tag m1">Màn 1</span>Dòng <code>SP00001-DEN-M</code>: SL đạt <code>19</code>, Lỗi giữ lại <code>1</code>, Lý do <code>Lỗi đường may</code> (dòng hiện nhãn Lệch). Bấm <b>Nhập kho</b> → <b>Nhập kho</b>.</li>
+</ol>
+<div class="say">“Hàng về, kho đếm từng dòng. Một áo đen bị lỗi đường may: áo đó không vào tồn bán được mà sang khu hàng lỗi, hệ thống lập sẵn phiếu trả nhà cung cấp. Tồn chỉ tăng ở đúng lúc bấm Nhập kho.”</div>
+<p class="see">Phải thấy: phiếu Đã nhập kho, có Phiếu giao bù TN-000001. Menu Kho: 4 SKU, Đen/M 19, ba SKU còn lại 20; bộ lọc “Có hàng lỗi/chờ kiểm 1”.</p>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 5: Phí sàn và đăng sản phẩm lên TikTok <span class="t">· 3 phút</span></h2>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Mở lại sản phẩm (Sản phẩm › dòng áo thun). Ở mục Cần xử lý trước khi đăng bấm <b>Mở Cấu hình phí sàn và thuế</b> (hoặc menu Tài chính › Cấu hình phí sàn và thuế).</li>
+<li><span class="tag m1">Màn 1</span><b>Thêm phiên bản</b>: Loại Phí sàn, Gian hàng <code>SANDBOX_VN7715861935938012980</code>, Phí hoa hồng <code>4</code>, Phí thanh toán <code>5</code>, Phí dịch vụ <code>3</code>, Phí tham gia chương trình <code>0</code>, Phí khi hàng hoàn <code>1620</code>. <b>Lưu nháp</b> → <b>Tính thử</b> (tổng phí 12%) → <b>Gửi duyệt</b> → <b>Gửi duyệt</b> → <b>Duyệt</b> → <b>Duyệt</b>.</li>
+</ol>
+<div class="say">“Phí sàn là của từng người bán, Commerio không đặt sẵn. Mỗi lần đổi là một phiên bản có ngày hiệu lực, phải tính thử ảnh hưởng tới giá và lợi nhuận rồi mới duyệt.”</div>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Về trang sản phẩm, bấm <b>Đăng sản phẩm</b>. Bước 1: gian hàng TikTok “Đủ thông tin”, <b>Tiếp</b>. Bước 2: category Áo thun, “Đã tự điền 7 attribute”, Màu sắc và Kích cỡ tự khớp, <b>Tiếp</b>.</li>
+<li><span class="tag m1">Màn 1</span>Bước 3: chỉ cột Giá niêm yết 182.000 ₫, Phí 12%, Thực nhận 160.160 ₫, Tồn sẽ đẩy 19 / 20 / 20 / 20. Bấm <b>Đăng 4 SKU lên 1 gian hàng</b>.</li>
+</ol>
+<div class="say">“Giá trên TikTok được tính từ số tiền em muốn thực nhận cộng phí 12%: 182 nghìn, trừ phí còn khoảng 160 nghìn. Tồn đẩy lên là số có thể bán trong kho, không phải số gõ tay.”</div>
+<p class="see">Phải thấy: sau khoảng 30–60 giây (trang tự cập nhật), 4 SKU có SKU trên sàn, Tồn trên sàn 19/20/20/20, trạng thái <b>Đang hoạt động</b>.</p>
+<p class="note">Tuỳ chọn: ở Màn 2, Partner Center › Test functions › chọn shop Thoi trang Sao Mai 0912 2110 › Create test order › Select product sẽ thấy sản phẩm vừa đăng.</p>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 6: Có đơn trên TikTok <span class="t">· 2 phút</span></h2>
+<ol class="act">
+<li><span class="tag m2">Màn 2</span><span class="pause">TẠM DỪNG.</span> Terminal: <code>commerio-chuan-bi-quay.py --tao-don</code> (khoảng 1–2 phút; tạo đơn 2 áo Trắng/M, giao kiểu Standard shipping, chuyển Awaiting shipment). Ghi lại mã đơn TikTok script in ra.</li>
+<li><span class="tag m1">Màn 1</span>Menu Đơn hàng › bấm <b>Đồng bộ đơn</b>. Đơn DH-000001 hiện, Đang xử lý.</li>
+</ol>
+<div class="say">“Một người mua vừa đặt hai áo trắng size M trên TikTok. Commerio tự lấy đơn mỗi năm phút; em bấm đồng bộ để lấy ngay. Đơn về là hai áo được tạm giữ, có thể bán còn 18, và con số có thể bán này là số Commerio đẩy lên sàn, để không bán quá số hàng đang có.”</div>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Menu Kho: dòng SP00003-TRANG-M, Tạm giữ 2, Có thể bán 18.</li></ol>
+<p class="note">Tạo đơn bằng tay nếu script lỗi: Partner Center › Development Shops › Test functions › chọn shop Thoi trang Sao Mai 0912 2110 › Create test order › chọn sản phẩm, SKU Trắng,M, số lượng 2, Shipping option <b>Standard shipping</b> › Create test order. Đơn mới ở On hold: bấm Change order status › Confirm tới khi là Awaiting shipment.</p>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 7: Đóng gói và giao <span class="t">· 2 phút</span></h2>
+<ol class="act">
+<li><span class="tag m1">Màn 1</span>Menu Kiện hàng: KH-000001 Chờ đóng gói. Mở kiện, bấm <b>Đóng gói</b>.</li>
+<li><span class="tag m1">Màn 1</span>Ô <b>Quét SKU</b>: gõ <code>SP00003-TRANG-M</code> Enter, lặp lại (Đã quét 2/2). Bấm <b>Đóng gói</b>.</li>
+<li><span class="tag m1">Màn 1</span>Bấm <b>Sẵn sàng giao</b>, đợi vài giây: hiện Mã vận đơn, đơn vị “TT Virtual# JNT express”. Bấm <b>In phiếu giao hàng</b> (PDF mở tab mới, xem 2 giây, đóng).</li>
+<li><span class="tag m1">Màn 1</span>Bấm <b>Bàn giao</b> → xác nhận. Kiện sang <b>Đang vận chuyển</b>.</li>
+</ol>
+<div class="say">“Đơn và kiện tách riêng: đơn là giao dịch với người mua, kiện là gói hàng kho phải giao. Kho quét từng món, đủ thì đóng gói, báo sàn sẵn sàng giao để TikTok cấp mã vận đơn, in phiếu dán lên gói. Giao cho shipper thì tồn kho mới trừ thật: còn 18.”</div>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 8: Đơn hoàn tất và lợi nhuận <span class="t">· 1,5 phút</span></h2>
+<ol class="act">
+<li><span class="tag m2">Màn 2</span><span class="pause">TẠM DỪNG.</span> Terminal: <code>commerio-chuan-bi-quay.py --giao</code> (đơn sang Delivered trên TikTok, khoảng 1–2 phút).</li>
+<li><span class="tag m1">Màn 1</span>Đơn hàng › <b>Đồng bộ đơn</b>. DH-000001 sang chờ hoàn tất, kiện Đã giao.</li>
+<li><span class="tag m2">Màn 2</span>Bấm nút desktop <b>Hoàn tất đơn (staging)</b>, dán mã đơn TikTok, đợi “Hoàn thành (full)”.</li>
+<li><span class="tag m1">Màn 1</span>Mở DH-000001 (F5): trạng thái Hoàn thành, khung <b>Lợi nhuận đơn hàng</b>, lịch sử có dòng Hoàn thành của Hệ thống.</li>
+</ol>
+<div class="say">“TikTok báo đã giao, Commerio tự cập nhật. Hết hạn trả hàng thì đơn tự hoàn tất; trong video em cho hết hạn ngay để không phải chờ. Đơn hoàn tất thì có luôn lợi nhuận thực: doanh thu trừ phí sàn và giá vốn 70 nghìn mỗi áo.”</div>
+<p class="note">Nút Hoàn tất đơn chỉ đưa hạn trả hàng về quá khứ rồi chạy đúng hàm tự hoàn tất mà worker chạy mỗi giờ, không ghi thẳng trạng thái.</p>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 9: Thẻ kho <span class="t">· 40 giây</span></h2>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Menu Kho, bấm mã <b>SP00003-TRANG-M</b> (hoặc nút <b>Xem thẻ kho</b> cuối dòng). Chỉ từ dưới lên: NH-000001 +20, hai dòng xuất kho −1 của KH-000001, cột Tồn sau còn 18.</li></ol>
+<div class="say">“Mỗi lần tồn đổi là một dòng trên thẻ kho, có chứng từ gốc và người làm: nhập 20 từ phiếu nhập, xuất 2 khi giao đơn TikTok. Không có chỗ nào sửa tay số tồn.”</div>
+</div>
+
+<div class="card scene">
+<h2>Kết <span class="t">· 20 giây</span></h2>
+<div class="say">“Từ một công ty vừa đăng ký, sau khoảng hai mươi phút em đã có gian hàng TikTok kết nối, sản phẩm đăng lên sàn với giá tính từ phí, hàng nhập có kiểm, đơn tự về và tự giữ tồn, giao theo trạng thái của sàn, và đơn hoàn tất có lợi nhuận thực. Mọi thay đổi tồn đều truy được trên thẻ kho.”</div>
+</div>
+
+<p class="note">Lỗi giữa chừng: dừng quay và ghi lại màn hình lỗi. Đã tập trọn luồng này trên staging lúc 20:25–20:50 ngày 09/12/2026 với một công ty thử (email miền thử, đã xoá), đơn TikTok 587686492776334346 hoàn tất đủ.</p>
 </div>
 </body>
 </html>
