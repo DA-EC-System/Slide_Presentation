@@ -126,7 +126,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
       <div>Tài khoản <b>CEO</b> ceo@bk.demo (tự lập, tự duyệt)</div>
       <div>SKU xuyên suốt <b>DEMO-0001-DEN</b></div>
       <div>Thời lượng <b>5 phút</b> · Bình nói, Thành bấm</div>
-      <div>Bản <b>08/12/2026</b></div>
+      <div>Bản <b>09/12/2026</b></div>
       <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
         <button class="btn" id="themeBtn" type="button">Sáng / tối</button>
         <button class="btn" id="resetBtn" type="button">Xoá đánh dấu</button>
@@ -150,16 +150,12 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 <section class="sec" id="chuan-bi" style="margin-top:0">
   <div class="sec-h"><div class="big">0</div><div><h2>Làm sẵn trước giờ bảo vệ</h2><p>Phần này không diễn trước hội đồng. Làm xong thì mỗi đoạn demo chỉ còn một vài cú bấm và một câu nói.</p></div></div>
   <div class="grid3">
-    <div class="card box"><span class="lbl">Sáng hôm bảo vệ</span><h3>Nhập hàng tới bước kiểm</h3>
-      <ul><li><b>Nhập hàng › Đặt hàng nhập</b>: tạo đơn NCC “[DEMO] Xưởng may Sao Giả Lập”, DEMO-0001-DEN, 20 cái, giá nhập 65.000 ₫. Gửi duyệt, rồi CEO bấm <b>Duyệt</b> (CEO tự lập nên được tự duyệt, nhật ký gắn nhãn tự duyệt).</li><li>Bấm <b>Đã đặt hàng</b>, nhập ngày hẹn giao. Cột Chưa về thành 20.</li><li><b>Phiếu nhập kho</b>: lập phiếu từ đơn này, nhập NCC báo giao 20, đạt 20, lỗi 0. Để phiếu ở <b>Đang kiểm hàng</b>, không bấm Nhập kho.</li><li>Không đụng DN-000006 (đã đặt hàng, 15 áo DEMO-0001-DEN chưa về): Kho › Tồn kho sẽ ghi chưa về 35 = 20 của đơn mới + 15 của DN-000006.</li><li>Giá vốn bình quân đầu kỳ của DEMO-0001-DEN là 0 ₫ (dữ liệu mẫu tạo trước khi giá vốn đầu kỳ thành bắt buộc), nên sau khi nhập kho giá vốn hiện ra trông lạ. Không chỉ vào cột giá vốn trên màn hình.</li></ul></div>
-    <div class="card box"><span class="lbl">Sáng hôm bảo vệ</span><h3>Phiếu xuất huỷ nháp</h3>
-      <ul><li><b>Kho › Phiếu kho › Tạo phiếu</b>, loại <b>Xuất huỷ</b>, khu vực tồn thực. Dòng DEMO-0001-DEN, số lượng 2, lý do “Áo lỗi đường may”. Lưu nháp.</li><li>Không dùng phiếu kiểm kê làm sẵn: phiếu kiểm kê chụp số sổ lúc lập, nên lập trước khi nhập và bàn giao thì chênh lệch sẽ sai.</li></ul></div>
-    <div class="card box"><span class="lbl">Trong lúc thuyết trình</span><h3>Đơn TikTok tự về</h3>
-      <ul><li>Khi Khang bắt đầu phần kỹ thuật (slide 18, còn khoảng 8 phút), người ngồi máy vào sandbox TikTok › <b>Tester les fonctions</b>, tạo đơn thử 2 áo “[DEMO] Áo thun nam basic cổ tròn cotton 100% - Đen” và thanh toán.</li><li>Hệ thống kéo đơn 5 phút một lần, nên tới lúc demo đơn đã về, kiện ở <b>Chờ đóng gói</b>, tạm giữ 2.</li><li>Đơn chưa về thì đầu đoạn 2 bấm <b>Đơn hàng › Đồng bộ đơn</b>.</li></ul></div>
+    <div class="card box"><span class="lbl">Trước demo ít nhất 15 phút</span><h3>Chạy nút “Chuẩn bị demo Commerio”</h3>
+      <ul><li>Nút trên desktop máy Thành, chạy <code>~/.local/bin/commerio-chuan-bi-demo.py</code> bằng tài khoản ceo@bk.demo. Chạy lại bao nhiêu lần cũng được: phiếu nhập đang kiểm và phiếu xuất huỷ nháp của lần trước bị huỷ trước khi lập bộ mới.</li><li>Script lập đơn NCC “[DEMO] Xưởng may Sao Giả Lập”, DEMO-0001-DEN, 20 cái, giá nhập 65.000 ₫; CEO tự duyệt rồi Đã đặt hàng. Lập phiếu nhập kho từ đơn đó (giao 20, đạt 20, lỗi 0), để ở <b>Đang kiểm hàng</b>. Lập phiếu <b>Xuất huỷ</b> 2 áo, lý do “Áo lỗi đường may”, để nháp.</li><li>Cuối cùng in số đầu buổi, bảng số sau từng bước tính từ số thật lúc chạy, và link các tab cần mở. Bảng số ở mục Σ của trang này chỉ là ví dụ; khi diễn thì theo bảng script in ra.</li><li>Không dùng phiếu kiểm kê làm sẵn: phiếu kiểm kê chụp số sổ lúc lập, nên lập trước khi nhập và bàn giao thì chênh lệch sẽ sai.</li><li>Giá vốn của DEMO-0001-DEN hiện ra trông lạ (giá vốn đầu kỳ 0 ₫ từ dữ liệu mẫu cũ). Không chỉ vào cột giá vốn.</li></ul></div>
+    <div class="card box"><span class="lbl">Ngay sau bước trên</span><h3>Đơn TikTok 2 áo</h3>
+      <ul><li>Script tạo luôn đơn thử trong Partner Center › Development Shops › Test functions, shop Demo NE: 2 áo “[DEMO] Áo thun nam basic cổ tròn cotton 100%” màu Đen. Lần đầu trên máy phải chạy <code>commerio-chuan-bi-demo.py --mo-tiktok</code> rồi đăng nhập Partner Center trong cửa sổ Brave vừa mở.</li><li>Đơn mới tạo ở <b>On hold</b>: TikTok giữ đơn khoảng 1 giờ, chưa cấp mã kiện nên Commerio không báo sẵn sàng giao được. Script bấm <b>Change order status</b> để sang <b>Awaiting shipment</b> ngay (làm tay cũng được).</li><li>Script kéo đơn mỗi 30 giây tới khi kiện về <b>Chờ đóng gói</b>, tạm giữ 2. Không tạo đơn lúc đang thuyết trình nữa.</li></ul></div>
     <div class="card box"><span class="lbl">Ngay trước demo</span><h3>Mở sẵn các tab</h3>
-      <ul><li>Commerio staging <code>116-118-6-7.sslip.io</code>, đăng nhập ceo@bk.demo, Công ty Demo Commerio, đã tắt hộp hướng dẫn lần đầu.</li><li>Mỗi tab một màn: phiếu nhập đang kiểm · Kho › Tồn kho lọc DEMO-0001-DEN · Kiện hàng › Chờ đóng gói · phiếu xuất huỷ nháp · thẻ kho DEMO-0001-DEN.</li><li>Tab Seller Center sandbox TikTok mở sẵn sản phẩm áo đen.</li></ul></div>
-    <div class="card box"><span class="lbl">Ngay trước demo</span><h3>Ghi số đầu buổi</h3>
-      <ul><li>Ghi tồn kho, tạm giữ, có thể bán, chưa về của DEMO-0001-DEN. Số ở bảng tổng kết tính từ staging ngày 08/12/2026 (tồn 59); số thật lệch bao nhiêu thì cộng trừ bấy nhiêu.</li></ul></div>
+      <ul><li>Commerio staging <code>116-118-6-7.sslip.io</code>, đăng nhập ceo@bk.demo, Công ty Demo Commerio. Mở qua từng màn một lần và bấm “Không hiện lại” ở hộp giới thiệu trang.</li><li>Mỗi tab một màn, theo link script in ra: đơn đặt hàng nhập · phiếu nhập đang kiểm · Kho › Tồn kho lọc DEMO-0001-DEN · kiện Chờ đóng gói · phiếu xuất huỷ nháp.</li><li>Tab Seller Center sandbox TikTok mở sẵn sản phẩm áo đen (nếu diễn bước 1.3).</li></ul></div>
     <div class="card box"><span class="lbl">Dự phòng</span><h3>Video bốn đoạn</h3>
       <ul><li>Quay sẵn đúng bốn đoạn dưới đây trên staging. Mạng hoặc sàn thử lỗi thì chuyển sang video, không sửa lỗi trước hội đồng.</li><li>Lố giờ thì bỏ đoạn 3, sang thẳng thẻ kho.</li></ul></div>
   </div>
@@ -168,7 +164,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 <div id="flows"></div>
 
 <section class="sec" id="tong-ket">
-  <div class="sec-h"><div class="big">Σ</div><div><h2>Số tồn của DEMO-0001-DEN qua cả buổi</h2><p>Tính từ tồn 59 trên staging ngày 08/12/2026; đầu demo đã có 35 áo chưa về (20 của đơn mới, 15 của DN-000006) và 2 áo tạm giữ cho đơn TikTok. Staging đổi thì cộng trừ theo cùng độ lệch. Ô đậm màu là số vừa đổi ở bước đó.</p></div></div>
+  <div class="sec-h"><div class="big">Σ</div><div><h2>Số tồn của DEMO-0001-DEN qua cả buổi</h2><p>Ví dụ tính từ tồn 59 trên staging ngày 08/12/2026; đầu demo đã có 35 áo chưa về (20 của đơn mới, 15 của DN-000006) và 2 áo tạm giữ cho đơn TikTok. Mỗi lần chạy thử số tồn dời đi, nên khi diễn dùng bảng do script chuẩn bị in ra. Ô đậm màu là số vừa đổi ở bước đó.</p></div></div>
   <div class="card scroll"><table class="tbl" id="sumTbl"></table></div>
   <p style="color:var(--muted);font-size:14px;margin-top:10px">Có thể bán = tồn kho − tạm giữ − khoá chờ duyệt. Số này là số được đẩy lên mọi gian hàng; tồn kho chỉ bị trừ lúc bàn giao cho shipper.</p>
 </section>
@@ -186,7 +182,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;color:var(--faint);fo
 </section>
 
 </main>
-<footer><div class="wrap">Trang không lưu token hay mật khẩu. Ô đánh dấu và số ghi tay chỉ nằm trong trình duyệt đang mở trang này. Các bước dựa theo <code>so-tay-luong-nghiep-vu.html</code> và giao diện staging xem ngày 20/11/2026, đối chiếu tên nút với FE main ngày 03/12/2026; công ty, SKU, nhà cung cấp và số tồn đối chiếu với dữ liệu staging ngày 08/12/2026.</div></footer>
+<footer><div class="wrap">Trang không lưu token hay mật khẩu. Bốn đoạn đã chạy thử trọn trên staging ngày 09/12/2026 (NH-000002, KH-000008, XH-000002). Ô đánh dấu và số ghi tay chỉ nằm trong trình duyệt đang mở trang này. Các bước dựa theo <code>so-tay-luong-nghiep-vu.html</code> và giao diện staging xem ngày 20/11/2026, đối chiếu tên nút với FE main ngày 03/12/2026; công ty, SKU, nhà cung cấp và số tồn đối chiếu với dữ liệu staging ngày 08/12/2026.</div></footer>
 
 <script>
 const WHO = {ceo:["CEO","--l-ceo"], he:["Hệ thống","--l-he"], san:["Sàn","--l-san"], kho:["Kho (CEO làm)","--l-kho"]};
@@ -210,22 +206,22 @@ const FLOWS = [
    note:"Chưa đổi thì nói bằng lời và đi tiếp, không đứng chờ; lượt đối chiếu tồn 15 phút sẽ đẩy sau."}
  ]},
 {id:"don-kien",no:"2",name:"Đơn & kiện",title:"Đơn và kiện: giao 2 áo của đơn TikTok · 2 phút 15",
- intro:"Đơn thử đã được tạo trong lúc thuyết trình và hệ thống đã tự kéo về. Trước hội đồng chỉ đóng gói và bàn giao.",
- say:"Đơn này về trong lúc nhóm đang thuyết trình, không ai nhập tay. Đơn về là giữ hàng ngay, để hai sàn không bán trùng món cuối; tồn kho chỉ trừ khi giao cho shipper.",
+ intro:"Đơn thử đã được tạo trên sàn thử trước giờ demo và hệ thống đã tự kéo về. Trước hội đồng chỉ đóng gói và bàn giao.",
+ say:"Đơn này đặt trên TikTok và tự về Commerio, không ai nhập tay. Đơn về là giữ hàng ngay, để hai sàn không bán trùng món cuối; tồn kho chỉ trừ khi giao cho shipper.",
  steps:[
   {t:"Chỉ đơn đã tự về",a:"he",scr:"Đơn hàng · Kho › Tồn kho",
    do:"Mở đơn TikTok mới, chỉ giờ đơn về. Sang Tồn kho chỉ cột Tạm giữ.",
    see:"Đơn Đang xử lý, có một kiện Chờ đóng gói. Kho: tạm giữ 2.",
    note:"Đơn chưa về: bấm Đồng bộ đơn. Đơn ở Chưa thanh toán thì thanh toán trong sandbox rồi đồng bộ lại."},
   {t:"Đóng gói",a:"kho",scr:"Kiện hàng › Chờ đóng gói",
-   do:"Mở kiện, quét hoặc nhập đủ 2 áo, bấm Đóng gói.",
+   do:"Mở kiện, bấm Đóng gói. Ở ô Quét SKU gõ DEMO-0001-DEN rồi Enter, hai lần (sàn tách thành hai dòng, mỗi dòng 1 áo), bấm Đóng gói.",
    see:"Kiện sang Đã đóng gói. Hàng trong hộp vẫn tính vào tồn kho."},
   {t:"Báo sẵn sàng, in vận đơn",a:"kho",scr:"Kiện hàng › Đã đóng gói",
-   do:"Bấm báo sàn sẵn sàng giao, lấy và in vận đơn.",
+   do:"Bấm Sẵn sàng giao, rồi In phiếu giao hàng (mở PDF vận đơn ở tab mới).",
    see:"Kiện sang Chờ lấy hàng, có mã vận đơn của TikTok.",
-   note:"Bước này gọi API sàn thử, có thể chậm vài giây. Quá 20 giây thì chuyển sang video đoạn này."},
+   note:"Bước này gọi API sàn thử, có thể chậm vài giây. Báo “Sàn chưa cấp mã kiện” nghĩa là đơn còn On hold: vào Partner Center bấm Change order status. Quá 20 giây thì chuyển sang video đoạn này."},
   {t:"Bàn giao cho shipper",a:"kho",scr:"Kiện hàng › Chờ lấy hàng › Bàn giao",
-   do:"Quét hoặc nhập mã kiện, xác nhận bàn giao.",
+   do:"Bấm Bàn giao.",
    see:"Kiện sang Đang vận chuyển. Kho: tồn 77, tạm giữ 0, có thể bán vẫn 77. Kho › Phiếu kho có phiếu xuất XK.",
    s:{tt:77,tg:0},
    note:"Sandbox có thể tự báo đã lấy hàng trước khi kịp quét; hệ thống chỉ ghi bàn giao một lần nên kết quả vẫn như trên."}
@@ -248,8 +244,8 @@ const FLOWS = [
  say:"Nhập, bán, huỷ: mỗi lần tồn đổi là một dòng trên thẻ kho, và mỗi dòng mở được chứng từ gốc.",
  steps:[
   {t:"Xem thẻ kho",a:"ceo",scr:"Kho › DEMO-0001-DEN › Thẻ kho",
-   do:"Tải lại tab thẻ kho, bấm mở một dòng.",
-   see:"Ba dòng mới: nhập +20 (phiếu nhập), xuất −2 (XK), xuất huỷ −2. Mỗi dòng mở được chứng từ gốc."}
+   do:"Kho › Tồn kho, tìm DEMO-0001-DEN, bấm Xem thẻ kho.",
+   see:"Dòng mới: nhập +20 (phiếu nhập NH), xuất huỷ −2 (XH), xuất kho giao hàng XK hiện hai dòng −1 (mỗi dòng đơn của sàn một dòng). Mỗi dòng ghi số chứng từ gốc."}
  ]}
 ];
 
