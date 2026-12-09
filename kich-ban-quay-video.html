@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kịch bản quay demo</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--muted:#5b6470;--line:#e3e6ea;--accent:#0f6fde;--say:#fff7e0;--say-line:#e9c46a;--m1:#0f6fde;--m2:#7a4cc2;--ok:#1f8a4c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1b1e23;--ink:#e8eaed;--muted:#9aa3ad;--line:#2c3138;--accent:#5aa2ff;--say:#2a2516;--say-line:#8a7432;--m1:#5aa2ff;--m2:#b08ae8;--ok:#5cc98a}}
+:root[data-theme="dark"]{--bg:#121417;--card:#1b1e23;--ink:#e8eaed;--muted:#9aa3ad;--line:#2c3138;--accent:#5aa2ff;--say:#2a2516;--say-line:#8a7432;--m1:#5aa2ff;--m2:#b08ae8;--ok:#5cc98a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:0 0 6px}h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:720px){.grid{grid-template-columns:1fr}}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:4px;word-break:break-all}
+a{color:var(--accent)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;margin-right:6px;border:1px solid currentColor}
+.m1{color:var(--m1)}.m2{color:var(--m2)}
+.scene{border-left:4px solid var(--accent)}
+.scene h2 .t{color:var(--muted);font-weight:400;font-size:15px}
+.say{background:var(--say);border-left:3px solid var(--say-line);border-radius:6px;padding:10px 12px;margin:10px 0;font-size:17px}
+ol.act{margin:8px 0 0;padding-left:22px}ol.act li{margin:6px 0}
+.see{color:var(--ok);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:right}th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+.note{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Kịch bản quay video demo Commerio</h1>
+<p class="sub">Bản 09/12/2026, khớp với dữ liệu đã chuẩn bị trên staging. Một người vừa nói vừa bấm, khoảng 6 phút. Chỉ quay <b>màn hình 1</b>; màn hình 2 để đọc kịch bản và làm phần của sàn.</p>
+
+<div class="grid">
+  <div class="card"><h3><span class="tag m1">Màn 1</span>được quay</h3>
+    <ul><li>Brave thường của anh, đăng nhập <code>ceo@bk.demo</code>, Công ty Demo Commerio.</li><li>Phóng to 110–125% cho dễ đọc; ẩn thanh dấu trang.</li><li>Mở sẵn 5 tab theo thứ tự ở mục Chuẩn bị.</li></ul></div>
+  <div class="card"><h3><span class="tag m2">Màn 2</span>không quay</h3>
+    <ul><li>Trang kịch bản này.</li><li>Cửa sổ Brave “Partner Center” (cửa sổ mình mở, đã đăng nhập) ở tab <b>Development Shops › Test functions</b>, shop Demo NE.</li><li>Nút desktop <b>Hoàn tất đơn (staging)</b> cho cảnh 5.</li></ul></div>
+</div>
+
+<div class="card">
+<h2>Chuẩn bị (đã làm xong, chỉ cần mở tab)</h2>
+<p class="note">Dữ liệu đã dựng bằng script chuẩn bị lúc 18:50 ngày 09/12. Nếu quay hỏng giữa chừng và muốn quay lại từ đầu: bấm nút desktop <b>Chuẩn bị demo Commerio</b>, script in link mới thay các link dưới.</p>
+<ol class="act">
+  <li>Tab 1, đơn nhập DN-000010: <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/purchasing/requests/22140627-50b8-4cba-9d0a-3064a0a8f763">mở</a></li>
+  <li>Tab 2, phiếu nhập NH-000003 (Đang kiểm hàng): <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/purchasing/receipts/6730014f-71f5-4ea2-9ad5-0e526a5dfa35">mở</a></li>
+  <li>Tab 3, Kho › Tồn kho: <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/inventory">mở</a>, gõ <code>DEMO-0001-DEN</code> vào ô tìm.</li>
+  <li>Tab 4, kiện KH-000009 của đơn TikTok DH-000010: <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/fulfillment/packages/9570dc67-be9a-4832-a15f-ef5802b292c8">mở</a></li>
+  <li>Tab 5, phiếu xuất huỷ XH-000003 (Nháp): <a href="https://116-118-6-7.sslip.io/c/2f13b1c1-a6cf-4bba-8513-0b5c47fb0f03/inventory/documents/6d100f8c-5004-40b9-ba2f-de8a97e63815">mở</a></li>
+  <li>Đi qua từng tab một lần trước khi bấm quay: hộp “Giới thiệu nhanh trang này” hiện thì tick <b>Không hiện lại</b> rồi <b>Đóng</b>. Thêm trang đơn hàng DH-000010 (bấm mã đơn ở tab 4) và Kênh bán › Gian hàng cũng mở qua một lần.</li>
+  <li>Đơn TikTok trên sàn: <code>587684160762512394</code>, đang Awaiting shipment.</li>
+</ol>
+</div>
+
+<div class="card scroll">
+<h2>Số của DEMO-0001-DEN qua từng cảnh</h2>
+<table>
+<tr><th>Sau</th><th>Tồn kho</th><th>Tạm giữ</th><th>Khoá chờ duyệt</th><th>Có thể bán</th><th>Chưa về</th></tr>
+<tr><td>Đầu video</td><td>75</td><td>2</td><td>0</td><td>73</td><td>35</td></tr>
+<tr><td>Cảnh 1: Nhập kho</td><td>95</td><td>2</td><td>0</td><td>93</td><td>15</td></tr>
+<tr><td>Cảnh 2: Bàn giao</td><td>93</td><td>0</td><td>0</td><td>93</td><td>15</td></tr>
+<tr><td>Cảnh 3: Gửi duyệt</td><td>93</td><td>0</td><td>2</td><td>91</td><td>15</td></tr>
+<tr><td>Cảnh 3: Duyệt</td><td>91</td><td>0</td><td>0</td><td>91</td><td>15</td></tr>
+</table>
+<p class="note">Không dừng khung hình ở cột Giá vốn: số này trông lạ vì giá vốn đầu kỳ của dữ liệu mẫu là 0 ₫.</p>
+</div>
+
+<div class="card scene">
+<h2>Mở đầu <span class="t">· 20 giây · Tab 3 Tồn kho</span></h2>
+<div class="say">“Đây là Commerio, nền tảng quản lý bán hàng đa sàn. Em đăng nhập bằng tài khoản CEO của một công ty mẫu đang bán trên TikTok Shop. Cả video em bám theo một mã hàng: áo thun đen, mã DEMO-0001-DEN, để thầy thấy số tồn thay đổi qua từng bước.”</div>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Rê chuột qua dòng DEMO-0001-DEN, chỉ lần lượt các cột Tồn kho 75, Tạm giữ 2, Có thể bán 73, Đang về 35.</li></ol>
+<div class="say">“Tồn kho 75 áo. Hai áo đang tạm giữ cho một đơn TikTok vừa về, nên có thể bán là 73. Con số có thể bán này là số hệ thống đẩy lên mọi gian hàng.”</div>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 1: Nhập hàng <span class="t">· 1 phút · Tab 1, 2, 3</span></h2>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 1: chỉ lịch sử trạng thái của DN-000010 (Nháp → Chờ duyệt → Đã duyệt có nhãn Tự duyệt → Đã đặt hàng).</li></ol>
+<div class="say">“Muốn tăng tồn thì phải có đơn đặt hàng nhà cung cấp. Đơn này đặt 20 áo, giá nhập 65 nghìn, đã qua duyệt rồi mới đặt hàng. Ở đây CEO tự lập nên hệ thống ghi rõ là tự duyệt.”</div>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 2: chỉ dòng hàng (NCC giao 20, đạt 20, lỗi 0). Bấm <b>Nhập kho</b>, hộp xác nhận hiện ra, bấm <b>Nhập kho</b>.</li></ol>
+<div class="say">“Hàng về, kho kiểm đủ 20 cái đạt. Tồn chỉ tăng khi bấm Nhập kho; không có chỗ nào cho sửa tay số tồn.”</div>
+<p class="see">Phải thấy: phiếu sang Đã nhập kho, lịch sử có dòng Tự duyệt.</p>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 3: tải lại trang (F5), chỉ Tồn kho 95, Có thể bán 93, Đang về 15.</li></ol>
+<div class="say">“Tồn lên 95, hàng đang về giảm từ 35 xuống 15, phần còn lại là của một đơn nhập khác.”</div>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 2: Đơn TikTok và kiện hàng <span class="t">· 2 phút · Tab 4</span></h2>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 4: chỉ kiện KH-000009 ở Chờ đóng gói, kênh bán là shop TikTok sandbox. Bấm mã đơn <b>DH-000010</b> để mở đơn, chỉ “Trên sàn: AWAITING_SHIPMENT”, rồi quay lại kiện.</li></ol>
+<div class="say">“Đơn này người mua đặt trên TikTok, hệ thống tự kéo về, không ai nhập tay. Đơn về là hai áo được giữ ngay, để hai sàn không bán trùng món cuối. Đơn và kiện là hai thứ riêng: đơn là giao dịch với người mua, kiện là gói hàng kho phải giao.”</div>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Bấm <b>Đóng gói</b>. Ô <b>Quét SKU</b>: gõ <code>DEMO-0001-DEN</code> Enter, gõ lại lần nữa Enter (2/2 món). Bấm <b>Đóng gói</b>.</li></ol>
+<div class="say">“Kho quét từng món; quét sai mã hoặc thừa là báo ngay. Đủ hai áo thì đóng gói.”</div>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Bấm <b>Sẵn sàng giao</b> (chờ vài giây gọi sàn). Chỉ mã vận đơn và đơn vị vận chuyển vừa hiện.</li>
+<li><span class="tag m1">Màn 1</span>Bấm <b>In phiếu giao hàng</b>: PDF vận đơn của TikTok mở ở tab mới. Cho xem 2 giây rồi đóng tab.</li></ol>
+<div class="say">“Báo sàn sẵn sàng giao thì TikTok cấp mã vận đơn, em in phiếu dán lên gói hàng.”</div>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Bấm <b>Bàn giao</b>. Kiện sang Đang vận chuyển.</li><li><span class="tag m1">Màn 1</span>Tab 3 F5: Tồn kho 93, Tạm giữ 0, Có thể bán 93.</li></ol>
+<div class="say">“Giao cho shipper thì tồn kho mới bị trừ: 95 còn 93, phần tạm giữ được giải phóng. Có thể bán không đổi vì hai áo này đã giữ từ lúc đơn về.”</div>
+<p class="note">Sẵn sàng giao báo “Sàn chưa cấp mã kiện”: đơn trên sàn còn On hold. Ở màn 2 bấm Change order status trên đơn 587684160762512394, đợi 30 giây, F5 rồi bấm lại.</p>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 3: Xuất huỷ hàng lỗi <span class="t">· 1 phút · Tab 5, 3</span></h2>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 5: chỉ phiếu XH-000003, 2 áo, lý do “Áo lỗi đường may”. Bấm <b>Gửi duyệt</b>, xác nhận <b>Gửi duyệt</b>.</li><li><span class="tag m1">Màn 1</span>Tab 3 F5: Khoá chờ duyệt 2, Có thể bán 91.</li></ol>
+<div class="say">“Giảm tồn cũng phải qua phiếu. Vừa gửi duyệt là hai áo lỗi bị khoá ngay, có thể bán giảm còn 91, để món đã biết là hỏng không bị bán tiếp trong lúc chờ duyệt.”</div>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Tab 5: bấm <b>Duyệt</b>, xác nhận <b>Duyệt</b>. Phiếu sang Đã ghi sổ.</li><li><span class="tag m1">Màn 1</span>Tab 3 F5: Tồn kho 91, Khoá 0.</li></ol>
+<div class="say">“CEO duyệt thì tồn mới trừ thật: còn 91.”</div>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 4: Thẻ kho <span class="t">· 40 giây · Tab 3</span></h2>
+<ol class="act"><li><span class="tag m1">Màn 1</span>Dòng DEMO-0001-DEN, bấm <b>Xem thẻ kho</b>. Chỉ từ dưới lên: NH-000003 +20, XK hai dòng −1, XH-000003 −2, cột Tồn sau.</li></ol>
+<div class="say">“Mỗi lần tồn đổi là một dòng trên thẻ kho, có số chứng từ gốc và người làm: nhập 20 từ phiếu nhập, xuất 2 khi giao đơn TikTok, huỷ 2 áo lỗi. Cộng trừ lại khớp đúng số 91.”</div>
+</div>
+
+<div class="card scene">
+<h2>Cảnh 5: Đơn hoàn tất <span class="t">· 1 phút · màn 2 rồi màn 1</span></h2>
+<ol class="act">
+<li><span class="tag m2">Màn 2</span>Partner Center, dòng đơn <code>587684160762512394</code>: bấm <b>Change order status</b> → Confirm, lặp tới khi cột Status là <b>Delivered</b> (Awaiting collection → In transit → Delivered). Có thể làm trước khi vào cảnh, tạm dừng quay.</li>
+<li><span class="tag m1">Màn 1</span>Kênh bán › Gian hàng: bấm <b>Đồng bộ đơn ngay</b> trên shop TikTok.</li>
+<li><span class="tag m2">Màn 2</span>Bấm nút desktop <b>Hoàn tất đơn (staging)</b>, dán <code>587684160762512394</code>, đợi hộp báo “Hoàn thành (full)”.</li>
+<li><span class="tag m1">Màn 1</span>Mở đơn DH-000010 (F5): trạng thái Hoàn thành, kiện Đã giao, khung <b>Lợi nhuận đơn hàng</b> (thực nhận, lợi nhuận sau phí sàn), lịch sử có dòng Hoàn thành của Hệ thống.</li>
+</ol>
+<div class="say">“Shipper giao xong, TikTok báo đã giao và hệ thống tự cập nhật. Hết hạn trả hàng thì đơn tự hoàn tất; trong video em cho hết hạn ngay để không phải chờ. Đơn hoàn tất thì có luôn lợi nhuận thực của đơn sau phí sàn.”</div>
+<p class="note">Nút Hoàn tất đơn chỉ đưa hạn trả hàng về quá khứ rồi chạy đúng hàm tự hoàn tất mà worker vẫn chạy mỗi giờ; không ghi thẳng trạng thái. Đã thử trọn trên đơn DH-000009 lúc 19:00 ngày 09/12.</p>
+</div>
+
+<div class="card scene">
+<h2>Kết <span class="t">· 15 giây</span></h2>
+<div class="say">“Tóm lại: tồn chỉ đổi qua chứng từ, đơn từ sàn tự về và được giữ hàng ngay, kiện đi theo trạng thái của sàn, và mọi thay đổi đều truy được trên thẻ kho.”</div>
+</div>
+
+<p class="note">Lỡ tay hoặc lỗi giữa chừng: dừng quay, báo lại để chạy lại script chuẩn bị (mỗi lần chạy lập bộ chứng từ mới, số đầu video sẽ khác bảng trên).</p>
+</div>
+</body>
+</html>
